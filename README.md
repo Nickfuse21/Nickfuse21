@@ -1,49 +1,71 @@
-# Hi, I'm Nikhil Pratap Singh 👋
+# Hi, I'm Nikhil Pratap Singh
 
-### AI/ML Engineer | Backend Developer | Building Agentic AI Products
+### AI/ML Engineer | Backend Developer | Building Industry-Ready Intelligent Systems
 
-I build practical AI systems that solve business problems end-to-end:
-from data ingestion and decision logic to action execution and monitoring.
+I design and build practical software products with strong backend architecture, data-driven logic, and production-style engineering.
+My current focus is Agentic AI systems that can observe, decide, and act with measurable business impact.
 
-- Currently focused on **Agentic AI**, **FastAPI**, and **production-style ML workflows**
-- Open to **Software/AI Engineer roles**
+- Open to **Software Engineer / AI Engineer** roles
+- Interested in **backend-heavy AI product teams**
 - Based in India
+
+---
+
+## Professional Snapshot
+
+- Build end-to-end projects from API design to frontend delivery
+- Prefer production patterns: logging, testing, auditability, and safety checks
+- Work with real use cases instead of only notebook-level demos
+- Focus on systems that are explainable, testable, and easy to operate
 
 ---
 
 ## Featured Project
 
 ### Autonomous AI Ops Manager
-Local-first autonomous decision engine for business operations.
 
-- Detects sales/conversion issues
-- Chooses actions with hybrid intelligence (rules + ML + reasoning)
-- Supports approval workflows, explainability, and audit logs
-- Includes an interactive React dashboard with scenario simulator
+A local-first decision intelligence platform for business operations.
 
-[View Repository](https://github.com/Nickfuse21/autonomous-ai-ops-manager)
+**What it demonstrates**
+- Multi-agent workflow: ingest -> detect -> decide -> execute -> evaluate -> learn
+- Hybrid decision strategy: rules + forecast score + reasoning score
+- Human-in-the-loop approvals for controlled execution
+- Explainability and audit records for traceability
+- Scenario simulator and trend analytics in a React dashboard
+
+**Repository**
+- [autonomous-ai-ops-manager](https://github.com/Nickfuse21/autonomous-ai-ops-manager)
 
 ---
 
-## Tech Stack
+## Core Skills
 
-**Languages & Backend**  
+**Backend & APIs**  
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![C++](https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
-![C](https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white)
+![REST API](https://img.shields.io/badge/REST-API-111827?style=for-the-badge)
+![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
 
-**Data & ML**  
+**Data & Machine Learning**  
 ![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
 ![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
 ![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
 
-**Frontend & DB**  
+**Frontend & Databases**  
 ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Postgres](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+
+---
+
+## Current Focus
+
+- Agentic AI architectures and orchestration patterns
+- Backend reliability and API-first system design
+- ML-assisted decision support for real-world business workflows
 
 ---
 
@@ -55,8 +77,8 @@ Local-first autonomous decision engine for business operations.
 
 ---
 
-## Connect With Me
+## Connect
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/nikhil-pratap-singh-5336122b4)
-[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=Instagram&logoColor=white)](https://instagram.com/_theogre)
 [![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:nikhilpratap5683@gmail.com)
+[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=Instagram&logoColor=white)](https://instagram.com/_theogre)

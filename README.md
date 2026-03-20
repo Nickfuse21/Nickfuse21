@@ -16,12 +16,19 @@
 
 ## About Me
 
-I design and build practical software systems with strong backend architecture, intelligent decision logic, and production-style standards.
-My current focus is on **Agentic AI workflows** that can observe, decide, and act while staying testable, explainable, and reliable.
+<p>
+I am a <strong>Machine Learning Engineer</strong> focused on building production-ready AI systems that deliver measurable business outcomes.
+I work across the full stack of intelligent products: data pipelines, model integration, backend APIs, decision logic, and reliable deployment.
+</p>
 
-- Build end-to-end products: API design -> decision engine -> UI delivery
-- Prefer engineering rigor: logging, tests, safety checks, and audit trails
-- Interested in backend-heavy AI product teams solving real business problems
+<p>
+My core interest is <strong>Agentic AI</strong> - systems that can observe, reason, and take controlled action with auditability and safety.
+</p>
+
+- Build end-to-end AI products from prototype to production
+- Design backend-first architectures with clean APIs and observability
+- Apply engineering rigor through tests, logging, and failure-safe workflows
+- Open to Software Engineer / AI Engineer roles in product-focused teams
 
 ---
 

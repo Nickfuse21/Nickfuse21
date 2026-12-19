@@ -1,6 +1,10 @@
-<a href="https://nickfuse21.github.io/Nickfuse21/"><img src="./assets/bento-a.svg" width="100%" alt="Hi, I'm Nikhil Pratap Singh. I build AI systems that businesses can actually trust. Open to work, based in India." /></a>
-<img src="./assets/bento-b.svg" width="100%" alt="Now building OCR Pilot. 99.7% English accuracy. Daily tools: Python, FastAPI, PyTorch, TensorFlow, Postgres, React, Docker, TypeScript." />
-<a href="https://github.com/Nickfuse21/autonomous-ai-ops-manager"><img src="./assets/bento-ops.svg" width="49.6%" alt="Autonomous AI Ops Manager" /></a> <a href="https://nickfuse21.github.io/Nickfuse21/#ocr"><img src="./assets/bento-ocr.svg" width="49.6%" alt="OCR Pilot" /></a>
+<a href="https://nickfuse21.github.io/Nickfuse21/"><img src="./assets/bento-a.svg" width="100%" alt="Hi, I'm Nikhil Pratap Singh. I build AI systems that businesses can actually trust. AI Software Engineer at Kalpit Ltd, UK. Based in India." /></a>
+<a href="https://nickfuse21.github.io/Nickfuse21/#ocr"><img src="./assets/feat-ocr.svg" width="100%" alt="Flagship: OCR Pilot. Production OCR for Indian paperwork. 99.7% printed English, 97.8% Hindi, 97.0% forms." /></a>
+<a href="https://github.com/Nickfuse21/SpecRAG-i"><img src="./assets/proj-specrag.svg" width="49.6%" alt="SpecRAG" /></a> <a href="https://github.com/Nickfuse21/autonomous-retail-loss-prevention-intelligence-platform"><img src="./assets/proj-retail.svg" width="49.6%" alt="Retail Loss Prevention" /></a>
+<a href="https://github.com/Nickfuse21/ProcureForge-AI"><img src="./assets/proj-procure.svg" width="49.6%" alt="ProcureForge AI" /></a> <a href="https://github.com/Nickfuse21/autonomous-ai-ops-manager"><img src="./assets/proj-ops.svg" width="49.6%" alt="Autonomous AI Ops Manager" /></a>
+<img src="./assets/bento-b.svg" width="100%" alt="What I do: agentic systems, RAG and search, vision and OCR, full-stack APIs. Tools: Python, FastAPI, PyTorch, YOLOv8, ChromaDB, React, Docker, TypeScript." />
+
+<sub>More work &nbsp;·&nbsp; [Employee Management System](https://github.com/Nickfuse21/EMPLOYEE-MANAGEMENT-SYSTEM-EMS-) (React, Node, RBAC) &nbsp;·&nbsp; [Sack counting with YOLOv8](https://github.com/Nickfuse21/sack-detection-and-counting-yolov8) &nbsp;·&nbsp; [Cost-sensitive fraud detection](https://github.com/Nickfuse21/cost-sensitive-fraud-detection) &nbsp;·&nbsp; [SanskritRAG](https://github.com/Nickfuse21/SanskritRAG)</sub>
 
 <p>
   <a href="https://nickfuse21.github.io/Nickfuse21/"><img src="./assets/pill-portfolio.svg" height="44" alt="Interactive portfolio" /></a>

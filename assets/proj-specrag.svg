@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="421" viewBox="0 0 600 421" role="img" aria-label="SpecRAG: retrieval-augmented answers over 3GPP Release-18 specs with hybrid search and NLI verification."><style>
+.u{opacity:0;animation:u .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes u{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.bl{animation:bl 1.4s ease-in-out infinite}@keyframes bl{50%{opacity:.25}}
+.ping{transform-box:fill-box;transform-origin:center;animation:ping 2s ease-out infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(3.2);opacity:0}}
+.fl{animation:fl 6s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-8px)}}
+.grow{transform-box:fill-box;transform-origin:left;transform:scaleX(0);animation:grow 1.4s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes grow{to{transform:scaleX(1)}}
+.draw{stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 2s .9s ease-out forwards}@keyframes draw{to{stroke-dashoffset:0}}
+.spin{transform-box:view-box;animation:spin 14s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.scan{animation:scan 3.4s ease-in-out infinite}@keyframes scan{0%{transform:translateY(0);opacity:0}10%{opacity:1}80%{opacity:1}100%{transform:translateY(230px);opacity:0}}
+.tw{animation:tw 3.4s steps(1) infinite}@keyframes tw{0%,30%{opacity:0}31%,100%{opacity:1}}
+</style><rect width="590" height="400" rx="28" fill="#16181D"/><text x="36" y="62" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Roboto, Arial, sans-serif" font-size="17" fill="#9AA0AB">RAG · PyTorch, ChromaDB, FastAPI</text><text x="34" y="114" font-family="Georgia, 'Iowan Old Style', 'Noto Serif', 'Times New Roman', serif" font-size="36" fill="#F1EFEA">SpecRAG</text><text x="36" y="170" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Roboto, Arial, sans-serif" font-size="18" fill="#9AA0AB">Cited answers over</text><text x="36" y="196" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Roboto, Arial, sans-serif" font-size="18" fill="#9AA0AB">15 official 5G specs.</text><text x="36" y="222" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Roboto, Arial, sans-serif" font-size="18" fill="#9AA0AB">9,577 chunks indexed.</text><text x="36" y="248" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Roboto, Arial, sans-serif" font-size="18" fill="#9AA0AB">Refuses rather than</text><text x="36" y="274" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Roboto, Arial, sans-serif" font-size="18" fill="#9AA0AB">hallucinates.</text><text x="36" y="366" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Roboto, Arial, sans-serif" font-size="19" fill="#F1EFEA">Repository <tspan fill="#FF5B33">→</tspan></text><g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" text-anchor="middle">
+    <rect x="262" y="150" width="96" height="34" rx="8" fill="#0E0F12" stroke="#2A2E37"/><text x="310" y="172" fill="#F1EFEA">dense</text>
+    <rect x="262" y="206" width="96" height="34" rx="8" fill="#0E0F12" stroke="#2A2E37"/><text x="310" y="228" fill="#F1EFEA">BM25</text>
+    <path d="M358 167 C 378 167, 378 190, 394 190 M358 223 C 378 223, 378 200, 394 200" fill="none" stroke="#9AA0AB" stroke-width="1.5"/>
+    <rect x="394" y="178" width="150" height="34" rx="8" fill="#0E0F12" stroke="#2A2E37"/><text x="469" y="200" fill="#F1EFEA">RRF + rerank</text>
+    <path d="M469 212 V232" stroke="#9AA0AB" stroke-width="1.5"/>
+    <rect x="394" y="232" width="150" height="34" rx="8" fill="#0E0F12" stroke="#FF5B33" stroke-dasharray="4 4"/><text x="469" y="254" fill="#FF5B33">relevance gate</text>
+    <path d="M469 266 V286" stroke="#9AA0AB" stroke-width="1.5"/>
+    <rect x="394" y="286" width="150" height="34" rx="8" fill="#0E0F12" stroke="#2A2E37"/><text x="469" y="308" fill="#F1EFEA">NLI verify</text>
+  </g>
+  <circle r="5" fill="#FF5B33"><animateMotion dur="3.2s" repeatCount="indefinite" path="M358 167 C 378 167, 378 190, 394 195 H469 V303"/></circle>
+  <g font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Roboto, Arial, sans-serif" font-size="14" text-anchor="middle">
+    <rect x="262" y="338" width="90" height="26" rx="13" fill="#5FD39A" fill-opacity=".15"/><text x="307" y="356" fill="#5FD39A">grounded</text>
+    <rect x="360" y="338" width="74" height="26" rx="13" fill="#D29922" fill-opacity=".15"/><text x="397" y="356" fill="#D29922">partial</text>
+    <rect x="442" y="338" width="82" height="26" rx="13" fill="#FF5B33" fill-opacity=".15"/><text x="483" y="356" fill="#FF5B33">refused</text>
+  </g></svg>

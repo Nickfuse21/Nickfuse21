@@ -39,7 +39,7 @@ def chip(x, y, text, fill=None, fg=FG, stroke=LINE, size=22):
 def row_a():
     me = base64.b64encode((OUT / "me.jpg").read_bytes()).decode()
     chips, x = [], 56
-    for t in ["Machine Learning Engineer", "Agentic AI", "FastAPI"]:
+    for t in ["Agentic AI", "RAG", "Computer vision", "OCR"]:
         c, w = chip(x, 470, t)
         chips.append(c)
         x += w + 12
@@ -60,35 +60,34 @@ def row_a():
     <image x="812" y="-20" width="388" height="400" preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,{me}" xlink:href="data:image/jpeg;base64,{me}"/>
     <rect x="812" y="0" width="388" height="360" fill="url(#sh)"/>
   </g>
-  <rect x="836" y="298" width="214" height="40" rx="20" fill="{INK}" fill-opacity=".8"/>
+  <rect x="836" y="298" width="196" height="40" rx="20" fill="{INK}" fill-opacity=".8"/>
   <circle class="ping" cx="858" cy="318" r="6" fill="{OK}"/><circle cx="858" cy="318" r="6" fill="{OK}"/>
-  <text x="874" y="325" font-family="{SANS}" font-size="19" fill="{FG}">Open to work</text>
+  <text x="874" y="325" font-family="{SANS}" font-size="19" fill="{FG}">Based in India</text>
 
   <rect x="812" y="380" width="388" height="180" rx="28" fill="{AC}"/>
-  <g class="spin" style="transform-origin:1130px 470px" opacity=".35">
-    <circle cx="1130" cy="470" r="52" fill="none" stroke="{INK}" stroke-width="2"/>
-    <ellipse cx="1130" cy="470" rx="22" ry="52" fill="none" stroke="{INK}" stroke-width="2"/>
-    <line x1="1078" y1="470" x2="1182" y2="470" stroke="{INK}" stroke-width="2"/>
-  </g>
-  <text x="840" y="452" font-family="{SANS}" font-size="20" fill="{INK}" fill-opacity=".75">Based in</text>
-  <text x="838" y="512" font-family="{SERIF}" font-size="58" fill="{INK}">India</text>
-  <text x="840" y="540" font-family="{SANS}" font-size="18" fill="{INK}" fill-opacity=".75">UTC +05:30</text>
+  <circle cx="1160" cy="430" r="8" fill="{INK}"/><circle class="ping" cx="1160" cy="430" r="8" fill="{INK}"/>
+  <text x="840" y="436" font-family="{SANS}" font-size="20" fill="{INK}" fill-opacity=".75">Currently</text>
+  <text x="838" y="486" font-family="{SERIF}" font-size="40" fill="{INK}">AI Software</text>
+  <text x="838" y="528" font-family="{SERIF}" font-size="40" fill="{INK}">Engineer</text>
+  <text x="1172" y="528" text-anchor="end" font-family="{SANS}" font-size="19" font-weight="600" fill="{INK}">Kalpit Ltd · UK</text>
 '''
-    return svg(1200, 581, body, "Hi, I'm Nikhil Pratap Singh. I build AI systems that businesses can actually trust. Open to work, based in India.")
+    return svg(1200, 581, body, "Hi, I'm Nikhil Pratap Singh. I build AI systems that businesses can actually trust. AI Software Engineer at Kalpit Ltd, UK. Based in India.")
 
 
 def row_b():
     w = 386
-    # tile 1: now building (paper)
+    # tile 1: what I do (paper)
+    items = [("Agentic systems", "agents with approval gates"), ("RAG and search", "grounded, cited answers"), ("Vision and OCR", "YOLOv8, Indic OCR"), ("Full-stack APIs", "FastAPI, React, TS")]
+    rows1 = ""
+    for i, (a1, b1) in enumerate(items):
+        y = 104 + i * 50
+        rows1 += (f'<rect x="32" y="{y - 13}" width="8" height="8" rx="2" fill="{AC}"/>'
+                  f'<text x="52" y="{y - 3}" font-family="{SANS}" font-size="19" font-weight="600" fill="#1D1B17">{a1}</text>'
+                  f'<text x="52" y="{y + 19}" font-family="{SANS}" font-size="15" fill="#6B655A">{b1}</text>')
     t1 = f'''
   <rect x="0" y="0" width="{w}" height="300" rx="28" fill="{PAPER}"/>
-  <text x="32" y="58" font-family="{SANS}" font-size="20" fill="#6B655A">Now building</text>
-  <text x="30" y="124" font-family="{SERIF}" font-size="50" fill="#1D1B17">OCR Pilot</text>
-  <text x="32" y="166" font-family="{SANS}" font-size="20" fill="#4A463F">An OCR API for Indian</text>
-  <text x="32" y="194" font-family="{SANS}" font-size="20" fill="#4A463F">paperwork, on plain CPUs.</text>
-  <rect x="32" y="234" width="{w - 64}" height="8" rx="4" fill="#DDD5C6"/>
-  <rect class="grow" x="32" y="234" width="{w - 64}" height="8" rx="4" fill="{AC}" style="animation-duration:3s"/>
-  <text x="32" y="274" font-family="{MONO}" font-size="16" fill="#6B655A">private beta</text>'''
+  <text x="32" y="58" font-family="{SANS}" font-size="20" fill="#6B655A">What I do</text>
+  {rows1}'''
     # tile 2: accuracy
     bars = ""
     for i, (lab, v) in enumerate([("Hindi", 97.8), ("Forms", 97.0), ("Sanskrit", 94.4)]):
@@ -104,7 +103,7 @@ def row_b():
   {bars}'''
     # tile 3: stack chips floating
     x0 = 2 * (w + 21)
-    rows = [["Python", "FastAPI"], ["PyTorch", "TensorFlow"], ["Postgres", "React"], ["Docker", "TypeScript"]]
+    rows = [["Python", "FastAPI"], ["PyTorch", "YOLOv8"], ["ChromaDB", "React"], ["Docker", "TypeScript"]]
     chips = ""
     for r, items in enumerate(rows):
         x = x0 + 32
@@ -175,6 +174,140 @@ def proj_ocr():
     return svg(600, 421, f'<g transform="translate(10 0)">{body}</g>', "OCR Pilot. Hindi, English, handwriting, GST and PAN fields. Scan a sample.")
 
 
+def tile(w, h, fill, body):
+    return f'<rect width="{w}" height="{h}" rx="28" fill="{fill}"/>{body}'
+
+
+def head(kicker, title_lines, desc_lines, link, dark=True, y0=62, size=36):
+    mu, fg, de = (MU, FG, MU) if dark else ("#6B655A", "#1D1B17", "#4A463F")
+    out = f'<text x="36" y="{y0}" font-family="{SANS}" font-size="17" fill="{mu}">{kicker}</text>'
+    y = y0 + 52
+    for t in title_lines:
+        out += f'<text x="34" y="{y}" font-family="{SERIF}" font-size="{size}" fill="{fg}">{t}</text>'
+        y += size + 6
+    y += 14
+    for t in desc_lines:
+        out += f'<text x="36" y="{y}" font-family="{SANS}" font-size="18" fill="{de}">{t}</text>'
+        y += 26
+    out += f'<text x="36" y="366" font-family="{SANS}" font-size="19" fill="{fg}">{link} <tspan fill="{AC}">→</tspan></text>'
+    return out
+
+
+FEAT_STYLE = "<style>.scan2{animation:scan2 3.4s ease-in-out infinite}@keyframes scan2{0%{transform:translateY(0);opacity:0}10%{opacity:1}80%{opacity:1}100%{transform:translateY(312px);opacity:0}}</style>"
+
+
+def featured():
+    stats = [("99.7%", "printed English"), ("97.8%", "Hindi"), ("97.0%", "forms (XFUND)"), ("18", "stress conditions")]
+    st = ""
+    for i, (n, l) in enumerate(stats):
+        x = 36 + i * 168
+        st += (f'<text x="{x}" y="318" font-family="{SERIF}" font-size="44" fill="#1D1B17">{n}</text>'
+               f'<text x="{x}" y="346" font-family="{SANS}" font-size="16" fill="#6B655A">{l}</text>')
+    chips, x = "", 36
+    for t in ["REST API", "MCP server", "Webhooks", "Excel export", "Docker"]:
+        c, cw = chip(x, 374, t, fg="#1D1B17", stroke="#CFC6B5", size=16)
+        chips += c
+        x += cw + 8
+    doc = f'''<g transform="translate(800 44) rotate(2.5)">
+    <rect width="330" height="360" rx="12" fill="#FFFFFF" stroke="#DDD5C6"/>
+    <text x="26" y="52" font-family="{SANS}" font-size="26" font-weight="600" fill="#1D1B17">कर बीजक · Invoice</text>
+    <text x="26" y="86" font-family="{SANS}" font-size="17" fill="#4A463F">Sharma Traders, Pune</text>
+    <text x="26" y="112" font-family="{MONO}" font-size="14" fill="#6B655A">GSTIN 27ABCDE1234F1Z5</text>
+    <line x1="26" y1="132" x2="304" y2="132" stroke="#DDD5C6" stroke-dasharray="4 4"/>
+    <text x="26" y="166" font-family="{SANS}" font-size="17" fill="#4A463F">चावल 25 kg</text><text x="304" y="166" text-anchor="end" font-family="{SANS}" font-size="17" fill="#4A463F">₹1,750</text>
+    <text x="26" y="198" font-family="{SANS}" font-size="17" fill="#4A463F">तेल 5 L</text><text x="304" y="198" text-anchor="end" font-family="{SANS}" font-size="17" fill="#4A463F">₹830</text>
+    <text x="26" y="230" font-family="{SANS}" font-size="17" fill="#4A463F">CGST + SGST 5%</text><text x="304" y="230" text-anchor="end" font-family="{SANS}" font-size="17" fill="#4A463F">₹129</text>
+    <line x1="26" y1="252" x2="304" y2="252" stroke="#DDD5C6" stroke-dasharray="4 4"/>
+    <text x="26" y="288" font-family="{SANS}" font-size="20" font-weight="600" fill="#1D1B17">Total</text><text x="304" y="288" text-anchor="end" font-family="{SANS}" font-size="20" font-weight="600" fill="#1D1B17">₹2,709</text>
+    <text x="26" y="332" font-family="'Segoe Print','Bradley Hand',cursive" font-size="19" fill="#264A9C">paid in cash, 14/12</text>
+    <rect class="tw" x="16" y="96" width="210" height="24" rx="4" fill="none" stroke="{AC}" stroke-width="1.5"/>
+    <rect class="tw" style="animation-delay:.15s" x="16" y="262" width="298" height="36" rx="4" fill="none" stroke="{AC}" stroke-width="1.5"/>
+    <rect class="tw" style="animation-delay:.3s" x="16" y="308" width="200" height="34" rx="4" fill="none" stroke="{AC}" stroke-width="1.5"/>
+    <g class="scan2"><rect x="0" y="0" width="330" height="46" fill="{AC}" fill-opacity=".12"/><rect x="0" y="46" width="330" height="2.5" fill="{AC}"/></g>
+  </g>'''
+    body = f'''<text x="36" y="62" font-family="{SANS}" font-size="18" fill="#6B655A">Flagship · private beta · Python, ONNX, CPU only</text>
+  <text x="34" y="128" font-family="{SERIF}" font-size="62" fill="#1D1B17">OCR Pilot</text>
+  <text x="36" y="176" font-family="{SANS}" font-size="21" fill="#4A463F">Production OCR for Indian paperwork. Hindi, English and</text>
+  <text x="36" y="204" font-family="{SANS}" font-size="21" fill="#4A463F">Sanskrit, handwriting, GST and PAN fields, on a plain CPU.</text>
+  <text x="36" y="232" font-family="{SANS}" font-size="21" fill="#4A463F">Returns JSON, Markdown or Excel.</text>
+  {st}{chips}{doc}'''
+    return svg(1200, 461, FEAT_STYLE + tile(1200, 440, PAPER, body),
+               "Flagship: OCR Pilot. Production OCR for Indian paperwork. 99.7% printed English, 97.8% Hindi, 97.0% forms.")
+
+
+def p_specrag():
+    vis = f'''<g font-family="{MONO}" font-size="14" text-anchor="middle">
+    <rect x="262" y="150" width="96" height="34" rx="8" fill="{INK}" stroke="{LINE}"/><text x="310" y="172" fill="{FG}">dense</text>
+    <rect x="262" y="206" width="96" height="34" rx="8" fill="{INK}" stroke="{LINE}"/><text x="310" y="228" fill="{FG}">BM25</text>
+    <path d="M358 167 C 378 167, 378 190, 394 190 M358 223 C 378 223, 378 200, 394 200" fill="none" stroke="{MU}" stroke-width="1.5"/>
+    <rect x="394" y="178" width="150" height="34" rx="8" fill="{INK}" stroke="{LINE}"/><text x="469" y="200" fill="{FG}">RRF + rerank</text>
+    <path d="M469 212 V232" stroke="{MU}" stroke-width="1.5"/>
+    <rect x="394" y="232" width="150" height="34" rx="8" fill="{INK}" stroke="{AC}" stroke-dasharray="4 4"/><text x="469" y="254" fill="{AC}">relevance gate</text>
+    <path d="M469 266 V286" stroke="{MU}" stroke-width="1.5"/>
+    <rect x="394" y="286" width="150" height="34" rx="8" fill="{INK}" stroke="{LINE}"/><text x="469" y="308" fill="{FG}">NLI verify</text>
+  </g>
+  <circle r="5" fill="{AC}"><animateMotion dur="3.2s" repeatCount="indefinite" path="M358 167 C 378 167, 378 190, 394 195 H469 V303"/></circle>
+  <g font-family="{SANS}" font-size="14" text-anchor="middle">
+    <rect x="262" y="338" width="90" height="26" rx="13" fill="{OK}" fill-opacity=".15"/><text x="307" y="356" fill="{OK}">grounded</text>
+    <rect x="360" y="338" width="74" height="26" rx="13" fill="#D29922" fill-opacity=".15"/><text x="397" y="356" fill="#D29922">partial</text>
+    <rect x="442" y="338" width="82" height="26" rx="13" fill="{AC}" fill-opacity=".15"/><text x="483" y="356" fill="{AC}">refused</text>
+  </g>'''
+    body = head("RAG · PyTorch, ChromaDB, FastAPI", ["SpecRAG"], ["Cited answers over", "15 official 5G specs.", "9,577 chunks indexed.", "Refuses rather than", "hallucinates."], "Repository")
+    return svg(600, 421, tile(590, 400, TILE, body + vis), "SpecRAG: retrieval-augmented answers over 3GPP Release-18 specs with hybrid search and NLI verification.")
+
+
+def p_retail():
+    body = head("Agentic vision · Python, FastAPI", ["Retail Loss", "Prevention"], ["Camera events checked", "against POS scans.", "Every alert explained", "as a reasoning chain."], "Repository")
+    vis = f'''<g transform="translate(266 96)">
+    <rect width="292" height="200" rx="10" fill="{INK}" stroke="{LINE}"/>
+    <rect x="12" y="12" width="120" height="80" rx="6" fill="none" stroke="{LINE}" stroke-dasharray="3 4"/><text x="20" y="32" font-family="{MONO}" font-size="12" fill="{MU}">aisle</text>
+    <rect x="160" y="12" width="120" height="80" rx="6" fill="none" stroke="{LINE}" stroke-dasharray="3 4"/><text x="168" y="32" font-family="{MONO}" font-size="12" fill="{MU}">checkout</text>
+    <rect x="160" y="106" width="120" height="80" rx="6" fill="none" stroke="{AC}" stroke-dasharray="3 4"/><text x="168" y="126" font-family="{MONO}" font-size="12" fill="{AC}">exit</text>
+    <path d="M60 70 C 80 140, 150 160, 220 152" fill="none" stroke="{MU}" stroke-width="1.5" stroke-dasharray="2 5"/>
+    <g><rect x="-15" y="-22" width="30" height="44" rx="4" fill="none" stroke="{AC}" stroke-width="2"/><circle r="5" fill="{FG}"/>
+      <animateMotion dur="5s" repeatCount="indefinite" path="M60 70 C 80 140, 150 160, 220 152"/></g>
+    <text x="12" y="186" font-family="{MONO}" font-size="12" fill="{OK}">POS: no scan</text>
+  </g>
+  <text x="266" y="330" font-family="{MONO}" font-size="12.5" fill="{MU}">pickup → conceal → exit → POS → verdict</text>'''
+    return svg(600, 421, f'<g transform="translate(10 0)">{tile(590, 400, TILE, body + vis)}</g>', "Retail loss prevention: vision events, zone trajectories and POS cross-checks with explainable verdicts.")
+
+
+def p_procure():
+    bars = ""
+    for i, (n, v) in enumerate([("Supplier A", 92), ("Supplier C", 81), ("Supplier B", 64)]):
+        y = 196 + i * 50
+        bars += (f'<text x="276" y="{y}" font-family="{SANS}" font-size="15" fill="#1D1B17">{n}</text>'
+                 f'<text x="556" y="{y}" text-anchor="end" font-family="{SANS}" font-size="15" fill="#1D1B17">{v}</text>'
+                 f'<rect x="276" y="{y + 10}" width="280" height="7" rx="3.5" fill="#DDD5C6"/>'
+                 f'<rect class="grow" style="animation-delay:{.4 + i * .25}s" x="276" y="{y + 10}" width="{280 * v / 100:.0f}" height="7" rx="3.5" fill="{AC if i == 0 else "#1D1B17"}"/>')
+    vis = f'''<rect x="262" y="98" width="304" height="52" rx="10" fill="#FFFFFF" stroke="#DDD5C6"/>
+  <text x="278" y="130" font-family="'Segoe Print','Bradley Hand',cursive" font-size="15" fill="#264A9C">need 500 steel brackets, M8…</text>
+  {bars}'''
+    body = head("Full-stack · TypeScript, React, Prisma", ["ProcureForge", "AI"], ["Rough notes become an", "RFQ spec; suppliers", "are ranked with", "reasons."], "Repository", dark=False)
+    return svg(600, 421, tile(590, 400, PAPER, body + vis), "ProcureForge AI: drafts RFQ specs from notes and ranks suppliers with a rationale.")
+
+
+def p_ops():
+    import math
+    names = ["ingest", "detect", "decide", "approve", "execute", "evaluate"]
+    cx, cy, R = 452, 222, 98
+    nodes = ""
+    for i, n in enumerate(names):
+        a = -math.pi / 2 + i * math.pi / 3
+        x, y = cx + math.cos(a) * R, cy + math.sin(a) * R
+        gate = n == "approve"
+        dash = ' stroke-dasharray="4 4"' if gate else ""
+        col = AC if gate else LINE
+        tcol = AC if gate else FG
+        nodes += (f'<circle cx="{x:.0f}" cy="{y:.0f}" r="31" fill="{INK}" stroke="{col}" stroke-width="1.5"{dash}/>'
+                  f'<text x="{x:.0f}" y="{y + 5:.0f}" text-anchor="middle" font-family="{SANS}" font-size="13" fill="{tcol}">{n}</text>')
+    vis = (f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="{LINE}" stroke-width="1.5"/>{nodes}'
+           f'<circle r="7" fill="{AC}"><animateMotion dur="8s" repeatCount="indefinite" keyPoints="0;.5;.5;1" keyTimes="0;.42;.58;1" calcMode="linear" '
+           f'path="M{cx} {cy - R} a{R} {R} 0 1 1 0 {2 * R} a{R} {R} 0 1 1 0 {-2 * R}"/></circle>')
+    body = head("Agentic AI · Python, FastAPI, React", ["AI Ops", "Manager"], ["Detects issues, decides", "with rules + ML +", "reasoning, waits for", "sign-off, then learns."], "Repository")
+    return svg(600, 421, f'<g transform="translate(10 0)">{tile(590, 400, TILE, body + vis)}</g>', "Autonomous AI Ops Manager: agents that detect, decide, wait for approval and learn from outcomes.")
+
+
 def pill(label, primary=False):
     w = int(len(label) * 11 + 64)
     f, fg = (AC, INK) if primary else (TILE, FG)
@@ -185,8 +318,9 @@ def pill(label, primary=False):
 if __name__ == "__main__":
     (OUT / "bento-a.svg").write_text(row_a(), encoding="utf-8")
     (OUT / "bento-b.svg").write_text(row_b(), encoding="utf-8")
-    (OUT / "bento-ops.svg").write_text(proj_ops(), encoding="utf-8")
-    (OUT / "bento-ocr.svg").write_text(proj_ocr(), encoding="utf-8")
+    (OUT / "feat-ocr.svg").write_text(featured(), encoding="utf-8")
+    for n, f in [("specrag", p_specrag), ("retail", p_retail), ("procure", p_procure), ("ops", p_ops)]:
+        (OUT / f"proj-{n}.svg").write_text(f(), encoding="utf-8")
     for name, lab, p in [("portfolio", "Interactive portfolio →", True), ("email", "Email", False), ("linkedin", "LinkedIn", False)]:
         (OUT / f"pill-{name}.svg").write_text(pill(lab, p), encoding="utf-8")
     print("ok")

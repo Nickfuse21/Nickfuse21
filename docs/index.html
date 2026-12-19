@@ -80,7 +80,7 @@ nav .links{display:flex;gap:10px;justify-content:flex-end;color:var(--line)}nav 
 .hero .side ul{list-style:none;display:grid;gap:8px;color:var(--mu);padding-bottom:22px;border-bottom:1px solid var(--line)}
 .hero .side ul li{display:flex;justify-content:space-between}.hero .side ul li i{font-style:normal;color:var(--line);font-family:var(--mono);font-size:11px}
 .hero .side .help{display:inline-block;margin-top:18px;color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;transition:color .25s}.hero .side .help:hover{color:var(--ac)}
-.hero .side .bio{color:var(--mu);line-height:1.55}.hero .side .bio b{color:var(--ink);font-weight:500}
+.hero .side .bio{color:var(--mu);line-height:1.55;text-shadow:0 1px 14px #000,0 0 30px #000}.hero .side .bio b{color:var(--ink);font-weight:500}
 .hero .side .avail{display:flex;align-items:center;gap:9px;margin-top:16px;color:var(--ink);font-size:13px}
 .avail i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--ok);animation:ping 2s infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(156,191,154,.6)}70%,100%{box-shadow:0 0 0 10px rgba(156,191,154,0)}}
@@ -303,6 +303,21 @@ nav .links{display:flex;gap:10px;justify-content:flex-end;color:var(--line)}nav 
 main>section.band:nth-of-type(even):not(.paper){background:#101010}
 main>section.band{border-top:1px solid #151515}
 @media(prefers-reduced-motion:reduce){.js main>section.band.sx{clip-path:none;transform:none;opacity:1}}
+
+nav .links{align-items:center}
+nav .links .cn{margin-left:10px;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:99px;background:var(--ink);color:var(--bg)!important;font-weight:500;transition:background .25s,color .25s}
+nav .links .cn:hover{background:var(--ac);color:#fff!important}
+@media(max-width:1280px){nav .soc{display:none}nav{grid-template-columns:1fr auto}}
+@media(max-width:1100px){nav .links a[href="#research"],nav .links a[href="#demo"],nav .links a[href="#deploy"],nav .links a[href="#ask"]{display:none}nav .links i{display:none}nav .links{gap:18px}}
+@media(max-width:820px){nav .links a:not(.cn){display:none}}
+@media(max-width:1320px) and (min-width:901px){
+ .hero .photo{right:-4%;width:60vw}
+ .hero .in-wrap{grid-template-columns:minmax(0,1fr);max-width:62vw}
+ .hero h1{font-size:6.6vw}
+ .hero .side{padding-top:0;display:block}
+ .hero .side>div:first-child{display:none}
+ .hero .side .bio{max-width:44ch;margin-top:8px}
+}
 .skills{margin-top:48px;border-top:1px solid var(--line)}
 .sk{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;padding:26px 0;border-bottom:1px solid var(--line);align-items:baseline;transition:padding .4s var(--ease)}
 .sk:hover{padding-left:12px}
@@ -347,7 +362,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 <nav id="nav">
   <a class="hi" href="#top"><span id="greet" style="margin:0;color:var(--ink)">Good morning!</span><span id="clock">New Delhi</span></a>
   <div class="soc"><b>Socials</b><a href="https://www.linkedin.com/in/nikhil-pratap-singh21/" target="_blank" rel="noopener">li</a>/<a href="https://github.com/Nickfuse21" target="_blank" rel="noopener">gh</a>/<a href="#contact">mail</a></div>
-  <div class="links"><a href="#top">Index</a><i>/</i><a href="#about">About</a><i>/</i><a href="#research">Research</a><i>/</i><a href="#work">Projects</a><i>/</i><a href="#demo">Demo</a><i>/</i><a href="#deploy">Deploy</a><i>/</i><a href="#ask">Ask</a><i>/</i><a href="#contact">Contact</a></div>
+  <div class="links"><a href="#top">Index</a><i>/</i><a href="#about">About</a><i>/</i><a href="#research">Research</a><i>/</i><a href="#work">Projects</a><i>/</i><a href="#demo">Demo</a><i>/</i><a href="#deploy">Deploy</a><i>/</i><a href="#ask">Ask</a><i>/</i><a href="#contact">Contact</a><a class="cn" href="https://www.linkedin.com/in/nikhil-pratap-singh21/" target="_blank" rel="noopener">Connect <svg width="12" height="12" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
 </nav>
 
 <header class="band hero" id="top">

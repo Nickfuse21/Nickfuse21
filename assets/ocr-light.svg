@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="A scanned Hindi and English invoice goes in, structured JSON comes out.">
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" fill="#59636E">
+    <text x="0" y="24">INPUT · scan, photo or PDF</text>
+    <text x="700" y="24">OUTPUT · structured JSON</text>
+  </g>
+  <rect x="0" y="44" width="500" height="236" rx="4" fill="#F6F8FA" stroke="#D1D9E0" stroke-width="1.5"/>
+  <g font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" fill="#1F2328">
+    <text x="32" y="100" font-size="30">बिक्री चालान</text>
+    <text x="32" y="148" font-size="24">Sharma Traders, Pune</text>
+    <text x="32" y="194" font-size="24">Total  ₹ 12,480.00</text>
+    <text x="32" y="240" font-size="24" font-style="italic" fill="#59636E">paid in cash, 14/12</text>
+  </g>
+  <rect x="20" y="166" width="300" height="40" rx="3" fill="none" stroke="#E5532D" stroke-width="1.5"/>
+  <line x1="530" y1="162" x2="668" y2="162" stroke="#59636E" stroke-width="1.5"/>
+  <path d="M658 156 L668 162 L658 168" fill="none" stroke="#59636E" stroke-width="1.5"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="22" fill="#1F2328">
+    <text x="700" y="90">{</text>
+    <text x="728" y="126"><tspan fill="#59636E">"lang":</tspan> "hi+en",</text>
+    <text x="728" y="162"><tspan fill="#59636E">"seller":</tspan> "Sharma Traders",</text>
+    <text x="728" y="198"><tspan fill="#59636E">"total":</tspan> <tspan fill="#E5532D">12480.00</tspan>,</text>
+    <text x="728" y="234"><tspan fill="#59636E">"handwritten":</tspan> true</text>
+    <text x="700" y="270">}</text>
+  </g>
+</svg>

@@ -11,14 +11,16 @@
     <text x="32" y="240" font-size="24" font-style="italic" fill="#59636E">paid in cash, 14/12</text>
   </g>
   <rect x="20" y="166" width="300" height="40" rx="3" fill="none" stroke="#E5532D" stroke-width="1.5"/>
+  <g><rect x="2" y="46" width="496" height="2" fill="#E5532D" opacity=".7"/><animateTransform attributeName="transform" type="translate" values="0 0;0 230;0 230" keyTimes="0;.5;1" dur="5s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.5;.55;1" dur="5s" repeatCount="indefinite"/></g>
   <line x1="530" y1="162" x2="668" y2="162" stroke="#59636E" stroke-width="1.5"/>
   <path d="M658 156 L668 162 L658 168" fill="none" stroke="#59636E" stroke-width="1.5"/>
+  <style>.j{opacity:0;animation:j 5s infinite}.j1{animation-delay:.0s}@keyframes j{0%,45%{opacity:0}55%,95%{opacity:1}100%{opacity:0}}</style>
   <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="22" fill="#1F2328">
     <text x="700" y="90">{</text>
-    <text x="728" y="126"><tspan fill="#59636E">"lang":</tspan> "hi+en",</text>
-    <text x="728" y="162"><tspan fill="#59636E">"seller":</tspan> "Sharma Traders",</text>
-    <text x="728" y="198"><tspan fill="#59636E">"total":</tspan> <tspan fill="#E5532D">12480.00</tspan>,</text>
-    <text x="728" y="234"><tspan fill="#59636E">"handwritten":</tspan> true</text>
+    <text class="j" style="animation-delay:0.00s" x="728" y="126"><tspan fill="#59636E">"lang":</tspan> "hi+en",</text>
+    <text class="j" style="animation-delay:0.25s" x="728" y="162"><tspan fill="#59636E">"seller":</tspan> "Sharma Traders",</text>
+    <text class="j" style="animation-delay:0.50s" x="728" y="198"><tspan fill="#59636E">"total":</tspan> <tspan fill="#E5532D">12480.00</tspan>,</text>
+    <text class="j" style="animation-delay:0.75s" x="728" y="234"><tspan fill="#59636E">"handwritten":</tspan> true</text>
     <text x="700" y="270">}</text>
   </g>
 </svg>

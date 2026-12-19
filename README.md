@@ -11,6 +11,35 @@ Lately that means agentic systems. Software that watches, reasons and acts, but 
 
 <br />
 
+### Human in the loop
+
+My agents never act on anything risky without a person signing off. Here, that person is you. Read the proposal, make the call, and the agent will play out what happens next and write your decision to the audit log below.
+
+<!-- LOOP:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/loop-dark.svg?r=1" />
+  <img src="./assets/loop-light.svg?r=1" width="100%" alt="Pending decision for round 1" />
+</picture>
+
+<p>
+  <a href="https://github.com/Nickfuse21/Nickfuse21/issues/new?title=loop%3A%20approve%20%231&body=Just%20press%20Submit.%20The%20agent%20will%20act%20on%20your%20call%20and%20update%20the%20profile%20in%20about%20a%20minute."><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-approve-dark.svg" /><img src="./assets/btn-approve-light.svg" height="52" alt="Approve" /></picture></a>
+  &nbsp;
+  <a href="https://github.com/Nickfuse21/Nickfuse21/issues/new?title=loop%3A%20reject%20%231&body=Just%20press%20Submit.%20The%20agent%20will%20act%20on%20your%20call%20and%20update%20the%20profile%20in%20about%20a%20minute."><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-reject-dark.svg" /><img src="./assets/btn-reject-light.svg" height="52" alt="Reject" /></picture></a>
+</p>
+
+<sub>0 decisions so far from 0 reviewers · 0 approved · 0 rejected · Each button opens a pre-filled issue; just press Submit.</sub>
+
+<details>
+<summary><b>Audit log</b></summary>
+<br />
+
+<sub>No decisions yet. Be the first reviewer.</sub>
+
+</details>
+<!-- LOOP:END -->
+
+<br />
+
 ### Selected work
 
 <br />
@@ -26,6 +55,17 @@ A local-first decision engine for business operations. It spots a problem, propo
   <img src="./assets/ops-light.svg" width="100%" alt="Agent lifecycle: ingest, detect, decide, human approval, execute, evaluate, then learn and repeat." />
 </picture>
 
+<details>
+<summary><b>Under the hood</b></summary>
+<br />
+
+- **Hybrid scoring.** Every proposal carries a rule check, a forecast score and a reasoning score, so it is never a black-box guess.
+- **Approval gates.** Actions wait for a person to sign off before they run, exactly like the game above.
+- **Audit trail.** Inputs, scores, the decision and its outcome are persisted, so any action can be explained later.
+- **Scenario simulator.** Replay what-if situations and watch the trend dashboard before trusting the agents with real data.
+
+</details>
+
 <br /><br />
 
 **OCR Pilot** &nbsp;·&nbsp; Private beta
@@ -38,6 +78,17 @@ Document OCR built for Indian paperwork: mixed Hindi and English, Sanskrit, hand
   <source media="(prefers-color-scheme: dark)" srcset="./assets/ocr-dark.svg" />
   <img src="./assets/ocr-light.svg" width="100%" alt="A scanned Hindi and English invoice goes in, structured JSON comes out." />
 </picture>
+
+<details>
+<summary><b>Under the hood</b></summary>
+<br />
+
+- **Hybrid Devanagari reading.** A fast line detector finds the text, then a second recogniser re-reads Hindi lines and the more confident answer wins.
+- **Handwriting mode.** Switches on automatically when printed-text confidence drops, so a scribbled note on a printed bill is still read.
+- **Field extraction.** GSTIN, PAN, IFSC, totals and dates are pulled out and checksum-validated, not just copied.
+- **Built for messy input.** Blurred phone photos, skewed scans and low light are part of the test suite, not an afterthought.
+
+</details>
 
 <br />
 

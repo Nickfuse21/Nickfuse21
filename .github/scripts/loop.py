@@ -112,8 +112,7 @@ def card(state, t):
     my = h - 46
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="{h}" viewBox="0 0 1200 {h}" role="img" aria-label="Pending decision: {escape(s['proposal'])}. {escape(s['signal'])}">
   <style>.p{{animation:p 1.6s ease-in-out infinite}}@keyframes p{{0%,100%{{opacity:1}}50%{{opacity:.2}}}}</style>
-  <rect x="1" y="1" width="1198" height="{h - 2}" rx="6" fill="{t['sf']}" stroke="{t['ln']}" stroke-width="1.5"/>
-  <rect x="1" y="1" width="6" height="{h - 2}" rx="3" fill="{AC}"/>
+  <rect x="1" y="1" width="1198" height="{h - 2}" rx="28" fill="{t['sf']}" stroke="{t['ln']}" stroke-width="1.5"/>
   <g font-family="{MONO}" font-size="20" letter-spacing="2" fill="{t['mu']}">
     <text x="40" y="56">ROUND {state['round']:03d} · {escape(s['area'].upper())}</text>
     <circle class="p" cx="{1160 - 330}" cy="49" r="7" fill="{AC}"/>

@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="404" viewBox="0 0 1200 404" role="img" aria-label="Pending decision: Hold the payment of ₹4.2 lakh for manual review. A vendor&#x27;s bank details changed 40 minutes before a large invoice.">
   <style>.p{animation:p 1.6s ease-in-out infinite}@keyframes p{0%,100%{opacity:1}50%{opacity:.2}}</style>
-  <rect x="1" y="1" width="1198" height="402" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1.5"/>
-  <rect x="1" y="1" width="6" height="402" rx="3" fill="#E5532D"/>
+  <rect x="1" y="1" width="1198" height="402" rx="28" fill="#161B22" stroke="#30363D" stroke-width="1.5"/>
   <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="20" letter-spacing="2" fill="#8B949E">
     <text x="40" y="56">ROUND 002 · PAYMENTS</text>
     <circle class="p" cx="830" cy="49" r="7" fill="#E5532D"/>

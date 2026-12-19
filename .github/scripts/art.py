@@ -15,12 +15,16 @@ def header(t):
     <text x="1200" y="30" text-anchor="end">ML ENGINEER · INDIA</text>
   </g>
   <rect x="0" y="52" width="1200" height="1" fill="{t['ln']}"/>
+  <style>.u{{opacity:0;animation:u .9s cubic-bezier(.2,.8,.2,1) forwards}}@keyframes u{{from{{opacity:0;transform:translateY(24px)}}to{{opacity:1;transform:none}}}}
+  .k{{stroke-dasharray:180;stroke-dashoffset:180;animation:k 1s 1.3s ease-out forwards}}@keyframes k{{to{{stroke-dashoffset:0}}}}
+  .bl{{animation:bl 1.4s 2s ease-in-out infinite}}@keyframes bl{{50%{{opacity:.25}}}}</style>
   <g font-family="{SERIF}" font-size="84" fill="{t['fg']}" letter-spacing="-1.5">
-    <text x="-4" y="160">I build AI systems</text>
-    <text x="-4" y="258">that businesses can</text>
-    <text x="-4" y="356">actually <tspan fill="{AC}" font-style="italic">trust.</tspan></text>
+    <text class="u" x="-4" y="160">I build AI systems</text>
+    <text class="u" style="animation-delay:.15s" x="-4" y="258">that businesses can</text>
+    <text class="u" style="animation-delay:.3s" x="-4" y="356">actually <tspan fill="{AC}" font-style="italic">trust.</tspan></text>
   </g>
-  <rect x="0" y="401" width="14" height="14" fill="{AC}"/>
+  <path class="k" d="M294 374 C 340 367, 400 369, 458 363" fill="none" stroke="{AC}" stroke-width="3" stroke-linecap="round"/>
+  <rect class="bl" x="0" y="401" width="14" height="14" fill="{AC}"/>
   <text x="28" y="415" font-family="{MONO}" font-size="22" letter-spacing="0.5" fill="{t['mu']}">Open to Software Engineer and AI Engineer roles</text>
 </svg>'''
 
@@ -96,6 +100,20 @@ def btn(label,t,primary):
   <text x="66" y="33" font-family="{SANS}" font-size="19" font-weight="600" fill="{tc}">{label}</text>
 </svg>'''
 
+def site(t):
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="150" viewBox="0 0 1200 150" role="img" aria-label="Open the interactive portfolio">
+  <style>.ar{{animation:ar 1.6s ease-in-out infinite}}@keyframes ar{{50%{{transform:translateX(10px)}}}}
+  .sp{{transform-origin:110px 75px;animation:sp 9s linear infinite}}@keyframes sp{{to{{transform:rotate(360deg)}}}}</style>
+  <rect x="1" y="1" width="1198" height="148" rx="10" fill="{t['sf']}" stroke="{t['ln']}" stroke-width="1.5"/>
+  <g class="sp"><circle cx="110" cy="75" r="40" fill="none" stroke="{t['ln']}" stroke-width="1.5"/>
+  <circle cx="110" cy="35" r="7" fill="{AC}"/></g>
+  <text x="190" y="68" font-family="{SERIF}" font-size="40" fill="{t['fg']}">Open the interactive portfolio</text>
+  <text x="190" y="104" font-family="{SANS}" font-size="21" fill="{t['mu']}">Approve an agent's decisions, scan a Hindi invoice live, explore the work.</text>
+  <g class="ar"><path d="M1090 75 h50 M1122 57 l18 18 -18 18" fill="none" stroke="{t['fg']}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>'''
+
+for name,t in THEMES.items():
+    open(f'{OUT}/site-{name}.svg','w').write(site(t))
 for name,t in THEMES.items():
     open(f'{OUT}/btn-approve-{name}.svg','w').write(btn('Approve',t,True))
     open(f'{OUT}/btn-reject-{name}.svg','w').write(btn('Reject',t,False))

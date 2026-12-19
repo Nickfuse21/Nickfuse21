@@ -4,11 +4,15 @@
     <text x="1200" y="30" text-anchor="end">ML ENGINEER · INDIA</text>
   </g>
   <rect x="0" y="52" width="1200" height="1" fill="#30363D"/>
+  <style>.u{opacity:0;animation:u .9s cubic-bezier(.2,.8,.2,1) forwards}@keyframes u{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  .k{stroke-dasharray:180;stroke-dashoffset:180;animation:k 1s 1.3s ease-out forwards}@keyframes k{to{stroke-dashoffset:0}}
+  .bl{animation:bl 1.4s 2s ease-in-out infinite}@keyframes bl{50%{opacity:.25}}</style>
   <g font-family="Georgia, 'Iowan Old Style', 'Noto Serif', 'Times New Roman', serif" font-size="84" fill="#E6EDF3" letter-spacing="-1.5">
-    <text x="-4" y="160">I build AI systems</text>
-    <text x="-4" y="258">that businesses can</text>
-    <text x="-4" y="356">actually <tspan fill="#E5532D" font-style="italic">trust.</tspan></text>
+    <text class="u" x="-4" y="160">I build AI systems</text>
+    <text class="u" style="animation-delay:.15s" x="-4" y="258">that businesses can</text>
+    <text class="u" style="animation-delay:.3s" x="-4" y="356">actually <tspan fill="#E5532D" font-style="italic">trust.</tspan></text>
   </g>
-  <rect x="0" y="401" width="14" height="14" fill="#E5532D"/>
+  <path class="k" d="M294 374 C 340 367, 400 369, 458 363" fill="none" stroke="#E5532D" stroke-width="3" stroke-linecap="round"/>
+  <rect class="bl" x="0" y="401" width="14" height="14" fill="#E5532D"/>
   <text x="28" y="415" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="22" letter-spacing="0.5" fill="#8B949E">Open to Software Engineer and AI Engineer roles</text>
 </svg>

@@ -5,6 +5,10 @@
 
 <br />
 
+<a href="https://nickfuse21.github.io/Nickfuse21/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/site-dark.svg" /><img src="./assets/site-light.svg" width="100%" alt="Open the interactive portfolio" /></picture></a>
+
+<br />
+
 I'm a machine learning engineer who cares more about what happens after the demo. Most of my work sits between a model and the business that depends on it: the data pipeline in front, the API around it, the decision logic, and the logging that lets someone explain what it did on a Tuesday three weeks ago.
 
 Lately that means agentic systems. Software that watches, reasons and acts, but only inside limits people can see and override.

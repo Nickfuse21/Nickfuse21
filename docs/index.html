@@ -260,6 +260,41 @@ nav .links{display:flex;gap:10px;justify-content:flex-end;color:var(--line)}nav 
 .cr:first-of-type .tr i{background:var(--ac)}
 .cr em{font:500 13px var(--mono);font-style:normal;color:var(--mu);text-align:right}
 .pub.in .cr .tr u{opacity:1}
+.ask .grid2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:start}
+@media(max-width:900px){.ask .grid2{grid-template-columns:minmax(0,1fr)}}
+.ask .steps{list-style:none;margin-top:36px;display:grid;gap:0;border-top:1px solid var(--line)}
+.ask .steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--mu)}
+.ask .steps li b{display:block;color:var(--ink);font-weight:600}
+.ask .steps i{font:500 12px var(--mono);font-style:normal;color:var(--ac);padding-top:3px}
+.qf{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,40px);position:relative;overflow:hidden}
+.qf .rw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+@media(max-width:600px){.qf .rw{grid-template-columns:minmax(0,1fr)}}
+.qf .full{grid-column:1/-1}
+.fl{position:relative;display:block}
+.fl input,.fl textarea,.fl select{width:100%;font:16px/1.4 var(--sans);color:var(--ink);background:#0c0c0c;border:1px solid var(--line);border-radius:14px;padding:24px 16px 10px;outline:none;transition:border-color .25s,box-shadow .25s;appearance:none;-webkit-appearance:none}
+.fl textarea{min-height:150px;resize:vertical}
+.fl select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238a8a8a' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+.fl span{position:absolute;left:17px;top:17px;font-size:15px;color:var(--mu);pointer-events:none;transition:transform .25s var(--ease),font-size .25s,color .25s;transform-origin:left}
+.fl input:focus,.fl textarea:focus,.fl select:focus{border-color:var(--ac);box-shadow:0 0 0 4px rgba(255,74,28,.12)}
+.fl input:focus+span,.fl input:not(:placeholder-shown)+span,.fl textarea:focus+span,.fl textarea:not(:placeholder-shown)+span,.fl select+span{transform:translateY(-10px);font-size:11.5px;color:var(--mu);letter-spacing:.02em}
+.fl input:focus+span,.fl textarea:focus+span{color:var(--ac)}
+.fl input:user-invalid,.fl textarea:user-invalid{border-color:#c0392b}
+.chipset{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chipset label{cursor:pointer}.chipset input{position:absolute;opacity:0;pointer-events:none}
+.chipset span{display:inline-block;font-size:14px;padding:8px 14px;border:1px solid var(--line);border-radius:99px;color:var(--mu);transition:all .25s}
+.chipset input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chipset input:focus-visible+span{outline:2px solid var(--ac);outline-offset:2px}
+.qf .lbl{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mu);margin-bottom:10px}
+.qf .foot{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between;margin-top:22px}
+.qf .foot p{font-size:13px;color:var(--mu);max-width:40ch}
+.qf .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.qf button[type=submit][disabled]{opacity:.7;cursor:progress}
+.qf .ok{position:absolute;inset:0;background:var(--card);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;padding:clamp(22px,3vw,40px);opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.qf.sent .ok{opacity:1;pointer-events:auto;transform:none}
+.qf .ok svg{width:56px;height:56px}.qf .ok svg path{stroke-dasharray:40;stroke-dashoffset:40;transition:stroke-dashoffset .8s .3s var(--ease)}.qf.sent .ok svg path{stroke-dashoffset:0}
+.qf .ok h3{font:700 clamp(30px,3.4vw,46px)/1 var(--disp);letter-spacing:-.035em;text-transform:uppercase}
+.qf .ok p{color:var(--mu);max-width:46ch}
+.qf .err{display:none;margin-top:14px;font-size:14px;color:#ff8a6b}.qf.bad .err{display:block}
 .skills{margin-top:48px;border-top:1px solid var(--line)}
 .sk{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;padding:26px 0;border-bottom:1px solid var(--line);align-items:baseline;transition:padding .4s var(--ease)}
 .sk:hover{padding-left:12px}
@@ -304,7 +339,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 <nav id="nav">
   <a class="hi" href="#top"><span id="greet" style="margin:0;color:var(--ink)">Good morning!</span><span id="clock">New Delhi</span></a>
   <div class="soc"><b>Socials</b><a href="https://www.linkedin.com/in/nikhil-pratap-singh21/" target="_blank" rel="noopener">li</a>/<a href="https://github.com/Nickfuse21" target="_blank" rel="noopener">gh</a>/<a href="#contact">mail</a></div>
-  <div class="links"><a href="#top">Index</a><i>/</i><a href="#about">About</a><i>/</i><a href="#research">Research</a><i>/</i><a href="#work">Projects</a><i>/</i><a href="#demo">Demo</a><i>/</i><a href="#deploy">Deploy</a><i>/</i><a href="#contact">Contact</a></div>
+  <div class="links"><a href="#top">Index</a><i>/</i><a href="#about">About</a><i>/</i><a href="#research">Research</a><i>/</i><a href="#work">Projects</a><i>/</i><a href="#demo">Demo</a><i>/</i><a href="#deploy">Deploy</a><i>/</i><a href="#ask">Ask</a><i>/</i><a href="#contact">Contact</a></div>
 </nav>
 
 <header class="band hero" id="top">
@@ -536,6 +571,44 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   </div>
 </div></section>
 
+<section class="band ask" id="ask"><div class="wrap">
+  <div class="kick rv">Queries</div>
+  <div class="grid2">
+    <div>
+      <h2 class="rv">Have a <em>question?</em></h2>
+      <p class="lead rv" style="margin-top:22px">Hiring, a project idea, or just curious how something here works. Send it over and I'll reply personally, usually within a day.</p>
+      <ol class="steps rv">
+        <li><i>01</i><div><b>You write</b>Tell me who you are and what you need.</div></li>
+        <li><i>02</i><div><b>It lands in my inbox</b>Straight to my email, nothing in between.</div></li>
+        <li><i>03</i><div><b>I reply</b>To the email you leave, within 24 hours on working days.</div></li>
+      </ol>
+    </div>
+    <form class="qf rv" id="qf" action="https://formsubmit.co/nikhilpratap5683@gmail.com" method="POST" novalidate>
+      <div class="lbl">I'm reaching out about</div>
+      <div class="chipset" role="radiogroup" aria-label="Topic">
+        <label><input type="radio" name="topic" value="Hiring / job opportunity" checked><span>Hiring</span></label>
+        <label><input type="radio" name="topic" value="Project or freelance work"><span>A project</span></label>
+        <label><input type="radio" name="topic" value="Question about my work"><span>A question</span></label>
+        <label><input type="radio" name="topic" value="Something else"><span>Something else</span></label>
+      </div>
+      <div class="rw">
+        <label class="fl"><input name="name" type="text" placeholder=" " autocomplete="name" required maxlength="80"><span>Your name *</span></label>
+        <label class="fl"><input name="email" type="email" placeholder=" " autocomplete="email" required maxlength="120"><span>Email *</span></label>
+        <label class="fl"><input name="phone" type="tel" placeholder=" " autocomplete="tel" maxlength="30"><span>Phone (optional)</span></label>
+        <label class="fl"><input name="company" type="text" placeholder=" " autocomplete="organization" maxlength="100"><span>Company or role (optional)</span></label>
+        <label class="fl full"><textarea name="message" placeholder=" " required maxlength="3000"></textarea><span>Your question or message *</span></label>
+      </div>
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="_subject" value="New query from your portfolio">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <div class="foot"><p>Your details are only used to reply to you. Never shared.</p><button class="btn p mag" type="submit" id="qbtn">Send message <svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 9h11M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
+      <p class="err" role="alert">That didn't go through. Please email me directly at nikhilpratap5683@gmail.com.</p>
+      <div class="ok" aria-live="polite"><svg viewBox="0 0 56 56" fill="none"><circle cx="28" cy="28" r="27" stroke="var(--line)"/><path d="M17 29l7 7 15-16" stroke="var(--ac)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Message sent.</h3><p id="okp">Thanks! It's in my inbox now. I'll reply to your email soon.</p><button type="button" class="btn mag" id="qagain">Send another</button></div>
+    </form>
+  </div>
+</div></section>
+
 <section class="band contact" id="contact"><div class="wrap">
   <div class="kick rv">Contact</div>
   <h2 class="rv">Let's build<br>something <em>real.</em></h2>
@@ -597,6 +670,19 @@ if(!RM){lv.forEach(l=>{l.classList.remove('on');l.querySelector('button').setAtt
 
 {const pb=$('#pub');const go=()=>{pb.classList.add('in');pb.querySelectorAll('.tr i').forEach(i=>i.style.width=i.dataset.w+'%')};
 if(RM)go();else{const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();go()}},{threshold:.3});io.observe(pb)}}
+
+{const f=$('#qf'),b=$('#qbtn');
+f.addEventListener('submit',async e=>{e.preventDefault();f.classList.remove('bad');
+  if(!f.checkValidity()){f.querySelectorAll('input,textarea').forEach(x=>{if(!x.checkValidity())x.style.borderColor='#c0392b';else x.style.borderColor=''});const bad=f.querySelector(':invalid');bad&&bad.focus();return}
+  if(f.elements._honey.value)return;
+  b.disabled=true;const t=b.innerHTML;b.textContent='Sending…';
+  try{const r=await fetch('https://formsubmit.co/ajax/nikhilpratap5683@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
+    const j=await r.json().catch(()=>({}));if(!r.ok||j.success==='false'||j.success===false)throw 0;
+    $('#okp').textContent=`Thanks ${f.elements.name.value.split(' ')[0]}! It's in my inbox now. I'll reply to ${f.elements.email.value} soon.`;f.classList.add('sent');f.reset()}
+  catch(_){f.classList.add('bad')}
+  finally{b.disabled=false;b.innerHTML=t}});
+f.addEventListener('input',e=>{if(e.target.checkValidity())e.target.style.borderColor=''});
+$('#qagain').onclick=()=>f.classList.remove('sent');}
 const btns=$$('#filters button'),cards=$$('#grid .pj');
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.f;btns.forEach(x=>x.setAttribute('aria-pressed',x===b));
   cards.forEach(c=>{const show=f=='all'||c.dataset.c.split(' ').includes(f);if(show&&c.classList.contains('hide')){c.classList.remove('hide','pre');if(!RM)c.animate([{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.2,.8,.2,1)'})}else if(!show)c.classList.add('hide')})});

@@ -1,7 +1,16 @@
 {
-  "round": 1,
-  "index": 0,
-  "approved": 0,
+  "round": 2,
+  "index": 1,
+  "approved": 1,
   "rejected": 0,
-  "log": []
+  "log": [
+    {
+      "round": 1,
+      "user": "Nickfuse21",
+      "decision": "approve",
+      "proposal": "Reorder 400 units from Supplier B",
+      "result": "Order placed. Stock-out avoided; holding cost up 2.1%.",
+      "at": "2026-12-19T05:54:46+00:00"
+    }
+  ]
 }

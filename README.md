@@ -17,23 +17,25 @@ My agents never act on anything risky without a person signing off. Here, that p
 
 <!-- LOOP:START -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/loop-dark.svg?r=1" />
-  <img src="./assets/loop-light.svg?r=1" width="100%" alt="Pending decision for round 1" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/loop-dark.svg?r=2" />
+  <img src="./assets/loop-light.svg?r=2" width="100%" alt="Pending decision for round 2" />
 </picture>
 
 <p>
-  <a href="https://github.com/Nickfuse21/Nickfuse21/issues/new?title=loop%3A%20approve%20%231&body=Just%20press%20Submit.%20The%20agent%20will%20act%20on%20your%20call%20and%20update%20the%20profile%20in%20about%20a%20minute."><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-approve-dark.svg" /><img src="./assets/btn-approve-light.svg" height="52" alt="Approve" /></picture></a>
+  <a href="https://github.com/Nickfuse21/Nickfuse21/issues/new?title=loop%3A%20approve%20%232&body=Just%20press%20Submit.%20The%20agent%20will%20act%20on%20your%20call%20and%20update%20the%20profile%20in%20about%20a%20minute."><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-approve-dark.svg" /><img src="./assets/btn-approve-light.svg" height="52" alt="Approve" /></picture></a>
   &nbsp;
-  <a href="https://github.com/Nickfuse21/Nickfuse21/issues/new?title=loop%3A%20reject%20%231&body=Just%20press%20Submit.%20The%20agent%20will%20act%20on%20your%20call%20and%20update%20the%20profile%20in%20about%20a%20minute."><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-reject-dark.svg" /><img src="./assets/btn-reject-light.svg" height="52" alt="Reject" /></picture></a>
+  <a href="https://github.com/Nickfuse21/Nickfuse21/issues/new?title=loop%3A%20reject%20%232&body=Just%20press%20Submit.%20The%20agent%20will%20act%20on%20your%20call%20and%20update%20the%20profile%20in%20about%20a%20minute."><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-reject-dark.svg" /><img src="./assets/btn-reject-light.svg" height="52" alt="Reject" /></picture></a>
 </p>
 
-<sub>0 decisions so far from 0 reviewers · 0 approved · 0 rejected · Each button opens a pre-filled issue; just press Submit.</sub>
+<sub>1 decisions so far from 1 reviewers · 1 approved · 0 rejected · Each button opens a pre-filled issue; just press Submit.</sub>
 
 <details>
 <summary><b>Audit log</b></summary>
 <br />
 
-<sub>No decisions yet. Be the first reviewer.</sub>
+| Round | Reviewer | Decision | What happened |
+|:--|:--|:--|:--|
+| 001 | [@Nickfuse21](https://github.com/Nickfuse21) | Approved · Reorder 400 units from Supplier B | Order placed. Stock-out avoided; holding cost up 2.1%. |
 
 </details>
 <!-- LOOP:END -->

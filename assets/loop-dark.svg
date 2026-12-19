@@ -1,21 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="342" viewBox="0 0 1200 342" role="img" aria-label="Pending decision: Reorder 400 units from Supplier B. SKU-114 will run out in 3 days at the current sell-through rate.">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="404" viewBox="0 0 1200 404" role="img" aria-label="Pending decision: Hold the payment of ₹4.2 lakh for manual review. A vendor&#x27;s bank details changed 40 minutes before a large invoice.">
   <style>.p{animation:p 1.6s ease-in-out infinite}@keyframes p{0%,100%{opacity:1}50%{opacity:.2}}</style>
-  <rect x="1" y="1" width="1198" height="340" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1.5"/>
-  <rect x="1" y="1" width="6" height="340" rx="3" fill="#E5532D"/>
+  <rect x="1" y="1" width="1198" height="402" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1.5"/>
+  <rect x="1" y="1" width="6" height="402" rx="3" fill="#E5532D"/>
   <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="20" letter-spacing="2" fill="#8B949E">
-    <text x="40" y="56">ROUND 001 · INVENTORY</text>
+    <text x="40" y="56">ROUND 002 · PAYMENTS</text>
     <circle class="p" cx="830" cy="49" r="7" fill="#E5532D"/>
     <text x="1160" y="56" text-anchor="end" fill="#E5532D">AWAITING YOUR SIGN-OFF</text>
   </g>
   <rect x="40" y="80" width="1120" height="1" fill="#30363D"/>
-  <text x="40" y="150" font-family="Georgia, 'Iowan Old Style', 'Noto Serif', 'Times New Roman', serif" font-size="52" fill="#E6EDF3" letter-spacing="-0.5">Reorder 400 units from Supplier B</text>
-  <text x="40" y="218" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="24" fill="#8B949E">SKU-114 will run out in 3 days at the current sell-through rate.</text>
+  <text x="40" y="150" font-family="Georgia, 'Iowan Old Style', 'Noto Serif', 'Times New Roman', serif" font-size="52" fill="#E6EDF3" letter-spacing="-0.5">Hold the payment of ₹4.2 lakh for</text><text x="40" y="212" font-family="Georgia, 'Iowan Old Style', 'Noto Serif', 'Times New Roman', serif" font-size="52" fill="#E6EDF3" letter-spacing="-0.5">manual review</text>
+  <text x="40" y="280" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="24" fill="#8B949E">A vendor&#x27;s bank details changed 40 minutes before a large invoice.</text>
   <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="19" fill="#8B949E">
-    <text x="40" y="296">confidence</text>
-    <rect x="180" y="284" width="300" height="8" rx="4" fill="#30363D"/>
-    <rect x="180" y="284" width="258" height="8" rx="4" fill="#E6EDF3"/>
-    <text x="496" y="296" fill="#E6EDF3">86%</text>
-    <text x="600" y="296">risk <tspan fill="#E6EDF3">low</tspan></text>
-    <text x="1160" y="296" text-anchor="end">forecast + reorder rules</text>
+    <text x="40" y="358">confidence</text>
+    <rect x="180" y="346" width="300" height="8" rx="4" fill="#30363D"/>
+    <rect x="180" y="346" width="273" height="8" rx="4" fill="#E6EDF3"/>
+    <text x="496" y="358" fill="#E6EDF3">91%</text>
+    <text x="600" y="358">risk <tspan fill="#E6EDF3">low</tspan></text>
+    <text x="1160" y="358" text-anchor="end">fraud rules + anomaly score</text>
   </g>
 </svg>

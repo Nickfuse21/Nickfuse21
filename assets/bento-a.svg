@@ -19,9 +19,9 @@
   <g font-family="Georgia, 'Iowan Old Style', 'Noto Serif', 'Times New Roman', serif" font-size="74" fill="#F1EFEA" letter-spacing="-1.5">
     <text class="u" style="animation-delay:.15s" x="52" y="200">I build AI systems</text>
     <text class="u" style="animation-delay:.3s" x="52" y="286">that businesses can</text>
-    <text class="u" style="animation-delay:.45s" x="52" y="372">actually <tspan fill="#FF5B33" font-style="italic">trust.</tspan></text>
+    <text class="u" style="animation-delay:.45s" x="52" y="372">actually <tspan fill="#FFB627" font-style="italic">trust.</tspan></text>
   </g>
-  <path class="draw" d="M330 392 C 380 384, 440 388, 496 380" fill="none" stroke="#FF5B33" stroke-width="3.5" stroke-linecap="round"/>
+  <path class="draw" d="M330 392 C 380 384, 440 388, 496 380" fill="none" stroke="#FFB627" stroke-width="3.5" stroke-linecap="round"/>
   <g class="u" style="animation-delay:.7s"><rect x="56" y="470" width="159" height="44" rx="22.0" fill="none" stroke="#2A2E37" stroke-width="1.5"/><text x="74" y="496" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Roboto, Arial, sans-serif" font-size="22" fill="#F1EFEA">Agentic AI</text><rect x="227" y="470" width="72" height="44" rx="22.0" fill="none" stroke="#2A2E37" stroke-width="1.5"/><text x="245" y="496" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Roboto, Arial, sans-serif" font-size="22" fill="#F1EFEA">RAG</text><rect x="311" y="470" width="220" height="44" rx="22.0" fill="none" stroke="#2A2E37" stroke-width="1.5"/><text x="329" y="496" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Roboto, Arial, sans-serif" font-size="22" fill="#F1EFEA">Computer vision</text><rect x="543" y="470" width="72" height="44" rx="22.0" fill="none" stroke="#2A2E37" stroke-width="1.5"/><text x="561" y="496" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Roboto, Arial, sans-serif" font-size="22" fill="#F1EFEA">OCR</text></g>
 
   <g clip-path="url(#ph)">
@@ -32,7 +32,7 @@
   <circle class="ping" cx="858" cy="318" r="6" fill="#5FD39A"/><circle cx="858" cy="318" r="6" fill="#5FD39A"/>
   <text x="874" y="325" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Roboto, Arial, sans-serif" font-size="19" fill="#F1EFEA">Open to new roles</text>
 
-  <rect x="812" y="380" width="388" height="180" rx="28" fill="#FF5B33"/>
+  <rect x="812" y="380" width="388" height="180" rx="28" fill="#FFB627"/>
   <circle cx="1160" cy="430" r="8" fill="#0E0F12"/><circle class="ping" cx="1160" cy="430" r="8" fill="#0E0F12"/>
   <text x="840" y="436" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Roboto, Arial, sans-serif" font-size="20" fill="#0E0F12" fill-opacity=".75">Currently</text>
   <text x="838" y="486" font-family="Georgia, 'Iowan Old Style', 'Noto Serif', 'Times New Roman', serif" font-size="40" fill="#0E0F12">AI Software</text>

@@ -4,26 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nikhil Pratap Singh</title>
-<meta name="claude:search" content="Portfolio of an AI software engineer: experience, case studies of LLM, RAG, OCR, voice and computer vision projects, a live document-scanning demo, skills and contact. Dark editorial design with paper-coloured bands, a serif display face, an orange accent and scroll-driven motion.">
+<meta name="claude:search" content="Portfolio of an AI software engineer: experience, case studies of LLM, RAG, OCR, voice and computer vision projects, a live document-scanning demo, skills and contact. Ultramarine blue hero and contact bands, dark and paper sections, a serif display face, a saffron accent and scroll-driven motion.">
 <meta name="description" content="AI Software Engineer building production LLM, RAG, OCR, voice and computer vision systems. Python, FastAPI, PyTorch, Docker, Azure.">
 <meta property="og:title" content="Nikhil Pratap Singh · AI Software Engineer">
 <meta property="og:description" content="Production LLM and RAG pipelines, document intelligence, voice and vision AI.">
-<meta name="theme-color" content="#0c0d10">
+<meta name="theme-color" content="#2b3be6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@500&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0c0d10;--bg2:#131519;--card:#17191e;--line:#272a32;--ink:#eeece6;--mu:#9ca0aa;--ac:#ff5b33;--ok:#5fd39a;--paper:#f3eee4;--pink:#1d1b17;--pmu:#6b655a;--serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Inter Tight",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--ease:cubic-bezier(.2,.8,.2,1)}
+:root{color-scheme:dark;--bg:#0d0e18;--bg2:#131526;--card:#161829;--line:#272a40;--ink:#f4f0e8;--mu:#a3a7bd;--ac:#ffb627;--blue:#2b3be6;--ok:#5fd39a;--paper:#f4f0e8;--pink:#1d1b17;--pmu:#6b655a;--serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Inter Tight",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}img{max-width:100%;display:block}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:4px}
-::selection{background:var(--ac);color:#140804}
+::selection{background:#ffb627;color:#0d0e18}
 .band{padding-block:clamp(72px,10vw,140px);padding-inline:max(5vw,16px,env(safe-area-inset-left,0px))}
 .wrap{max-width:1240px;margin:auto}
-.paper{background:var(--paper);color:var(--pink);--mu:var(--pmu);--line:#ddd4c4;--card:#fbf8f2}
+.paper{background:var(--paper);color:var(--pink);--mu:var(--pmu);--line:#ddd4c4;--card:#fbf8f2;--ac:var(--blue)}
+.paper .btn.p{color:#fff}.paper .btn.p:hover{background:var(--pink);border-color:var(--pink)}
+.blue{background:var(--blue);color:var(--ink);--mu:#cdd1fa;--line:rgba(255,255,255,.24);--card:rgba(255,255,255,.08)}
+.blue .btn.p:hover{background:var(--ink);color:var(--blue)}
 h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;line-height:1.04}
 h2{font-size:clamp(38px,5.6vw,72px)}
 .kick{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mu);margin-bottom:22px}
@@ -37,7 +40,7 @@ h2{font-size:clamp(38px,5.6vw,72px)}
 
 #prog{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--ac);transform-origin:left;transform:scaleX(0);z-index:60}
 nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:28px;padding:16px max(5vw,16px);transition:background .3s,border-color .3s,transform .4s var(--ease);border-bottom:1px solid transparent}
-nav.s{background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line)}
+nav.s{background:color-mix(in srgb,#0d0e18 85%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line)}
 nav.h{transform:translateY(-100%)}
 nav .logo{font:500 21px var(--serif);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
 nav .logo i{width:10px;height:10px;border-radius:50%;background:var(--ac)}
@@ -64,11 +67,11 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .hero .sub p{max-width:44ch;color:var(--mu);font-size:18px}
 .fade{opacity:0;transform:translateY(16px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
 .in .fade{opacity:1;transform:none}
-.portrait{position:relative;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:#1a1c21;max-width:460px;justify-self:end;width:100%;clip-path:inset(100% 0 0 0 round 24px);transition:clip-path 1.4s var(--ease) .3s}
+.portrait{position:relative;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:#1b2490;box-shadow:24px 24px 0 #ffb627;max-width:460px;justify-self:end;width:100%;clip-path:inset(100% 0 0 0 round 24px);transition:clip-path 1.4s var(--ease) .3s}
 .in .portrait{clip-path:inset(0 0 0 0 round 24px)}
 @media(max-width:900px){.portrait{justify-self:start;max-width:360px}}
 .portrait img{width:100%;height:115%;object-fit:cover;object-position:50% 30%;filter:grayscale(1) contrast(1.05);will-change:transform}
-.portrait .tag{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(12,13,16,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px 16px;display:grid;gap:2px}
+.portrait .tag{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(13,14,24,.84);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px 16px;display:grid;gap:2px}
 .portrait .tag small{color:var(--mu);font-size:13px}
 .portrait .tag b{font:400 22px/1.2 var(--serif)}
 .portrait .tag span{font-size:14px;color:var(--ac)}
@@ -135,9 +138,9 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .pj.third{grid-column:span 4}
 @media(max-width:980px){.pj.third{grid-column:span 6}}
 @media(max-width:760px){.pj,.pj.third{grid-column:span 12}.pj.wide{grid-template-columns:minmax(0,1fr)}}
-.pj:hover{border-color:#3a3e48}
+.pj:hover{border-color:#3a3f5c}
 .pj.hide{display:none}
-.pj .vis{position:relative;aspect-ratio:16/10;background:#0f1013;border-bottom:1px solid var(--line);overflow:hidden}
+.pj .vis{position:relative;aspect-ratio:16/10;background:#10111d;border-bottom:1px solid var(--line);overflow:hidden}
 .pj.wide .vis{aspect-ratio:auto;min-height:340px;border-bottom:0;border-left:1px solid var(--line);order:2}
 @media(max-width:760px){.pj.wide .vis{order:0;border-left:0;border-bottom:1px solid var(--line);min-height:260px}}
 .pj .vis svg,.pj .vis canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -170,11 +173,11 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .doc .t{font-size:26px;font-weight:600}
 .doc hr{border:0;border-top:1px dashed #c9c0b0;margin:14px 0}
 .doc table{width:100%;border-collapse:collapse;font-size:15px}.doc td{padding:4px 0}.doc td:last-child{text-align:right}
-.beam{position:absolute;left:0;right:0;height:80px;top:-80px;background:linear-gradient(transparent,rgba(255,91,51,.28));border-bottom:2px solid var(--ac);pointer-events:none;opacity:0}
+.beam{position:absolute;left:0;right:0;height:80px;top:-80px;background:linear-gradient(transparent,rgba(43,59,230,.22));border-bottom:2px solid var(--ac);pointer-events:none;opacity:0}
 .beam.go{animation:scan 1.8s cubic-bezier(.5,0,.5,1) forwards}
 @keyframes scan{0%{opacity:1;top:-80px}90%{opacity:1}100%{opacity:0;top:100%}}
-.json{font:14px/1.8 var(--mono);background:#0c0d10;color:#9ca0aa;border-radius:16px;padding:24px;overflow:auto;white-space:pre;min-height:340px}
-.json .k{color:#8f97a8}.json .s{color:#eeece6}.json .n{color:var(--ac)}.json .b{color:var(--ok)}
+.json{--ac:#ffb627;font:14px/1.8 var(--mono);background:#0d0e18;color:#a3a7bd;border-radius:16px;padding:24px;overflow:auto;white-space:pre;min-height:340px}
+.json .k{color:#8f97a8}.json .s{color:#f4f0e8}.json .n{color:var(--ac)}.json .b{color:var(--ok)}
 .cur{display:inline-block;width:8px;height:1.1em;vertical-align:-2px;background:var(--ac);animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 @media(max-width:600px){.json{font-size:12.5px;padding:16px}}
@@ -218,7 +221,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   <a class="btn p mag" href="#contact">Let's talk</a>
 </nav>
 
-<header class="band hero" id="top"><div class="wrap">
+<header class="band hero blue" id="top"><div class="wrap">
   <div class="grid">
     <div>
       <div class="avail fade"><i></i>Open to AI Engineer and Software Engineer roles</div>
@@ -299,7 +302,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   <div class="wtop">
     <div><div class="kick rv">Selected work</div><h2 class="rv">Things I've built.</h2></div>
     <div class="filters rv" id="filters" role="group" aria-label="Filter projects">
-      <button id="f-all" data-f="all" aria-pressed="true">All</button><button id="f-llm" data-f="llm" aria-pressed="false">LLM &amp; RAG</button><button id="f-vision" data-f="vision" aria-pressed="false">Vision &amp; OCR</button><button id="f-agents" data-f="agents" aria-pressed="false">Agents &amp; voice</button><button id="f-full" data-f="full" aria-pressed="false">Full-stack</button>
+      <button id="f-all" data-f="all" aria-pressed="true">All</button><button id="f-llm" data-f="llm" aria-pressed="false">LLM &amp; RAG</button><button id="f-vision" data-f="vision" aria-pressed="false">Vision &amp; OCR</button><button id="f-agents" data-f="agents" aria-pressed="false">Agents</button><button id="f-full" data-f="full" aria-pressed="false">Full-stack</button>
     </div>
   </div>
   <div class="work" id="grid">
@@ -313,12 +316,12 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
         <span class="go">Try the live demo <svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
       </div>
     </a>
-    <a class="pj rv" data-c="agents llm" href="https://ambedkargpt.in/bhimradio" target="_blank" rel="noopener">
-      <div class="vis"><span class="badge"><i></i>Live</span><canvas id="v-voice"></canvas></div>
-      <div class="body"><div class="meta"><span>Voice AI</span><span>Whisper · Gemini · Sarvam AI</span></div>
-        <h3>Bheem Radio</h3><p>A real-time news voice agent. RAG pulls in current context, Gemini writes the bulletin and Sarvam AI speaks it, with Whisper for speech-to-text, tuned for natural speech and low end-to-end latency.</p>
-        <span class="go">Listen live <svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
-    </a>
+    <div class="pj rv" data-c="vision">
+      <div class="vis"><span class="badge"><i></i>In production</span><canvas id="v-dmg"></canvas></div>
+      <div class="body"><div class="meta"><span>Computer vision · at Infinity Assurance</span><span>CNN · PyTorch · OpenCV</span></div>
+        <h3>Smartphone damage detection</h3><p>Fine-tuned CNN detection models that flag screen cracks, dents and scratches from a photo, around 88% accurate, built for insurance claim checks alongside an OCR benchmark of 4+ engines.</p>
+        <span class="go" style="color:var(--mu)">Client work · details on request</span></div>
+    </div>
     <a class="pj rv" data-c="llm" href="https://github.com/Nickfuse21/SpecRAG-i" target="_blank" rel="noopener">
       <div class="vis"><svg id="v-rag" viewBox="0 0 400 250"></svg></div>
       <div class="body"><div class="meta"><span>RAG</span><span>bge-m3 · ChromaDB · BM25</span></div>
@@ -402,7 +405,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   </div>
 </div></section>
 
-<section class="band contact" id="contact"><div class="wrap">
+<section class="band contact blue" id="contact"><div class="wrap">
   <div class="kick rv" style="justify-content:center">Contact</div>
   <h2 class="rv">Let's build<br>something <em>real.</em></h2>
   <p class="lead rv">Open to AI Engineer and Software Engineer roles, and to conversations about LLM, RAG, OCR or voice products.</p>
@@ -454,38 +457,44 @@ setup($('#v-ocr'),(c,w,h,t)=>{c.clearRect(0,0,w,h);const pw=Math.min(w*.44,260),
   c.fillStyle='#f3eee4';rr(c,px,py,pw,ph,10);c.fill();
   const rows=9,sy=py+26,gap=(ph-52)/rows,cyc=(t/2800)%1.3,scan=cyc*ph,fx=px+pw+w*.07,fw=Math.min(w-fx-w*.06,200);
   for(let i=0;i<rows;i++){const y=sy+i*gap,lw=(i==0?.55:.35+((i*37)%50)/100)*(pw-40),hh=i==0?9:6;c.fillStyle=i==0?'#1d1b17':'#bdb4a3';c.fillRect(px+20,y,lw,hh);
-    const fy=py+6+i*(ph/rows),fh=ph/rows-10;c.fillStyle='#17191e';rr(c,fx,fy,fw,fh,6);c.fill();
-    if(y<py+scan){c.strokeStyle='#ff5b33';c.lineWidth=1.2;c.strokeRect(px+16,y-5,lw+8,hh+10);
-      c.fillStyle=i%3?'#eeece6':'#ff5b33';c.fillRect(fx+12,fy+fh/2-3,fw*(.25+((i*29)%45)/100),6)}}
-  if(scan<ph){c.fillStyle='rgba(255,91,51,.18)';c.fillRect(px,py+Math.max(0,scan-30),pw,Math.min(30,scan));c.fillStyle='#ff5b33';c.fillRect(px,py+scan,pw,2)}});
+    const fy=py+6+i*(ph/rows),fh=ph/rows-10;c.fillStyle='#161829';rr(c,fx,fy,fw,fh,6);c.fill();
+    if(y<py+scan){c.strokeStyle='#ffb627';c.lineWidth=1.2;c.strokeRect(px+16,y-5,lw+8,hh+10);
+      c.fillStyle=i%3?'#f4f0e8':'#ffb627';c.fillRect(fx+12,fy+fh/2-3,fw*(.25+((i*29)%45)/100),6)}}
+  if(scan<ph){c.fillStyle='rgba(255,182,39,.2)';c.fillRect(px,py+Math.max(0,scan-30),pw,Math.min(30,scan));c.fillStyle='#ffb627';c.fillRect(px,py+scan,pw,2)}});
 
-setup($('#v-voice'),(c,w,h,t)=>{c.clearRect(0,0,w,h);const n=Math.floor((w-32)/9),mid=h/2-8;
-  for(let i=0;i<n;i++){const x=16+i*9,p=i/n,env=Math.sin(p*Math.PI),a=(Math.sin(i*.35+t/220)*.5+Math.sin(i*.13-t/400)*.35+Math.sin(i*.9+t/140)*.15)*env;
-    const bh=Math.max(3,Math.abs(a)*h*.6);c.fillStyle=p>.38&&p<.62?'#ff5b33':'#3a3e48';rr(c,x,mid-bh/2,5,bh,2.5);c.fill()}
-  c.fillStyle='#9ca0aa';c.font='500 12px "JetBrains Mono",monospace';c.fillText('STT → RAG → LLM → TTS',16,h-16)});
+setup($('#v-dmg'),(c,w,h,t)=>{c.clearRect(0,0,w,h);const ph=h*.8,pw=ph*.5,px=(w-pw)/2,py=(h-ph)/2;
+  c.fillStyle='#232640';rr(c,px-6,py-6,pw+12,ph+12,22);c.fill();c.fillStyle='#10111d';rr(c,px,py,pw,ph,16);c.fill();
+  c.strokeStyle='#5a5f80';c.lineWidth=1.2;c.beginPath();c.moveTo(px+pw*.62,py+ph*.18);c.lineTo(px+pw*.48,py+ph*.32);c.lineTo(px+pw*.58,py+ph*.4);c.lineTo(px+pw*.4,py+ph*.55);c.moveTo(px+pw*.48,py+ph*.32);c.lineTo(px+pw*.3,py+ph*.36);c.stroke();
+  c.beginPath();c.moveTo(px+pw*.2,py+ph*.78);c.lineTo(px+pw*.55,py+ph*.74);c.stroke();
+  const cyc=(t/3200)%1,scan=cyc*1.15*ph;
+  if(scan<ph){c.fillStyle='rgba(255,182,39,.16)';c.fillRect(px,py+Math.max(0,scan-26),pw,Math.min(26,scan));c.fillStyle='#ffb627';c.fillRect(px,py+scan,pw,2)}
+  const B=[['crack 0.91',.24,.14,.44,.46],['scratch 0.84',.14,.7,.48,.12],['dent 0.79',.9,.42,.14,.14]];
+  c.font='500 11px "JetBrains Mono",monospace';
+  B.forEach(([lab,x,y,bw,bh])=>{const by=py+y*ph;if(scan>by-py+bh*ph||scan>=ph){const bx=x>.8?px+pw-6:px+x*pw;c.strokeStyle='#ffb627';c.lineWidth=1.6;c.strokeRect(bx,by,bw*pw,bh*ph);c.fillStyle='#ffb627';const tw=c.measureText(lab).width+10;const lx=x>.8?bx+bw*pw+6:bx;const lyy=x>.8?by+bh*ph/2-9:by-20;c.fillRect(lx,lyy,tw,18);c.fillStyle='#0d0e18';c.fillText(lab,lx+5,lyy+13)}});
+  c.fillStyle='#a3a7bd';c.fillText('detect → classify → claim check',16,h-16)});
 const loop=t=>{vis.forEach(f=>f(t));requestAnimationFrame(loop)};requestAnimationFrame(loop);
 
 $('#v-rag').innerHTML=`<g font-family="JetBrains Mono,monospace" font-size="11" text-anchor="middle">
-<rect x="30" y="60" width="90" height="34" rx="8" fill="#17191e" stroke="#272a32"/><text x="75" y="81" fill="#eeece6">dense</text>
-<rect x="30" y="150" width="90" height="34" rx="8" fill="#17191e" stroke="#272a32"/><text x="75" y="171" fill="#eeece6">BM25</text>
-<path d="M120 77 C160 77 160 118 190 120 M120 167 C160 167 160 126 190 124" fill="none" stroke="#3a3e48" stroke-width="1.5"/>
-<rect x="190" y="104" width="76" height="34" rx="8" fill="#17191e" stroke="#272a32"/><text x="228" y="125" fill="#eeece6">RRF</text>
-<path d="M266 121 H296" stroke="#3a3e48" stroke-width="1.5"/>
-<rect x="296" y="104" width="76" height="34" rx="8" fill="#17191e" stroke="#ff5b33" stroke-dasharray="4 4"/><text x="334" y="125" fill="#ff5b33">gate</text>
+<rect x="30" y="60" width="90" height="34" rx="8" fill="#161829" stroke="#272a40"/><text x="75" y="81" fill="#f4f0e8">dense</text>
+<rect x="30" y="150" width="90" height="34" rx="8" fill="#161829" stroke="#272a40"/><text x="75" y="171" fill="#f4f0e8">BM25</text>
+<path d="M120 77 C160 77 160 118 190 120 M120 167 C160 167 160 126 190 124" fill="none" stroke="#3a3f5c" stroke-width="1.5"/>
+<rect x="190" y="104" width="76" height="34" rx="8" fill="#161829" stroke="#272a40"/><text x="228" y="125" fill="#f4f0e8">RRF</text>
+<path d="M266 121 H296" stroke="#3a3f5c" stroke-width="1.5"/>
+<rect x="296" y="104" width="76" height="34" rx="8" fill="#161829" stroke="#ffb627" stroke-dasharray="4 4"/><text x="334" y="125" fill="#ffb627">gate</text>
 <rect x="246" y="176" width="54" height="22" rx="11" fill="rgba(95,211,154,.15)"/><text x="273" y="191" fill="#5fd39a">cited</text>
-<rect x="306" y="176" width="66" height="22" rx="11" fill="rgba(255,91,51,.15)"/><text x="339" y="191" fill="#ff5b33">refused</text></g>
-<circle r="5" fill="#ff5b33"><animateMotion dur="2.6s" repeatCount="indefinite" path="M120 77 C160 77 160 118 190 120 H296 H372"/></circle>
-<circle r="5" fill="#eeece6"><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite" path="M120 167 C160 167 160 126 190 124 H296 H372"/></circle>`;
-{const n=['ingest','detect','decide','approve','execute','learn'],cx=200,cy=125,R=82;let g='<circle cx="200" cy="125" r="82" fill="none" stroke="#272a32" stroke-width="1.5"/>';
- n.forEach((s,i)=>{const a=-Math.PI/2+i*Math.PI/3,x=(cx+Math.cos(a)*R).toFixed(1),y=(cy+Math.sin(a)*R).toFixed(1),gt=s=='approve';g+=`<circle cx="${x}" cy="${y}" r="26" fill="#17191e" stroke="${gt?'#ff5b33':'#272a32'}" ${gt?'stroke-dasharray="4 4"':''}/><text x="${x}" y="${+y+4}" text-anchor="middle" font-size="11" font-family="Inter Tight,sans-serif" fill="${gt?'#ff5b33':'#eeece6'}">${s}</text>`});
- g+=`<text x="200" y="131" text-anchor="middle" font-size="22" font-family="Newsreader,serif" fill="#eeece6">loop</text><circle r="6" fill="#ff5b33"><animateMotion dur="7s" repeatCount="indefinite" keyPoints="0;.5;.5;1" keyTimes="0;.42;.6;1" calcMode="linear" path="M200 43 a82 82 0 1 1 0 164 a82 82 0 1 1 0 -164"/></circle>`;
+<rect x="306" y="176" width="66" height="22" rx="11" fill="rgba(255,182,39,.15)"/><text x="339" y="191" fill="#ffb627">refused</text></g>
+<circle r="5" fill="#ffb627"><animateMotion dur="2.6s" repeatCount="indefinite" path="M120 77 C160 77 160 118 190 120 H296 H372"/></circle>
+<circle r="5" fill="#f4f0e8"><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite" path="M120 167 C160 167 160 126 190 124 H296 H372"/></circle>`;
+{const n=['ingest','detect','decide','approve','execute','learn'],cx=200,cy=125,R=82;let g='<circle cx="200" cy="125" r="82" fill="none" stroke="#272a40" stroke-width="1.5"/>';
+ n.forEach((s,i)=>{const a=-Math.PI/2+i*Math.PI/3,x=(cx+Math.cos(a)*R).toFixed(1),y=(cy+Math.sin(a)*R).toFixed(1),gt=s=='approve';g+=`<circle cx="${x}" cy="${y}" r="26" fill="#161829" stroke="${gt?'#ffb627':'#272a40'}" ${gt?'stroke-dasharray="4 4"':''}/><text x="${x}" y="${+y+4}" text-anchor="middle" font-size="11" font-family="Inter Tight,sans-serif" fill="${gt?'#ffb627':'#f4f0e8'}">${s}</text>`});
+ g+=`<text x="200" y="131" text-anchor="middle" font-size="22" font-family="Newsreader,serif" fill="#f4f0e8">loop</text><circle r="6" fill="#ffb627"><animateMotion dur="7s" repeatCount="indefinite" keyPoints="0;.5;.5;1" keyTimes="0;.42;.6;1" calcMode="linear" path="M200 43 a82 82 0 1 1 0 164 a82 82 0 1 1 0 -164"/></circle>`;
  $('#v-ops').innerHTML=g}
 $('#v-retail').innerHTML=`<g font-family="JetBrains Mono,monospace" font-size="10">
-<rect x="24" y="24" width="160" height="96" rx="8" fill="none" stroke="#272a32" stroke-dasharray="3 4"/><text x="34" y="42" fill="#9ca0aa">aisle</text>
-<rect x="216" y="24" width="160" height="96" rx="8" fill="none" stroke="#272a32" stroke-dasharray="3 4"/><text x="226" y="42" fill="#9ca0aa">checkout</text>
-<rect x="216" y="134" width="160" height="92" rx="8" fill="none" stroke="#ff5b33" stroke-dasharray="3 4"/><text x="226" y="152" fill="#ff5b33">exit</text>
-<path d="M90 90 C110 180 200 200 300 186" fill="none" stroke="#3a3e48" stroke-dasharray="2 5"/>
-<g><rect x="-16" y="-24" width="32" height="48" rx="4" fill="none" stroke="#ff5b33" stroke-width="2"/><circle r="5" fill="#eeece6"/><text x="20" y="-14" fill="#ff5b33">conceal 0.91</text><animateMotion dur="5s" repeatCount="indefinite" path="M90 90 C110 180 200 200 300 186"/></g>
+<rect x="24" y="24" width="160" height="96" rx="8" fill="none" stroke="#272a40" stroke-dasharray="3 4"/><text x="34" y="42" fill="#a3a7bd">aisle</text>
+<rect x="216" y="24" width="160" height="96" rx="8" fill="none" stroke="#272a40" stroke-dasharray="3 4"/><text x="226" y="42" fill="#a3a7bd">checkout</text>
+<rect x="216" y="134" width="160" height="92" rx="8" fill="none" stroke="#ffb627" stroke-dasharray="3 4"/><text x="226" y="152" fill="#ffb627">exit</text>
+<path d="M90 90 C110 180 200 200 300 186" fill="none" stroke="#3a3f5c" stroke-dasharray="2 5"/>
+<g><rect x="-16" y="-24" width="32" height="48" rx="4" fill="none" stroke="#ffb627" stroke-width="2"/><circle r="5" fill="#f4f0e8"/><text x="20" y="-14" fill="#ffb627">conceal 0.91</text><animateMotion dur="5s" repeatCount="indefinite" path="M90 90 C110 180 200 200 300 186"/></g>
 <text x="24" y="226" fill="#5fd39a">POS: no matching scan</text></g>`;
 
 const DOCS={invoice:{label:'GST invoice',html:`<div class="l t">कर बीजक · Tax Invoice</div><div class="l">Sharma Traders, Pune</div><div class="l" style="font-family:var(--mono);font-size:14px">GSTIN 27ABCDE1234F1Z5</div><hr><table><tr><td><span class="l">चावल (Rice) 25 kg</span></td><td><span class="l">₹1,750.00</span></td></tr><tr><td><span class="l">तेल (Oil) 5 L</span></td><td><span class="l">₹830.00</span></td></tr><tr><td><span class="l">CGST + SGST 5%</span></td><td><span class="l">₹129.00</span></td></tr></table><hr><table><tr><td><b class="l">Total</b></td><td><b class="l">₹2,709.00</b></td></tr></table><div class="l hw" style="margin-top:12px">paid in cash, 14/12</div>`,

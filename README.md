@@ -4,7 +4,7 @@
 <a href="https://github.com/Nickfuse21/ProcureForge-AI"><img src="./assets/proj-procure.svg" width="49.6%" alt="ProcureForge AI" /></a> <a href="https://github.com/Nickfuse21/autonomous-ai-ops-manager"><img src="./assets/proj-ops.svg" width="49.6%" alt="Autonomous AI Ops Manager" /></a>
 <img src="./assets/bento-b.svg" width="100%" alt="What I do: agentic systems, RAG and search, vision and OCR, full-stack APIs. Tools: Python, FastAPI, PyTorch, YOLOv8, ChromaDB, React, Docker, TypeScript." />
 
-<sub>More work &nbsp;·&nbsp; [Bheem Radio, live voice news agent](https://ambedkargpt.in/bhimradio) &nbsp;·&nbsp; [Employee Management System](https://github.com/Nickfuse21/EMPLOYEE-MANAGEMENT-SYSTEM-EMS-) (React, Node, RBAC) &nbsp;·&nbsp; [Sack counting with YOLOv8](https://github.com/Nickfuse21/sack-detection-and-counting-yolov8) &nbsp;·&nbsp; [Cost-sensitive fraud detection](https://github.com/Nickfuse21/cost-sensitive-fraud-detection) &nbsp;·&nbsp; [SanskritRAG](https://github.com/Nickfuse21/SanskritRAG)</sub>
+<sub>More work &nbsp;·&nbsp; [Employee Management System](https://github.com/Nickfuse21/EMPLOYEE-MANAGEMENT-SYSTEM-EMS-) (React, Node, RBAC) &nbsp;·&nbsp; [Sack counting with YOLOv8](https://github.com/Nickfuse21/sack-detection-and-counting-yolov8) &nbsp;·&nbsp; [Cost-sensitive fraud detection](https://github.com/Nickfuse21/cost-sensitive-fraud-detection) &nbsp;·&nbsp; [SanskritRAG](https://github.com/Nickfuse21/SanskritRAG)</sub>
 
 <p>
   <a href="https://nickfuse21.github.io/Nickfuse21/"><img src="./assets/pill-portfolio.svg" height="44" alt="Interactive portfolio" /></a>

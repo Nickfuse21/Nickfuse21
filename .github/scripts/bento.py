@@ -6,7 +6,7 @@ OUT = Path(__file__).resolve().parents[2] / "assets"
 SERIF = "Georgia, 'Iowan Old Style', 'Noto Serif', 'Times New Roman', serif"
 SANS = "-apple-system, 'Segoe UI', 'Helvetica Neue', Roboto, Arial, sans-serif"
 MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
-INK, TILE, LINE, MU, FG, AC, PAPER, OK = "#0E0F12", "#16181D", "#2A2E37", "#9AA0AB", "#F1EFEA", "#FF5B33", "#F3EEE4", "#5FD39A"
+INK, TILE, LINE, MU, FG, AC, PAPER, OK = "#0E0F12", "#16181D", "#2A2E37", "#9AA0AB", "#F1EFEA", "#FFB627", "#F3EEE4", "#5FD39A"
 
 ANIM = """
 .u{opacity:0;animation:u .9s cubic-bezier(.2,.8,.2,1) forwards}
@@ -312,7 +312,7 @@ def timeline():
     steps = [("2022", "B.Tech CSE", "Lovely Professional Univ."),
              ("2025", "ML projects", "SQL, vision, RAG"),
              ("Mar 2026", "Infinity Assurance", "Software Engineer, AI/ML"),
-             ("Mid 2026", "Agents and voice", "AI Ops, Bheem Radio")]
+             ("Mid 2026", "Agents and RAG", "AI Ops, SpecRAG")]
     x0, x1, y = 110, 730, 150
     step = (x1 - x0) / (len(steps) - 1)
     parts = [f'<rect width="1200" height="300" rx="28" fill="{TILE}"/>',

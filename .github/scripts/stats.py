@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from bento import AC, FG, INK, LINE, MU, OK, SANS, SERIF, MONO, TILE, svg  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[2] / "assets" / "live.svg"
-LANG_COLORS = ["#FF5B33", "#F1EFEA", "#9AA0AB", "#5FD39A", "#D29922", "#4A4F5A"]
+LANG_COLORS = ["#FFB627", "#F1EFEA", "#9AA0AB", "#5FD39A", "#D29922", "#4A4F5A"]
 
 QUERY = """
 query($login: String!) {

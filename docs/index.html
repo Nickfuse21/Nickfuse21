@@ -354,6 +354,24 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 #cur.big{width:56px;height:56px;margin:-28px 0 0 -28px;opacity:.25!important}
 @media(hover:none),(pointer:coarse){#cur{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ln>span,.fade{transform:none!important;opacity:1!important}.portrait{clip-path:none!important}#cur{display:none}}
+
+/* --- motion layer --- */
+#dots{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.4s var(--ease)}
+.hero.in #dots{opacity:1}
+.hero .photo{z-index:1}
+.sw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em;margin-bottom:-.06em}
+.sw>span{display:inline-block;transform:translateY(105%);transition:transform 1s var(--ease)}
+.sp .sw>span{transform:none}
+.pj::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,74,28,.13),transparent 60%);z-index:3}
+.pj:hover::after{opacity:1}
+#cur.view{width:84px;height:84px;margin:-42px 0 0 -42px;opacity:1!important;mix-blend-mode:normal}
+#cur::after{content:"VIEW";position:absolute;inset:0;display:grid;place-items:center;font:500 11px var(--mono);letter-spacing:.12em;color:#fff;opacity:0;transition:opacity .2s}
+#cur.view::after{opacity:1}
+.wordmark .L{display:inline-block;transform:translateY(100%);transition:transform 1.1s var(--ease),color .3s}
+.wordmark.wv .L{transform:none}
+.wordmark .L:hover{color:var(--ac);transform:translateY(-6%)!important;transition-duration:.25s}
+.wordmark{pointer-events:auto}
+@media(prefers-reduced-motion:reduce){.sw>span,.wordmark .L{transform:none!important}#dots{display:none}}
 </style>
 </head>
 <body>
@@ -366,6 +384,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 </nav>
 
 <header class="band hero" id="top">
+  <canvas id="dots" aria-hidden="true"></canvas>
   <figure class="photo" id="portrait"><img src="me-cut.webp" alt="Portrait of Nikhil Pratap Singh" width="1200" height="1086"></figure>
   <div class="in-wrap">
     <div>
@@ -795,7 +814,62 @@ addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;mx=e.clientX
 if(!RM){const cl=()=>{cx+=(mx-cx)*.2;cy+=(my-cy)*.2;cu.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(cl)};requestAnimationFrame(cl);
   $$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.22}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
   cards.forEach(c=>{c.addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(1000px) rotateX(${-y*3}deg) rotateY(${x*3}deg) translateY(-4px)`});c.addEventListener('pointerleave',()=>c.style.transform='')})}
+
+/* ---- motion layer ---- */
+{
+let lastY=scrollY,vel=0;
+const mqA=()=>{const t=document.querySelector('.mq .t');return t&&t.getAnimations?t.getAnimations()[0]:null};
+const mqEl=document.querySelector('.mq');
+const onS=()=>{vel=scrollY-lastY;lastY=scrollY};
+addEventListener('scroll',onS,{passive:true});onS();
+if(!RM){let sk=0;const loop=()=>{sk+=(Math.max(-30,Math.min(30,vel))-sk)*.12;vel*=.85;const a=mqA();if(a)a.playbackRate=1+Math.abs(sk)*.35;if(mqEl)mqEl.style.transform=`skewX(${-sk*.35}deg)`;requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+
+// headings: word-by-word mask reveal
+const splitW=el=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const parts=c.textContent.split(/(\s+)/);const fr=document.createDocumentFragment();parts.forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){fr.appendChild(document.createTextNode(' '));return}const o=document.createElement('span');o.className='sw';const i=document.createElement('span');i.textContent=w;o.appendChild(i);fr.appendChild(o)});c.replaceWith(fr)}else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})};walk(el);
+  el.querySelectorAll('.sw>span').forEach((w,k)=>w.style.transitionDelay=(k*.06)+'s')};
+const hio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('sp');hio.unobserve(e.target)}}),{threshold:.25});
+if(!RM)$$('main h2').forEach(h=>{h.classList.remove('rv','pre');h.style.transitionDelay='';splitW(h);if(h.getBoundingClientRect().top<innerHeight*.9)h.classList.add('sp');else hio.observe(h)});
+
+// labels decode like a terminal
+const G='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&/';
+const scr=el=>{const tn=[...el.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(!tn)return;const fin=tn.textContent;let f=0;const N=fin.length;
+  const st=()=>{let o='';for(let i=0;i<N;i++){o+=fin[i]===' '?' ':(i<f/2?fin[i]:G[(Math.random()*G.length)|0])}tn.textContent=o;f++;if(f/2<=N)requestAnimationFrame(st);else tn.textContent=fin};st()};
+const kio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){scr(e.target);kio.unobserve(e.target)}}),{threshold:.6});
+if(!RM)$$('.kick').forEach(k=>kio.observe(k));
+
+// footer name rises letter by letter
+const wm=document.querySelector('.wordmark');
+if(wm&&!RM){const t=wm.textContent;wm.innerHTML=[...t].map((c,i)=>c===' '?' ':`<span class="L" style="transition-delay:${i*.035}s">${c}</span>`).join('');
+  new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){wm.classList.add('wv');o.disconnect();setTimeout(()=>wm.querySelectorAll('.L').forEach(l=>l.style.transitionDelay='0s'),1800)}}),{threshold:.2}).observe(wm)}
+
+// card spotlight + VIEW cursor
+$$('.pj').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+const cur=$('#cur');addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;const v=!!e.target.closest('.pj')&&!e.target.closest('a,button');cur.classList.toggle('view',v);if(v)cur.classList.remove('big')},{passive:true});
+
+// hero dot field
+const cv=$('#dots');if(cv&&!RM){const hero=$('#top'),ctx=cv.getContext('2d');let W=0,H=0,dpr=1,pts=[],px=-999,py=-999,tx=-999,ty=-999,on=true,t0=performance.now();
+  const size=()=>{dpr=Math.min(2,devicePixelRatio||1);W=hero.clientWidth;H=hero.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);pts=[];const g=W<700?26:32;for(let y=g/2;y<H;y+=g)for(let x=g/2;x<W;x+=g)pts.push([x,y])};
+  size();addEventListener('resize',size);
+  hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top},{passive:true});
+  hero.addEventListener('pointerleave',()=>{tx=ty=-999});
+  new IntersectionObserver(es=>{on=es[0].isIntersecting;if(on)requestAnimationFrame(draw)}).observe(hero);
+  function draw(now){if(!on)return;const t=(now-t0)/1000;
+    if(tx<-900){// idle: a slow orbit so the field is alive on phones too
+      const ix=W*(.5+.32*Math.cos(t*.35)),iy=H*(.45+.25*Math.sin(t*.5));px+=(ix-px)*.04;py+=(iy-py)*.04;if(px<-900){px=ix;py=iy}}
+    else{px+=(tx-px)*.18;py+=(ty-py)*.18}
+    ctx.clearRect(0,0,W,H);const R=W<700?140:190;
+    for(const [x,y] of pts){const dx=x-px,dy=y-py,d=Math.hypot(dx,dy);const k=Math.max(0,1-d/R);
+      const wave=.5+.5*Math.sin(x*.012+y*.009-t*1.2);
+      const ox=k?dx/d*k*14:0,oy=k?dy/d*k*14:0;
+      const r=.9+k*2.2;
+      if(k>.02){ctx.fillStyle=`rgba(255,74,28,${.25+k*.75})`}else{ctx.fillStyle=`rgba(242,240,236,${.05+wave*.07})`}
+      ctx.beginPath();ctx.arc(x+ox,y+oy,r,0,6.283);ctx.fill()}
+    requestAnimationFrame(draw)}
+  requestAnimationFrame(draw)}
 }
+
+}
+
 </script>
 </body>
 </html>

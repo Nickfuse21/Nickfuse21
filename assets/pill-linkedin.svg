@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="152" height="56" viewBox="0 0 152 56" role="img" aria-label="LinkedIn"><style>
+.u{opacity:0;animation:u .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes u{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.bl{animation:bl 1.4s ease-in-out infinite}@keyframes bl{50%{opacity:.25}}
+.ping{transform-box:fill-box;transform-origin:center;animation:ping 2s ease-out infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(3.2);opacity:0}}
+.fl{animation:fl 6s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-8px)}}
+.grow{transform-box:fill-box;transform-origin:left;transform:scaleX(0);animation:grow 1.4s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes grow{to{transform:scaleX(1)}}
+.draw{stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 2s .9s ease-out forwards}@keyframes draw{to{stroke-dashoffset:0}}
+.spin{transform-box:view-box;animation:spin 14s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.scan{animation:scan 3.4s ease-in-out infinite}@keyframes scan{0%{transform:translateY(0);opacity:0}10%{opacity:1}80%{opacity:1}100%{transform:translateY(230px);opacity:0}}
+.tw{animation:tw 3.4s steps(1) infinite}@keyframes tw{0%,30%{opacity:0}31%,100%{opacity:1}}
+</style><rect x="1" y="1" width="150" height="54" rx="27" fill="#16181D" stroke="#2A2E37" stroke-width="1.5"/><text x="76.0" y="35" text-anchor="middle" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Roboto, Arial, sans-serif" font-size="19" font-weight="600" fill="#F1EFEA">LinkedIn</text></svg>

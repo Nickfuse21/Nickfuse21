@@ -57,14 +57,14 @@ nav .soc{display:flex;gap:10px;color:var(--line)}nav .soc b{color:var(--ink);fon
 nav .links{display:flex;gap:10px;justify-content:flex-end;color:var(--line)}nav .links a:first-child{color:var(--ink)}
 @media(max-width:820px){nav{grid-template-columns:1fr auto}nav .soc{display:none}nav .links a:not(:last-child),nav .links i{display:none}}
 
-.hero{min-height:100svh;position:relative;overflow:hidden;padding:0!important;display:grid;background:#050505}
+.hero{min-height:min(100svh,max(640px,64vw));position:relative;overflow:hidden;padding:0!important;display:grid;background:#050505}
 .hero .photo{position:absolute;bottom:0;top:4vh;width:min(54vw,900px);right:13%;pointer-events:none}
 .hero .photo img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:contain;object-position:50% 100%;will-change:transform;transition:transform 2.4s var(--ease),opacity 1.6s var(--ease);opacity:0;transform:translateY(40px)}
 .in .photo img{opacity:1;transform:none}
 .hero .photo::before{content:"";position:absolute;z-index:0;left:12%;right:0;top:6%;bottom:18%;background:radial-gradient(closest-side,rgba(255,74,28,.55),rgba(255,74,28,.12) 55%,transparent 100%);filter:blur(30px);animation:glow 7s ease-in-out infinite alternate}
 @keyframes glow{to{transform:translate(-4%,3%) scale(1.08);opacity:.8}}
 .hero .photo::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(0deg,#050505 2%,transparent 34%)}
-.hero .in-wrap{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:40px;padding:120px max(4vw,16px) 40px;align-items:end;min-height:100svh}
+.hero .in-wrap{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:40px;padding:120px max(4vw,16px) 40px;align-items:end;min-height:min(100svh,max(640px,64vw))}
 .hero .who{font-size:15px;color:var(--mu);margin-bottom:6px}
 .hero .name{font:500 clamp(20px,2vw,26px)/1.2 var(--disp);letter-spacing:-.01em;margin-bottom:22px;text-shadow:0 2px 18px #000}.hero .name span{color:var(--mu)}
 .hero h1{font:800 clamp(50px,7.4vw,136px)/.88 var(--disp);letter-spacing:-.045em}
@@ -158,7 +158,22 @@ nav .links{display:flex;gap:10px;justify-content:flex-end;color:var(--line)}nav 
 .pj .figs{display:flex;gap:28px;flex-wrap:wrap;margin-top:6px}
 .pj .figs b{display:block;font:700 34px/1 var(--disp);letter-spacing:-.04em}
 .pj .figs span{font-size:13px;color:var(--mu)}
-.pj .go{margin-top:auto;padding-top:10px;display:inline-flex;align-items:center;gap:8px;font-weight:500}
+.how{margin-top:10px;border-top:1px solid var(--line);padding-top:16px}
+.how .hl{display:flex;justify-content:space-between;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mu);margin-bottom:12px}
+.how .hl b{font-weight:500;color:var(--ac)}
+.how .st{position:relative;display:flex;flex-wrap:wrap;gap:6px}
+.how .st button{position:relative;font:500 13px var(--sans);padding:7px 12px 7px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mu);display:inline-flex;align-items:center;gap:7px;transition:color .3s,border-color .3s,background .3s}
+.how .st button i{font:500 10px var(--mono);font-style:normal;color:var(--line);transition:color .3s}
+.how .st button:hover{color:var(--ink);border-color:#3a3a3a}
+.how .st button.on{color:var(--bg);background:var(--ink);border-color:var(--ink)}.how .st button.on i{color:var(--ac)}
+.how .st button.done{color:var(--ink)}.how .st button.done i{color:var(--ac)}
+.how .bar{height:2px;background:var(--line);border-radius:2px;margin:14px 0 12px;overflow:hidden}.how .bar span{display:block;height:100%;width:0;background:var(--ac);transition:width .6s var(--ease)}
+.how .cap{min-height:3.2em;font-size:14.5px;line-height:1.55;color:var(--ink)}
+.how .cap em{font-style:normal;font:500 12px var(--mono);color:var(--ac);margin-right:8px}
+.how .cap span{display:inline;animation:capin .5s var(--ease)}
+@keyframes capin{from{opacity:0;filter:blur(4px)}to{opacity:1;filter:none}}
+.pj.third .how .st button{font-size:12px;padding:6px 10px 6px 9px}
+.pj .go{margin-top:auto;text-decoration:none;align-self:flex-start;padding-top:10px;display:inline-flex;align-items:center;gap:8px;font-weight:500}
 .pj .go svg{transition:transform .35s var(--ease)}
 .pj:hover .go svg{transform:translate(4px,-4px)}
 .pj .badge{position:absolute;top:16px;left:16px;z-index:2;font-size:12px;padding:5px 11px;border-radius:99px;background:rgba(12,13,16,.8);border:1px solid rgba(255,255,255,.1);color:var(--ink);display:flex;align-items:center;gap:7px}
@@ -283,7 +298,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     </aside>
     <div class="rail" id="rail"><div class="fill" id="fill"></div>
       <article class="job">
-        <div class="when"><span class="now">Sep 2026 – Present</span><span>United Kingdom · Remote · Contract</span></div>
+        <div class="when"><span class="now">Sep 2026 – Present</span><span>United Kingdom · Remote · Full-time</span></div>
         <h3>Kalpit Ltd</h3><div class="role">AI Software Engineer</div>
         <ul>
           <li>Architected and scaled <b>production LLM and RAG pipelines</b> for enterprise SaaS operations, with automated evaluation harnesses and deterministic guardrails for reliable outputs.</li>
@@ -317,70 +332,81 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     </div>
   </div>
   <div class="work" id="grid">
-    <a class="pj wide rv" data-c="vision llm" href="#demo">
+    <article class="pj wide rv" data-c="vision llm">
       <div class="vis"><span class="badge"><i></i>Private beta</span><canvas id="v-ocr"></canvas></div>
       <div class="body">
         <div class="meta"><span>Flagship product</span><span>Python · ONNX · CPU only</span></div>
         <h3>OCR Pilot</h3>
         <p>Production OCR for Indian paperwork: Hindi, English and Sanskrit, handwriting, GST, PAN and ID fields, on an ordinary CPU. Exposed as a REST API and an MCP server, with webhooks, batch jobs and exports to JSON, Markdown and Excel.</p>
         <div class="figs"><div><b>99.7%</b><span>printed English</span></div><div><b>97.8%</b><span>Hindi</span></div><div><b>97.0%</b><span>forms (XFUND)</span></div></div>
-        <span class="go">Try the live demo <svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+        <div class="how" data-k="ocr"></div>
+        <a class="go" href="#demo">Try the live demo <svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
       </div>
-    </a>
-    <div class="pj rv" data-c="vision">
+    </article>
+    <article class="pj rv" data-c="vision">
       <div class="vis"><span class="badge"><i></i>In production</span><canvas id="v-dmg"></canvas></div>
       <div class="body"><div class="meta"><span>Computer vision · at Infinity Assurance</span><span>CNN · PyTorch · OpenCV</span></div>
         <h3>Smartphone damage detection</h3><p>Fine-tuned CNN detection models that flag screen cracks, dents and scratches from a photo, around 88% accurate, built for insurance claim checks alongside an OCR benchmark of 4+ engines.</p>
+        <div class="how" data-k="dmg"></div>
         <span class="go" style="color:var(--mu)">Client work · details on request</span></div>
-    </div>
-    <a class="pj rv" data-c="llm" href="https://github.com/Nickfuse21/SpecRAG-i" target="_blank" rel="noopener">
+    </article>
+    <article class="pj rv" data-c="llm">
       <div class="vis"><svg id="v-rag" viewBox="0 0 400 250"></svg></div>
       <div class="body"><div class="meta"><span>RAG</span><span>bge-m3 · ChromaDB · BM25</span></div>
         <h3>SpecRAG</h3><p>Cited answers over 15 official 3GPP Release-18 specs. Hybrid dense and BM25 retrieval, a relevance gate that refuses weak matches, and NLI checks on every claim. 9,577 chunks indexed.</p>
-        <span class="go">View repository <svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
-    </a>
-    <a class="pj rv" data-c="agents" href="https://github.com/Nickfuse21/autonomous-ai-ops-manager" target="_blank" rel="noopener">
+        <div class="how" data-k="rag"></div>
+        <a class="go" href="https://github.com/Nickfuse21/SpecRAG-i" target="_blank" rel="noopener">View repository <svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
+    </article>
+    <article class="pj rv" data-c="agents">
       <div class="vis"><svg id="v-ops" viewBox="0 0 400 250"></svg></div>
       <div class="body"><div class="meta"><span>Agentic AI</span><span>FastAPI · multi-agent</span></div>
         <h3>Autonomous AI Ops Manager</h3><p>Agents ingest data, detect anomalies, decide, execute and learn from the outcome. Rules and forecasts handle routine calls, LLM reasoning handles the rest, and high-impact actions wait for a human. Cut routine review effort by ~30%.</p>
-        <span class="go">View repository <svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
-    </a>
-    <a class="pj rv" data-c="vision agents" href="https://github.com/Nickfuse21/autonomous-retail-loss-prevention-intelligence-platform" target="_blank" rel="noopener">
+        <div class="how" data-k="ops"></div>
+        <a class="go" href="https://github.com/Nickfuse21/autonomous-ai-ops-manager" target="_blank" rel="noopener">View repository <svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
+    </article>
+    <article class="pj rv" data-c="vision agents">
       <div class="vis"><svg id="v-retail" viewBox="0 0 400 250"></svg></div>
       <div class="body"><div class="meta"><span>Computer vision</span><span>Python · FastAPI</span></div>
         <h3>Retail Loss Prevention</h3><p>Tracks behaviour and store zones from camera feeds, cross-checks POS scans, and explains each alert as a reasoning chain instead of a black-box flag.</p>
-        <span class="go">View repository <svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
-    </a>
-    <a class="pj third rv" data-c="llm" href="https://github.com/Nickfuse21/SanskritRAG" target="_blank" rel="noopener">
+        <div class="how" data-k="retail"></div>
+        <a class="go" href="https://github.com/Nickfuse21/autonomous-retail-loss-prevention-intelligence-platform" target="_blank" rel="noopener">View repository <svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
+    </article>
+    <article class="pj third rv" data-c="llm">
       <div class="body"><div class="meta"><span>RAG · LangChain</span></div>
         <h3>SanskritRAG</h3><p>Question answering over a 1,000+ document Sanskrit corpus, returning the source passage with every answer so it can be checked.</p>
-        <span class="go">Repository <svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
-    </a>
-    <a class="pj third rv" data-c="full llm" href="https://github.com/Nickfuse21/ProcureForge-AI" target="_blank" rel="noopener">
+        <div class="how" data-k="sanskrit"></div>
+        <a class="go" href="https://github.com/Nickfuse21/SanskritRAG" target="_blank" rel="noopener">Repository <svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
+    </article>
+    <article class="pj third rv" data-c="full llm">
       <div class="body"><div class="meta"><span>TypeScript · React · Prisma</span></div>
         <h3>ProcureForge AI</h3><p>Turns a buyer's rough notes into an RFQ specification, then ranks capable suppliers with a plain-language reason for each fit.</p>
-        <span class="go">Repository <svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
-    </a>
-    <a class="pj third rv" data-c="vision" href="https://github.com/Nickfuse21/multilabel-image-classification-pytorch" target="_blank" rel="noopener">
+        <div class="how" data-k="procure"></div>
+        <a class="go" href="https://github.com/Nickfuse21/ProcureForge-AI" target="_blank" rel="noopener">Repository <svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
+    </article>
+    <article class="pj third rv" data-c="vision">
       <div class="body"><div class="meta"><span>PyTorch · ResNet18</span></div>
         <h3>Multi-label classification</h3><p>Transfer learning with augmentation to 0.89 F1, judged per label on precision and recall to find where more data was needed.</p>
-        <span class="go">Repository <svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
-    </a>
-    <a class="pj third rv" data-c="vision" href="https://github.com/Nickfuse21/sack-detection-and-counting-yolov8" target="_blank" rel="noopener">
+        <div class="how" data-k="mlc"></div>
+        <a class="go" href="https://github.com/Nickfuse21/multilabel-image-classification-pytorch" target="_blank" rel="noopener">Repository <svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
+    </article>
+    <article class="pj third rv" data-c="vision">
       <div class="body"><div class="meta"><span>YOLOv8 · OpenCV</span></div>
         <h3>Sack counting</h3><p>Real-time detection and counting on industrial video, with filtering and centroid tracking so nothing is counted twice.</p>
-        <span class="go">Repository <svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
-    </a>
-    <a class="pj third rv" data-c="full" href="https://github.com/Nickfuse21/EMPLOYEE-MANAGEMENT-SYSTEM-EMS-" target="_blank" rel="noopener">
+        <div class="how" data-k="sack"></div>
+        <a class="go" href="https://github.com/Nickfuse21/sack-detection-and-counting-yolov8" target="_blank" rel="noopener">Repository <svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
+    </article>
+    <article class="pj third rv" data-c="full">
       <div class="body"><div class="meta"><span>React · Node · MongoDB</span></div>
         <h3>Employee Management</h3><p>Full-stack HR platform with JWT auth, role-based access, org hierarchy and live analytics, running in one docker compose.</p>
-        <span class="go">Repository <svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
-    </a>
-    <a class="pj third rv" data-c="llm" href="https://github.com/Nickfuse21/cost-sensitive-fraud-detection" target="_blank" rel="noopener">
+        <div class="how" data-k="ems"></div>
+        <a class="go" href="https://github.com/Nickfuse21/EMPLOYEE-MANAGEMENT-SYSTEM-EMS-" target="_blank" rel="noopener">Repository <svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
+    </article>
+    <article class="pj third rv" data-c="llm">
       <div class="body"><div class="meta"><span>scikit-learn</span></div>
         <h3>Fraud detection</h3><p>Cost-sensitive learning for fraud on heavily imbalanced transactions, where a missed fraud costs far more than a false alarm.</p>
-        <span class="go">Repository <svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
-    </a>
+        <div class="how" data-k="fraud"></div>
+        <a class="go" href="https://github.com/Nickfuse21/cost-sensitive-fraud-detection" target="_blank" rel="noopener">Repository <svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
+    </article>
   </div>
 </div></section>
 
@@ -459,6 +485,15 @@ const onScroll=()=>{const y=scrollY,h=D.documentElement.scrollHeight-innerHeight
   jobs.forEach(j=>j.classList.toggle('on',j.getBoundingClientRect().top<mid));tick=false};
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
 
+
+const HOW={"ocr": [["Upload", "A phone photo or PDF of an invoice, form or ID comes in through the API or the web app."], ["Clean", "Deskews, removes motion blur and fixes lighting, so bad scans still read well."], ["Read", "PP-OCR reads every line; Hindi and Sanskrit lines get a second pass with a Devanagari model."], ["Validate", "GSTIN, PAN, IFSC and totals are checked with real checksum and sum rules, not just regex."], ["Export", "Clean JSON, Excel or Markdown, with a needs_review flag when confidence is low."]], "dmg": [["Photo", "A customer uploads a phone photo while filing an insurance claim."], ["Locate", "The model finds the screen, back panel and frame in the image."], ["Classify", "A fine-tuned CNN labels each area: crack, dent, scratch or clean (about 88% accurate)."], ["Decide", "Damage is matched against the claim, so agents only review the doubtful ones."]], "rag": [["Ask", "An engineer asks a question about 3GPP Release-18 specs."], ["Search", "Dense vectors (bge-m3) and BM25 keyword search run side by side over 9,577 chunks."], ["Fuse", "Reciprocal rank fusion merges both lists so exact terms and meaning both count."], ["Gate", "A relevance gate refuses to answer when the evidence is weak, instead of guessing."], ["Cite", "Every sentence comes with its source clause, and NLI checks that the source supports it."]], "ops": [["Ingest", "Business metrics and events stream in from connected tools."], ["Detect", "Forecasts and rules flag anomalies like a sudden cost spike."], ["Decide", "Routine cases follow rules; unusual ones get LLM reasoning with the data attached."], ["Approve", "High-impact actions wait for a human click, nothing risky runs on its own."], ["Learn", "Outcomes are logged, so the next decision gets better. Review effort fell by about 30%."]], "retail": [["Watch", "Camera feeds cover aisles, checkout and exit zones."], ["Track", "People are tracked across zones, and concealment behaviour gets a score."], ["Cross-check", "Movements are matched with POS scans: items picked but never billed stand out."], ["Explain", "Each alert comes with a plain reasoning chain, not a black-box flag."]], "sanskrit": [["Ask", "Ask a question in English or Sanskrit."], ["Retrieve", "Finds the right passages from a 1,000+ document Sanskrit corpus."], ["Answer", "Gives the answer with the exact source passage, so it can be checked."]], "procure": [["Notes", "A buyer types rough notes: \"need 500 steel brackets by March\"."], ["RFQ", "The notes become a clean, structured RFQ specification."], ["Rank", "Suppliers are ranked on capability, price history and delivery."], ["Explain", "Each pick comes with a plain-language reason."]], "mlc": [["Image", "An image can carry several labels at once."], ["Features", "A ResNet backbone with augmentation learns the visual features."], ["Score", "Each label gets its own probability and threshold, reaching 0.89 F1."]], "sack": [["Video", "Industrial CCTV of sacks on a conveyor or loading bay."], ["Detect", "YOLOv8 finds every sack in each frame in real time."], ["Track", "Centroid tracking follows each sack across frames."], ["Count", "A sack is counted once when it crosses the line, never twice."]], "ems": [["Login", "JWT sign-in with role-based access."], ["Organise", "Departments and reporting lines as a live org tree."], ["Analyse", "Dashboards for headcount, attendance and trends, all in one docker compose."]], "fraud": [["Transaction", "A payment arrives with amount, time and behaviour features."], ["Score", "A model trained on heavily imbalanced data scores the risk."], ["Weigh", "A missed fraud costs far more than a false alarm, so the threshold is set by money, not accuracy."], ["Flag", "Only transactions with high expected loss get blocked or reviewed."]]};
+$$('.how').forEach(el=>{const st=HOW[el.dataset.k];if(!st)return;let i=0,hold=0,tm;
+  el.innerHTML=`<div class="hl"><span>How it works</span><b>${st.length} steps</b></div><div class="st">${st.map((x,j)=>`<button type="button" data-j="${j}"><i>${String(j+1).padStart(2,'0')}</i>${x[0]}</button>`).join('')}</div><div class="bar"><span></span></div><p class="cap" aria-live="polite"></p>`;
+  const bs=[...el.querySelectorAll('button')],bar=el.querySelector('.bar span'),cap=el.querySelector('.cap');
+  const show=j=>{i=j;bs.forEach((b,k)=>{b.classList.toggle('on',k==j);b.classList.toggle('done',k<j)});bar.style.width=((j+1)/st.length*100)+'%';cap.innerHTML=`<span><em>${String(j+1).padStart(2,'0')}</em>${st[j][1]}</span>`};
+  show(0);
+  bs.forEach(b=>{const f=()=>{hold=Date.now()+7000;show(+b.dataset.j)};b.addEventListener('click',f);b.addEventListener('pointerenter',e=>{if(e.pointerType=='mouse')f()});b.addEventListener('focus',f)});
+  if(!RM){const io=new IntersectionObserver(es=>es.forEach(e=>{clearInterval(tm);if(e.isIntersecting)tm=setInterval(()=>{if(Date.now()>hold)show((i+1)%st.length)},2600)}),{threshold:.4});io.observe(el)}});
 const btns=$$('#filters button'),cards=$$('#grid .pj');
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.f;btns.forEach(x=>x.setAttribute('aria-pressed',x===b));
   cards.forEach(c=>{const show=f=='all'||c.dataset.c.split(' ').includes(f);if(show&&c.classList.contains('hide')){c.classList.remove('hide','pre');if(!RM)c.animate([{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.2,.8,.2,1)'})}else if(!show)c.classList.add('hide')})});

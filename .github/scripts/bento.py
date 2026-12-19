@@ -60,9 +60,9 @@ def row_a():
     <image x="812" y="-20" width="388" height="400" preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,{me}" xlink:href="data:image/jpeg;base64,{me}"/>
     <rect x="812" y="0" width="388" height="360" fill="url(#sh)"/>
   </g>
-  <rect x="836" y="298" width="196" height="40" rx="20" fill="{INK}" fill-opacity=".8"/>
+  <rect x="836" y="298" width="226" height="40" rx="20" fill="{INK}" fill-opacity=".8"/>
   <circle class="ping" cx="858" cy="318" r="6" fill="{OK}"/><circle cx="858" cy="318" r="6" fill="{OK}"/>
-  <text x="874" y="325" font-family="{SANS}" font-size="19" fill="{FG}">Based in India</text>
+  <text x="874" y="325" font-family="{SANS}" font-size="19" fill="{FG}">Open to new roles</text>
 
   <rect x="812" y="380" width="388" height="180" rx="28" fill="{AC}"/>
   <circle cx="1160" cy="430" r="8" fill="{INK}"/><circle class="ping" cx="1160" cy="430" r="8" fill="{INK}"/>
@@ -309,10 +309,10 @@ def p_ops():
 
 
 def timeline():
-    steps = [("2022", "First website", "HTML, CSS"),
-             ("2025", "Data systems", "SQL dashboards, MySQL"),
-             ("Early 2026", "Vision and ML", "YOLOv8, PyTorch"),
-             ("Mid 2026", "Agents and RAG", "AI Ops, SpecRAG")]
+    steps = [("2022", "B.Tech CSE", "Lovely Professional Univ."),
+             ("2025", "ML projects", "SQL, vision, RAG"),
+             ("Mar 2026", "Infinity Assurance", "Software Engineer, AI/ML"),
+             ("Mid 2026", "Agents and voice", "AI Ops, Bheem Radio")]
     x0, x1, y = 110, 730, 150
     step = (x1 - x0) / (len(steps) - 1)
     parts = [f'<rect width="1200" height="300" rx="28" fill="{TILE}"/>',
@@ -330,12 +330,12 @@ def timeline():
     parts.append(f'''<g class="u" style="animation-delay:2s">
   <rect x="870" y="24" width="306" height="252" rx="22" fill="{AC}"/>
   <circle cx="1140" cy="60" r="7" fill="{INK}"/><circle class="ping" cx="1140" cy="60" r="7" fill="{INK}"/>
-  <text x="896" y="68" font-family="{MONO}" font-size="16" fill="{INK}">Now</text>
+  <text x="896" y="68" font-family="{MONO}" font-size="16" fill="{INK}">Sep 2026 – now</text>
   <text x="894" y="130" font-family="{SERIF}" font-size="34" fill="{INK}">AI Software</text>
   <text x="894" y="170" font-family="{SERIF}" font-size="34" fill="{INK}">Engineer</text>
   <text x="896" y="210" font-family="{SANS}" font-size="19" font-weight="600" fill="{INK}">Kalpit Ltd · UK</text>
   <text x="896" y="246" font-family="{SANS}" font-size="16" fill="{INK}" fill-opacity=".75">and building OCR Pilot</text></g>''')
-    return svg(1200, 321, "".join(parts), "Journey: 2022 first website, 2025 data systems, early 2026 vision and ML, mid 2026 agents and RAG, now AI Software Engineer at Kalpit Ltd, UK.")
+    return svg(1200, 321, "".join(parts), "Journey: 2022 B.Tech CSE at LPU, March 2026 Software Engineer AI/ML at Infinity Assurance, September 2026 AI Software Engineer at Kalpit Ltd, UK.")
 
 def pill(label, primary=False):
     w = int(len(label) * 11 + 64)

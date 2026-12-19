@@ -608,6 +608,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
       </ol>
     </div>
     <form class="qf rv" id="qf" action="https://formsubmit.co/nikhilpratap5683@gmail.com" method="POST" novalidate>
+      <input type="hidden" name="_next" value="https://nickfuse21.github.io/Nickfuse21/?sent=1#ask">
       <div class="lbl">I'm reaching out about</div>
       <div class="chipset" role="radiogroup" aria-label="Topic">
         <label><input type="radio" name="topic" value="Hiring / job opportunity" checked><span>Hiring</span></label>
@@ -701,13 +702,15 @@ f.addEventListener('submit',async e=>{e.preventDefault();f.classList.remove('bad
   if(!f.checkValidity()){f.querySelectorAll('input,textarea').forEach(x=>{if(!x.checkValidity())x.style.borderColor='#c0392b';else x.style.borderColor=''});const bad=f.querySelector(':invalid');bad&&bad.focus();return}
   if(f.elements._honey.value)return;
   b.disabled=true;const t=b.innerHTML;b.textContent='Sending…';
-  try{const r=await fetch('https://formsubmit.co/ajax/nikhilpratap5683@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
-    const j=await r.json().catch(()=>({}));if(!r.ok||j.success==='false'||j.success===false)throw 0;
+  try{const ac=new AbortController();const to=setTimeout(()=>ac.abort(),12000);
+    const r=await fetch('https://formsubmit.co/ajax/nikhilpratap5683@gmail.com',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
+    clearTimeout(to);const j=await r.json().catch(()=>({}));if(!r.ok||j.success==='false'||j.success===false)throw 0;
     $('#okp').textContent=`Thanks ${f.elements.name.value.split(' ')[0]}! It's in my inbox now. I'll reply to ${f.elements.email.value} soon.`;f.classList.add('sent');f.reset()}
-  catch(_){f.classList.add('bad')}
-  finally{b.disabled=false;b.innerHTML=t}});
+  catch(_){b.textContent='Sending…';HTMLFormElement.prototype.submit.call(f);return}
+  b.disabled=false;b.innerHTML=t});
 f.addEventListener('input',e=>{if(e.target.checkValidity())e.target.style.borderColor=''});
-$('#qagain').onclick=()=>f.classList.remove('sent');}
+$('#qagain').onclick=()=>f.classList.remove('sent');
+if(/[?&]sent=1/.test(location.search)){$('#okp').textContent="Thanks! It's in my inbox now. I'll reply soon.";f.classList.add('sent');history.replaceState(null,'',location.pathname+'#ask')}}
 
 if(!RM){const secs=$$('main>section.band');secs.forEach((x,k)=>{if(k>0)x.classList.add('sx')});
  const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('sv');so.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px',threshold:0});secs.forEach(x=>x.classList.contains('sx')&&so.observe(x))}

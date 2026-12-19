@@ -9,7 +9,7 @@
 <p>
   <a href="https://nickfuse21.github.io/Nickfuse21/"><img src="./assets/pill-portfolio.svg" height="44" alt="Interactive portfolio" /></a>
   <a href="mailto:nikhilpratap5683@gmail.com"><img src="./assets/pill-email.svg" height="44" alt="Email" /></a>
-  <a href="https://linkedin.com/in/nikhil-pratap-singh-5336122b4"><img src="./assets/pill-linkedin.svg" height="44" alt="LinkedIn" /></a>
+  <a href="https://www.linkedin.com/in/nikhil-pratap-singh21/"><img src="./assets/pill-linkedin.svg" height="44" alt="LinkedIn" /></a>
 </p>
 
 <img src="./assets/live.svg" width="100%" alt="Live GitHub stats, updated daily" />

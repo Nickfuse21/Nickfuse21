@@ -11,4 +11,4 @@
 .spin{transform-box:view-box;animation:spin 14s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .scan{animation:scan 3.4s ease-in-out infinite}@keyframes scan{0%{transform:translateY(0);opacity:0}10%{opacity:1}80%{opacity:1}100%{transform:translateY(230px);opacity:0}}
 .tw{animation:tw 3.4s steps(1) infinite}@keyframes tw{0%,30%{opacity:0}31%,100%{opacity:1}}
-</style><rect x="1" y="1" width="150" height="54" rx="27" fill="#161514" stroke="#262522" stroke-width="1.5"/><text x="76.0" y="35" text-anchor="middle" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Roboto, Arial, sans-serif" font-size="19" font-weight="600" fill="#ECE7DF">LinkedIn</text></svg>
+</style><rect x="1" y="1" width="150" height="54" rx="27" fill="#161514" stroke="#262522" stroke-width="1.5"/><text x="76.0" y="35" text-anchor="middle" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Roboto, Arial, sans-serif" font-size="19" font-weight="600" fill="#F2F0EC">LinkedIn</text></svg>

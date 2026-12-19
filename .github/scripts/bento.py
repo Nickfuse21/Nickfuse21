@@ -6,7 +6,7 @@ OUT = Path(__file__).resolve().parents[2] / "assets"
 SERIF = "Georgia, 'Iowan Old Style', 'Noto Serif', 'Times New Roman', serif"
 SANS = "-apple-system, 'Segoe UI', 'Helvetica Neue', Roboto, Arial, sans-serif"
 MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
-INK, TILE, LINE, MU, FG, AC, PAPER, OK = "#0E0F12", "#16181D", "#2A2E37", "#9AA0AB", "#F1EFEA", "#FFB627", "#F3EEE4", "#5FD39A"
+INK, TILE, LINE, MU, FG, AC, PAPER, OK = "#0B0B0A", "#161514", "#262522", "#8E8A83", "#ECE7DF", "#C8A878", "#F3EEE4", "#9CBF9A"
 
 ANIM = """
 .u{opacity:0;animation:u .9s cubic-bezier(.2,.8,.2,1) forwards}

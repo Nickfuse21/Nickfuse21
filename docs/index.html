@@ -8,25 +8,25 @@
 <meta name="description" content="AI Software Engineer building production LLM, RAG, OCR, voice and computer vision systems. Python, FastAPI, PyTorch, Docker, Azure.">
 <meta property="og:title" content="Nikhil Pratap Singh · AI Software Engineer">
 <meta property="og:description" content="Production LLM and RAG pipelines, document intelligence, voice and vision AI.">
-<meta name="theme-color" content="#2b3be6">
+<meta name="theme-color" content="#0b0b0a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@500&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0d0e18;--bg2:#131526;--card:#161829;--line:#272a40;--ink:#f4f0e8;--mu:#a3a7bd;--ac:#ffb627;--blue:#2b3be6;--ok:#5fd39a;--paper:#f4f0e8;--pink:#1d1b17;--pmu:#6b655a;--serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Inter Tight",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--ease:cubic-bezier(.2,.8,.2,1)}
+:root{color-scheme:dark;--bg:#0b0b0a;--bg2:#121211;--card:#161514;--line:#262522;--ink:#ece7df;--mu:#8e8a83;--ac:#c8a878;--blue:#121211;--ok:#9cbf9a;--paper:#ece7df;--pink:#1d1b17;--pmu:#6b655a;--serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Inter Tight",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}img{max-width:100%;display:block}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:4px}
-::selection{background:#ffb627;color:#0d0e18}
+::selection{background:#c8a878;color:#0b0b0a}
 .band{padding-block:clamp(72px,10vw,140px);padding-inline:max(5vw,16px,env(safe-area-inset-left,0px))}
 .wrap{max-width:1240px;margin:auto}
-.paper{background:var(--paper);color:var(--pink);--mu:var(--pmu);--line:#ddd4c4;--card:#fbf8f2;--ac:var(--blue)}
-.paper .btn.p{color:#fff}.paper .btn.p:hover{background:var(--pink);border-color:var(--pink)}
-.blue{background:var(--blue);color:var(--ink);--mu:#cdd1fa;--line:rgba(255,255,255,.24);--card:rgba(255,255,255,.08)}
-.blue .btn.p:hover{background:var(--ink);color:var(--blue)}
+.paper{background:var(--paper);color:var(--pink);--mu:var(--pmu);--line:#ddd4c4;--card:#fbf8f2;--ac:#8a6a3f}
+.paper .btn.p{background:var(--pink);border-color:var(--pink);color:var(--paper)}.paper .btn.p:hover{background:var(--ac);border-color:var(--ac)}
+.blue{background:var(--blue);color:var(--ink);--mu:#8e8a83;--line:rgba(255,255,255,.09);--card:rgba(255,255,255,.03)}
+.blue{border-block:1px solid var(--line)}
 h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;line-height:1.04}
 h2{font-size:clamp(38px,5.6vw,72px)}
 .kick{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mu);margin-bottom:22px}
@@ -34,13 +34,13 @@ h2{font-size:clamp(38px,5.6vw,72px)}
 .lead{font-size:clamp(17px,1.6vw,19px);color:var(--mu);max-width:58ch}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:99px;border:1px solid var(--line);color:inherit;text-decoration:none;font-weight:500;transition:background .25s,color .25s,border-color .25s}
 .btn:hover{border-color:currentColor}
-.btn.p{background:var(--ac);border-color:var(--ac);color:#140804}
-.btn.p:hover{background:var(--ink);border-color:var(--ink)}
+.btn.p{background:var(--ink);border-color:var(--ink);color:var(--bg)}.btn.p:hover{background:var(--ac);border-color:var(--ac)}
+.btn.p:hover{background:var(--ac);border-color:var(--ac);color:var(--bg)}
 .btn svg{transition:transform .3s var(--ease)}.btn:hover svg{transform:translateX(4px)}
 
 #prog{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--ac);transform-origin:left;transform:scaleX(0);z-index:60}
 nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:28px;padding:16px max(5vw,16px);transition:background .3s,border-color .3s,transform .4s var(--ease);border-bottom:1px solid transparent}
-nav.s{background:color-mix(in srgb,#0d0e18 85%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line)}
+nav.s{background:color-mix(in srgb,#0b0b0a 85%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line)}
 nav.h{transform:translateY(-100%)}
 nav .logo{font:500 21px var(--serif);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
 nav .logo i{width:10px;height:10px;border-radius:50%;background:var(--ac)}
@@ -56,7 +56,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 @media(max-width:900px){.hero .grid{grid-template-columns:minmax(0,1fr)}}
 .avail{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 12px;border:1px solid var(--line);border-radius:99px;font-size:14px;color:var(--mu);margin-bottom:34px}
 .avail i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--ok);animation:ping 2s infinite}
-@keyframes ping{0%{box-shadow:0 0 0 0 rgba(95,211,154,.6)}70%,100%{box-shadow:0 0 0 10px rgba(95,211,154,0)}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(156,191,154,.6)}70%,100%{box-shadow:0 0 0 10px rgba(156,191,154,0)}}
 .hero h1{font-size:clamp(46px,7.6vw,112px);line-height:.98}
 .hero h1 em{color:var(--ac)}
 .ln{display:block;overflow:hidden;padding-bottom:.06em}
@@ -67,7 +67,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .hero .sub p{max-width:44ch;color:var(--mu);font-size:18px}
 .fade{opacity:0;transform:translateY(16px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
 .in .fade{opacity:1;transform:none}
-.portrait{position:relative;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:#1b2490;box-shadow:24px 24px 0 #ffb627;max-width:460px;justify-self:end;width:100%;clip-path:inset(100% 0 0 0 round 24px);transition:clip-path 1.4s var(--ease) .3s}
+.portrait{position:relative;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:#1a1918;box-shadow:0 0 0 1px var(--line),0 50px 90px -50px #000;max-width:460px;justify-self:end;width:100%;clip-path:inset(100% 0 0 0 round 24px);transition:clip-path 1.4s var(--ease) .3s}
 .in .portrait{clip-path:inset(0 0 0 0 round 24px)}
 @media(max-width:900px){.portrait{justify-self:start;max-width:360px}}
 .portrait img{width:100%;height:115%;object-fit:cover;object-position:50% 30%;filter:grayscale(1) contrast(1.05);will-change:transform}
@@ -138,9 +138,9 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .pj.third{grid-column:span 4}
 @media(max-width:980px){.pj.third{grid-column:span 6}}
 @media(max-width:760px){.pj,.pj.third{grid-column:span 12}.pj.wide{grid-template-columns:minmax(0,1fr)}}
-.pj:hover{border-color:#3a3f5c}
+.pj:hover{border-color:#3a3834}
 .pj.hide{display:none}
-.pj .vis{position:relative;aspect-ratio:16/10;background:#10111d;border-bottom:1px solid var(--line);overflow:hidden}
+.pj .vis{position:relative;aspect-ratio:16/10;background:#0f0f0e;border-bottom:1px solid var(--line);overflow:hidden}
 .pj.wide .vis{aspect-ratio:auto;min-height:340px;border-bottom:0;border-left:1px solid var(--line);order:2}
 @media(max-width:760px){.pj.wide .vis{order:0;border-left:0;border-bottom:1px solid var(--line);min-height:260px}}
 .pj .vis svg,.pj .vis canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -173,11 +173,11 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .doc .t{font-size:26px;font-weight:600}
 .doc hr{border:0;border-top:1px dashed #c9c0b0;margin:14px 0}
 .doc table{width:100%;border-collapse:collapse;font-size:15px}.doc td{padding:4px 0}.doc td:last-child{text-align:right}
-.beam{position:absolute;left:0;right:0;height:80px;top:-80px;background:linear-gradient(transparent,rgba(43,59,230,.22));border-bottom:2px solid var(--ac);pointer-events:none;opacity:0}
+.beam{position:absolute;left:0;right:0;height:80px;top:-80px;background:linear-gradient(transparent,rgba(200,168,120,.22));border-bottom:2px solid var(--ac);pointer-events:none;opacity:0}
 .beam.go{animation:scan 1.8s cubic-bezier(.5,0,.5,1) forwards}
 @keyframes scan{0%{opacity:1;top:-80px}90%{opacity:1}100%{opacity:0;top:100%}}
-.json{--ac:#ffb627;font:14px/1.8 var(--mono);background:#0d0e18;color:#a3a7bd;border-radius:16px;padding:24px;overflow:auto;white-space:pre;min-height:340px}
-.json .k{color:#8f97a8}.json .s{color:#f4f0e8}.json .n{color:var(--ac)}.json .b{color:var(--ok)}
+.json{--ac:#c8a878;font:14px/1.8 var(--mono);background:#0b0b0a;color:#8e8a83;border-radius:16px;padding:24px;overflow:auto;white-space:pre;min-height:340px}
+.json .k{color:#77736c}.json .s{color:#ece7df}.json .n{color:var(--ac)}.json .b{color:var(--ok)}
 .cur{display:inline-block;width:8px;height:1.1em;vertical-align:-2px;background:var(--ac);animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 @media(max-width:600px){.json{font-size:12.5px;padding:16px}}
@@ -187,7 +187,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .sk h3{font-size:26px;margin-bottom:16px}
 .sk div{display:flex;flex-wrap:wrap;gap:8px}
 .sk span{font-size:14px;padding:6px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line);transition:background .25s,color .25s,border-color .25s,transform .25s var(--ease)}
-.sk span:hover{background:var(--ac);border-color:var(--ac);color:#140804;transform:translateY(-2px)}
+.sk span:hover{background:var(--ac);border-color:var(--ac);color:var(--bg);transform:translateY(-2px)}
 .creds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:64px}
 .cred{border:1px solid var(--line);border-radius:20px;padding:26px;background:var(--card)}
 .cred h3{font-size:24px;margin-bottom:14px}
@@ -457,45 +457,45 @@ setup($('#v-ocr'),(c,w,h,t)=>{c.clearRect(0,0,w,h);const pw=Math.min(w*.44,260),
   c.fillStyle='#f3eee4';rr(c,px,py,pw,ph,10);c.fill();
   const rows=9,sy=py+26,gap=(ph-52)/rows,cyc=(t/2800)%1.3,scan=cyc*ph,fx=px+pw+w*.07,fw=Math.min(w-fx-w*.06,200);
   for(let i=0;i<rows;i++){const y=sy+i*gap,lw=(i==0?.55:.35+((i*37)%50)/100)*(pw-40),hh=i==0?9:6;c.fillStyle=i==0?'#1d1b17':'#bdb4a3';c.fillRect(px+20,y,lw,hh);
-    const fy=py+6+i*(ph/rows),fh=ph/rows-10;c.fillStyle='#161829';rr(c,fx,fy,fw,fh,6);c.fill();
-    if(y<py+scan){c.strokeStyle='#ffb627';c.lineWidth=1.2;c.strokeRect(px+16,y-5,lw+8,hh+10);
-      c.fillStyle=i%3?'#f4f0e8':'#ffb627';c.fillRect(fx+12,fy+fh/2-3,fw*(.25+((i*29)%45)/100),6)}}
-  if(scan<ph){c.fillStyle='rgba(255,182,39,.2)';c.fillRect(px,py+Math.max(0,scan-30),pw,Math.min(30,scan));c.fillStyle='#ffb627';c.fillRect(px,py+scan,pw,2)}});
+    const fy=py+6+i*(ph/rows),fh=ph/rows-10;c.fillStyle='#161514';rr(c,fx,fy,fw,fh,6);c.fill();
+    if(y<py+scan){c.strokeStyle='#c8a878';c.lineWidth=1.2;c.strokeRect(px+16,y-5,lw+8,hh+10);
+      c.fillStyle=i%3?'#ece7df':'#c8a878';c.fillRect(fx+12,fy+fh/2-3,fw*(.25+((i*29)%45)/100),6)}}
+  if(scan<ph){c.fillStyle='rgba(200,168,120,.2)';c.fillRect(px,py+Math.max(0,scan-30),pw,Math.min(30,scan));c.fillStyle='#c8a878';c.fillRect(px,py+scan,pw,2)}});
 
 setup($('#v-dmg'),(c,w,h,t)=>{c.clearRect(0,0,w,h);const ph=h*.8,pw=ph*.5,px=(w-pw)/2,py=(h-ph)/2;
-  c.fillStyle='#232640';rr(c,px-6,py-6,pw+12,ph+12,22);c.fill();c.fillStyle='#10111d';rr(c,px,py,pw,ph,16);c.fill();
-  c.strokeStyle='#5a5f80';c.lineWidth=1.2;c.beginPath();c.moveTo(px+pw*.62,py+ph*.18);c.lineTo(px+pw*.48,py+ph*.32);c.lineTo(px+pw*.58,py+ph*.4);c.lineTo(px+pw*.4,py+ph*.55);c.moveTo(px+pw*.48,py+ph*.32);c.lineTo(px+pw*.3,py+ph*.36);c.stroke();
+  c.fillStyle='#1e1d1b';rr(c,px-6,py-6,pw+12,ph+12,22);c.fill();c.fillStyle='#0f0f0e';rr(c,px,py,pw,ph,16);c.fill();
+  c.strokeStyle='#4a4843';c.lineWidth=1.2;c.beginPath();c.moveTo(px+pw*.62,py+ph*.18);c.lineTo(px+pw*.48,py+ph*.32);c.lineTo(px+pw*.58,py+ph*.4);c.lineTo(px+pw*.4,py+ph*.55);c.moveTo(px+pw*.48,py+ph*.32);c.lineTo(px+pw*.3,py+ph*.36);c.stroke();
   c.beginPath();c.moveTo(px+pw*.2,py+ph*.78);c.lineTo(px+pw*.55,py+ph*.74);c.stroke();
   const cyc=(t/3200)%1,scan=cyc*1.15*ph;
-  if(scan<ph){c.fillStyle='rgba(255,182,39,.16)';c.fillRect(px,py+Math.max(0,scan-26),pw,Math.min(26,scan));c.fillStyle='#ffb627';c.fillRect(px,py+scan,pw,2)}
+  if(scan<ph){c.fillStyle='rgba(200,168,120,.16)';c.fillRect(px,py+Math.max(0,scan-26),pw,Math.min(26,scan));c.fillStyle='#c8a878';c.fillRect(px,py+scan,pw,2)}
   const B=[['crack 0.91',.24,.14,.44,.46],['scratch 0.84',.14,.7,.48,.12],['dent 0.79',.9,.42,.14,.14]];
   c.font='500 11px "JetBrains Mono",monospace';
-  B.forEach(([lab,x,y,bw,bh])=>{const by=py+y*ph;if(scan>by-py+bh*ph||scan>=ph){const bx=x>.8?px+pw-6:px+x*pw;c.strokeStyle='#ffb627';c.lineWidth=1.6;c.strokeRect(bx,by,bw*pw,bh*ph);c.fillStyle='#ffb627';const tw=c.measureText(lab).width+10;const lx=x>.8?bx+bw*pw+6:bx;const lyy=x>.8?by+bh*ph/2-9:by-20;c.fillRect(lx,lyy,tw,18);c.fillStyle='#0d0e18';c.fillText(lab,lx+5,lyy+13)}});
-  c.fillStyle='#a3a7bd';c.fillText('detect → classify → claim check',16,h-16)});
+  B.forEach(([lab,x,y,bw,bh])=>{const by=py+y*ph;if(scan>by-py+bh*ph||scan>=ph){const bx=x>.8?px+pw-6:px+x*pw;c.strokeStyle='#c8a878';c.lineWidth=1.6;c.strokeRect(bx,by,bw*pw,bh*ph);c.fillStyle='#c8a878';const tw=c.measureText(lab).width+10;const lx=x>.8?bx+bw*pw+6:bx;const lyy=x>.8?by+bh*ph/2-9:by-20;c.fillRect(lx,lyy,tw,18);c.fillStyle='#0b0b0a';c.fillText(lab,lx+5,lyy+13)}});
+  c.fillStyle='#8e8a83';c.fillText('detect → classify → claim check',16,h-16)});
 const loop=t=>{vis.forEach(f=>f(t));requestAnimationFrame(loop)};requestAnimationFrame(loop);
 
 $('#v-rag').innerHTML=`<g font-family="JetBrains Mono,monospace" font-size="11" text-anchor="middle">
-<rect x="30" y="60" width="90" height="34" rx="8" fill="#161829" stroke="#272a40"/><text x="75" y="81" fill="#f4f0e8">dense</text>
-<rect x="30" y="150" width="90" height="34" rx="8" fill="#161829" stroke="#272a40"/><text x="75" y="171" fill="#f4f0e8">BM25</text>
-<path d="M120 77 C160 77 160 118 190 120 M120 167 C160 167 160 126 190 124" fill="none" stroke="#3a3f5c" stroke-width="1.5"/>
-<rect x="190" y="104" width="76" height="34" rx="8" fill="#161829" stroke="#272a40"/><text x="228" y="125" fill="#f4f0e8">RRF</text>
-<path d="M266 121 H296" stroke="#3a3f5c" stroke-width="1.5"/>
-<rect x="296" y="104" width="76" height="34" rx="8" fill="#161829" stroke="#ffb627" stroke-dasharray="4 4"/><text x="334" y="125" fill="#ffb627">gate</text>
-<rect x="246" y="176" width="54" height="22" rx="11" fill="rgba(95,211,154,.15)"/><text x="273" y="191" fill="#5fd39a">cited</text>
-<rect x="306" y="176" width="66" height="22" rx="11" fill="rgba(255,182,39,.15)"/><text x="339" y="191" fill="#ffb627">refused</text></g>
-<circle r="5" fill="#ffb627"><animateMotion dur="2.6s" repeatCount="indefinite" path="M120 77 C160 77 160 118 190 120 H296 H372"/></circle>
-<circle r="5" fill="#f4f0e8"><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite" path="M120 167 C160 167 160 126 190 124 H296 H372"/></circle>`;
-{const n=['ingest','detect','decide','approve','execute','learn'],cx=200,cy=125,R=82;let g='<circle cx="200" cy="125" r="82" fill="none" stroke="#272a40" stroke-width="1.5"/>';
- n.forEach((s,i)=>{const a=-Math.PI/2+i*Math.PI/3,x=(cx+Math.cos(a)*R).toFixed(1),y=(cy+Math.sin(a)*R).toFixed(1),gt=s=='approve';g+=`<circle cx="${x}" cy="${y}" r="26" fill="#161829" stroke="${gt?'#ffb627':'#272a40'}" ${gt?'stroke-dasharray="4 4"':''}/><text x="${x}" y="${+y+4}" text-anchor="middle" font-size="11" font-family="Inter Tight,sans-serif" fill="${gt?'#ffb627':'#f4f0e8'}">${s}</text>`});
- g+=`<text x="200" y="131" text-anchor="middle" font-size="22" font-family="Newsreader,serif" fill="#f4f0e8">loop</text><circle r="6" fill="#ffb627"><animateMotion dur="7s" repeatCount="indefinite" keyPoints="0;.5;.5;1" keyTimes="0;.42;.6;1" calcMode="linear" path="M200 43 a82 82 0 1 1 0 164 a82 82 0 1 1 0 -164"/></circle>`;
+<rect x="30" y="60" width="90" height="34" rx="8" fill="#161514" stroke="#262522"/><text x="75" y="81" fill="#ece7df">dense</text>
+<rect x="30" y="150" width="90" height="34" rx="8" fill="#161514" stroke="#262522"/><text x="75" y="171" fill="#ece7df">BM25</text>
+<path d="M120 77 C160 77 160 118 190 120 M120 167 C160 167 160 126 190 124" fill="none" stroke="#3a3834" stroke-width="1.5"/>
+<rect x="190" y="104" width="76" height="34" rx="8" fill="#161514" stroke="#262522"/><text x="228" y="125" fill="#ece7df">RRF</text>
+<path d="M266 121 H296" stroke="#3a3834" stroke-width="1.5"/>
+<rect x="296" y="104" width="76" height="34" rx="8" fill="#161514" stroke="#c8a878" stroke-dasharray="4 4"/><text x="334" y="125" fill="#c8a878">gate</text>
+<rect x="246" y="176" width="54" height="22" rx="11" fill="rgba(156,191,154,.15)"/><text x="273" y="191" fill="#9cbf9a">cited</text>
+<rect x="306" y="176" width="66" height="22" rx="11" fill="rgba(200,168,120,.15)"/><text x="339" y="191" fill="#c8a878">refused</text></g>
+<circle r="5" fill="#c8a878"><animateMotion dur="2.6s" repeatCount="indefinite" path="M120 77 C160 77 160 118 190 120 H296 H372"/></circle>
+<circle r="5" fill="#ece7df"><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite" path="M120 167 C160 167 160 126 190 124 H296 H372"/></circle>`;
+{const n=['ingest','detect','decide','approve','execute','learn'],cx=200,cy=125,R=82;let g='<circle cx="200" cy="125" r="82" fill="none" stroke="#262522" stroke-width="1.5"/>';
+ n.forEach((s,i)=>{const a=-Math.PI/2+i*Math.PI/3,x=(cx+Math.cos(a)*R).toFixed(1),y=(cy+Math.sin(a)*R).toFixed(1),gt=s=='approve';g+=`<circle cx="${x}" cy="${y}" r="26" fill="#161514" stroke="${gt?'#c8a878':'#262522'}" ${gt?'stroke-dasharray="4 4"':''}/><text x="${x}" y="${+y+4}" text-anchor="middle" font-size="11" font-family="Inter Tight,sans-serif" fill="${gt?'#c8a878':'#ece7df'}">${s}</text>`});
+ g+=`<text x="200" y="131" text-anchor="middle" font-size="22" font-family="Newsreader,serif" fill="#ece7df">loop</text><circle r="6" fill="#c8a878"><animateMotion dur="7s" repeatCount="indefinite" keyPoints="0;.5;.5;1" keyTimes="0;.42;.6;1" calcMode="linear" path="M200 43 a82 82 0 1 1 0 164 a82 82 0 1 1 0 -164"/></circle>`;
  $('#v-ops').innerHTML=g}
 $('#v-retail').innerHTML=`<g font-family="JetBrains Mono,monospace" font-size="10">
-<rect x="24" y="24" width="160" height="96" rx="8" fill="none" stroke="#272a40" stroke-dasharray="3 4"/><text x="34" y="42" fill="#a3a7bd">aisle</text>
-<rect x="216" y="24" width="160" height="96" rx="8" fill="none" stroke="#272a40" stroke-dasharray="3 4"/><text x="226" y="42" fill="#a3a7bd">checkout</text>
-<rect x="216" y="134" width="160" height="92" rx="8" fill="none" stroke="#ffb627" stroke-dasharray="3 4"/><text x="226" y="152" fill="#ffb627">exit</text>
-<path d="M90 90 C110 180 200 200 300 186" fill="none" stroke="#3a3f5c" stroke-dasharray="2 5"/>
-<g><rect x="-16" y="-24" width="32" height="48" rx="4" fill="none" stroke="#ffb627" stroke-width="2"/><circle r="5" fill="#f4f0e8"/><text x="20" y="-14" fill="#ffb627">conceal 0.91</text><animateMotion dur="5s" repeatCount="indefinite" path="M90 90 C110 180 200 200 300 186"/></g>
-<text x="24" y="226" fill="#5fd39a">POS: no matching scan</text></g>`;
+<rect x="24" y="24" width="160" height="96" rx="8" fill="none" stroke="#262522" stroke-dasharray="3 4"/><text x="34" y="42" fill="#8e8a83">aisle</text>
+<rect x="216" y="24" width="160" height="96" rx="8" fill="none" stroke="#262522" stroke-dasharray="3 4"/><text x="226" y="42" fill="#8e8a83">checkout</text>
+<rect x="216" y="134" width="160" height="92" rx="8" fill="none" stroke="#c8a878" stroke-dasharray="3 4"/><text x="226" y="152" fill="#c8a878">exit</text>
+<path d="M90 90 C110 180 200 200 300 186" fill="none" stroke="#3a3834" stroke-dasharray="2 5"/>
+<g><rect x="-16" y="-24" width="32" height="48" rx="4" fill="none" stroke="#c8a878" stroke-width="2"/><circle r="5" fill="#ece7df"/><text x="20" y="-14" fill="#c8a878">conceal 0.91</text><animateMotion dur="5s" repeatCount="indefinite" path="M90 90 C110 180 200 200 300 186"/></g>
+<text x="24" y="226" fill="#9cbf9a">POS: no matching scan</text></g>`;
 
 const DOCS={invoice:{label:'GST invoice',html:`<div class="l t">कर बीजक · Tax Invoice</div><div class="l">Sharma Traders, Pune</div><div class="l" style="font-family:var(--mono);font-size:14px">GSTIN 27ABCDE1234F1Z5</div><hr><table><tr><td><span class="l">चावल (Rice) 25 kg</span></td><td><span class="l">₹1,750.00</span></td></tr><tr><td><span class="l">तेल (Oil) 5 L</span></td><td><span class="l">₹830.00</span></td></tr><tr><td><span class="l">CGST + SGST 5%</span></td><td><span class="l">₹129.00</span></td></tr></table><hr><table><tr><td><b class="l">Total</b></td><td><b class="l">₹2,709.00</b></td></tr></table><div class="l hw" style="margin-top:12px">paid in cash, 14/12</div>`,
   json:[['document','"invoice"'],['language','"hi+en"'],['seller','"Sharma Traders, Pune"'],['gstin','"27ABCDE1234F1Z5"','checksum ok'],['items','3'],['total','2709.00'],['note','"paid in cash, 14/12"','handwriting'],['needs_review','false']]},

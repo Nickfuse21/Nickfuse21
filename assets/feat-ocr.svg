@@ -28,8 +28,8 @@
     <line x1="26" y1="252" x2="304" y2="252" stroke="#DDD5C6" stroke-dasharray="4 4"/>
     <text x="26" y="288" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Roboto, Arial, sans-serif" font-size="20" font-weight="600" fill="#1D1B17">Total</text><text x="304" y="288" text-anchor="end" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Roboto, Arial, sans-serif" font-size="20" font-weight="600" fill="#1D1B17">₹2,709</text>
     <text x="26" y="332" font-family="'Segoe Print','Bradley Hand',cursive" font-size="19" fill="#264A9C">paid in cash, 14/12</text>
-    <rect class="tw" x="16" y="96" width="210" height="24" rx="4" fill="none" stroke="#FFB627" stroke-width="1.5"/>
-    <rect class="tw" style="animation-delay:.15s" x="16" y="262" width="298" height="36" rx="4" fill="none" stroke="#FFB627" stroke-width="1.5"/>
-    <rect class="tw" style="animation-delay:.3s" x="16" y="308" width="200" height="34" rx="4" fill="none" stroke="#FFB627" stroke-width="1.5"/>
-    <g class="scan2"><rect x="0" y="0" width="330" height="46" fill="#FFB627" fill-opacity=".12"/><rect x="0" y="46" width="330" height="2.5" fill="#FFB627"/></g>
+    <rect class="tw" x="16" y="96" width="210" height="24" rx="4" fill="none" stroke="#C8A878" stroke-width="1.5"/>
+    <rect class="tw" style="animation-delay:.15s" x="16" y="262" width="298" height="36" rx="4" fill="none" stroke="#C8A878" stroke-width="1.5"/>
+    <rect class="tw" style="animation-delay:.3s" x="16" y="308" width="200" height="34" rx="4" fill="none" stroke="#C8A878" stroke-width="1.5"/>
+    <g class="scan2"><rect x="0" y="0" width="330" height="46" fill="#C8A878" fill-opacity=".12"/><rect x="0" y="46" width="330" height="2.5" fill="#C8A878"/></g>
   </g></svg>

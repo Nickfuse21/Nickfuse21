@@ -1,115 +1,95 @@
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&height=190&color=0:0f172a,35:1e293b,65:334155,100:0ea5e9&text=Nikhil%20Pratap%20Singh&fontAlign=50&fontAlignY=36&fontColor=ffffff&fontSize=42&desc=AI/ML%20Engineer%20%7C%20Backend%20Developer%20%7C%20Agentic%20AI%20Builder&descAlign=50&descAlignY=58" />
+  <img src="./assets/header.svg" width="100%" alt="Nikhil Pratap Singh · Machine Learning Engineer" />
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Inter&weight=700&size=22&pause=1200&color=38BDF8&center=true&vCenter=true&width=900&lines=Building+industry-ready+AI+products+with+real+business+impact;Focused+on+Agentic+AI%2C+FastAPI%2C+and+production+engineering;Open+to+Software+Engineer+%2F+AI+Engineer+roles" />
+  <a href="https://linkedin.com/in/nikhil-pratap-singh-5336122b4"><img src="https://img.shields.io/badge/LinkedIn-0B1020?style=for-the-badge&logo=linkedin&logoColor=38BDF8" alt="LinkedIn" /></a>
+  <a href="mailto:nikhilpratap5683@gmail.com"><img src="https://img.shields.io/badge/Email-0B1020?style=for-the-badge&logo=gmail&logoColor=A78BFA" alt="Email" /></a>
+  <a href="https://instagram.com/_theogre"><img src="https://img.shields.io/badge/Instagram-0B1020?style=for-the-badge&logo=instagram&logoColor=F472B6" alt="Instagram" /></a>
+  <img src="https://komarev.com/ghpvc/?username=Nickfuse21&label=views&color=0B1020&style=for-the-badge" alt="Profile views" />
 </p>
 
 <p align="center">
-  <img src="https://komarev.com/ghpvc/?username=Nickfuse21&label=Profile%20views&color=0ea5e9&style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Location-India-1f2937?style=for-the-badge&logo=googlemaps&logoColor=white" />
-  <img src="https://img.shields.io/badge/Open%20to%20Work-Yes-16a34a?style=for-the-badge" />
+  <img src="./assets/terminal.svg" width="100%" alt="whoami: Machine Learning Engineer focused on Agentic AI, decision systems and reliable APIs" />
 </p>
 
----
+<img src="./assets/divider.svg" width="100%" />
 
-## About Me
-
-<p>
-I am a <strong>Machine Learning Engineer</strong> focused on building production-ready AI systems that deliver measurable business outcomes.
-I work across the full stack of intelligent products: data pipelines, model integration, backend APIs, decision logic, and reliable deployment.
-</p>
-
-<p>
-My core interest is <strong>Agentic AI</strong> - systems that can observe, reason, and take controlled action with auditability and safety.
-</p>
-
-- Build end-to-end AI products from prototype to production
-- Design backend-first architectures with clean APIs and observability
-- Apply engineering rigor through tests, logging, and failure-safe workflows
-- Open to Software Engineer / AI Engineer roles in product-focused teams
-
----
-
-## Featured Project
-
-### Autonomous AI Ops Manager
-
-> A local-first decision intelligence platform for business operations.
-
-**Highlights**
-- Multi-agent lifecycle: ingest -> detect -> decide -> execute -> evaluate -> learn
-- Hybrid intelligence: rules + forecast score + reasoning score
-- Human-in-the-loop approvals for controlled decision execution
-- Explainability and persistent audit logs for traceability
-- Scenario simulator + trend analytics dashboard for practical demoing
-
-[![Repo](https://img.shields.io/badge/View%20Repository-autonomous--ai--ops--manager-0ea5e9?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Nickfuse21/autonomous-ai-ops-manager)
-
----
-
-## Tech Toolbox
-
-**Backend & APIs**
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![REST API](https://img.shields.io/badge/REST-API-111827?style=for-the-badge)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-
-**Data & Machine Learning**
-
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
-![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
-
-**Frontend & Databases**
-
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-
----
-
-## GitHub Analytics
+<h2 align="center">What I build</h2>
 
 <p align="center">
-  <img width="49%" src="https://github-readme-stats.vercel.app/api?username=Nickfuse21&show_icons=true&theme=tokyonight&hide_border=true&rank_icon=github" />
-  <img width="49%" src="https://streak-stats.demolab.com?user=Nickfuse21&theme=tokyonight&hide_border=true" />
+  <a href="https://github.com/Nickfuse21/autonomous-ai-ops-manager"><img src="./assets/project-ops.svg" width="49%" alt="Autonomous AI Ops Manager" /></a>
+  <img src="./assets/project-ocr.svg" width="49%" alt="OCR Pilot" />
+</p>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <b>Autonomous AI Ops Manager</b><br/>
+      <sub>A multi-agent loop (ingest, detect, decide, execute, evaluate, learn) with hybrid scoring, human approvals and full audit trails.</sub><br/><br/>
+      <a href="https://github.com/Nickfuse21/autonomous-ai-ops-manager"><img src="https://img.shields.io/badge/View_repository-0B1020?style=flat-square&logo=github&logoColor=white" /></a>
+    </td>
+    <td width="50%" valign="top">
+      <b>OCR Pilot</b><br/>
+      <sub>Production OCR for images and PDFs that runs on plain CPUs. Indian English, Hindi and Sanskrit, handwriting, invoice and ID fields, exports to JSON, Markdown and Excel.</sub><br/><br/>
+      <img src="https://img.shields.io/badge/Private_beta-0B1020?style=flat-square&logo=lock&logoColor=34D399" />
+    </td>
+  </tr>
+</table>
+
+<img src="./assets/divider.svg" width="100%" />
+
+<h2 align="center">How I work</h2>
+
+<table>
+  <tr>
+    <td align="center" width="25%"><h3>🧭</h3><b>Prototype to production</b><br/><sub>End-to-end AI products, not just notebooks</sub></td>
+    <td align="center" width="25%"><h3>🧱</h3><b>Backend first</b><br/><sub>Clean APIs, contracts and observability</sub></td>
+    <td align="center" width="25%"><h3>🧪</h3><b>Engineering rigor</b><br/><sub>Tests, logging and failure-safe workflows</sub></td>
+    <td align="center" width="25%"><h3>🛡️</h3><b>Controlled autonomy</b><br/><sub>Agents that act with audit and approval</sub></td>
+  </tr>
+</table>
+
+<img src="./assets/divider.svg" width="100%" />
+
+<h2 align="center">Toolbox</h2>
+
+<p align="center"><sub><b>BACKEND &amp; APIs</b></sub><br/>
+  <img src="https://skillicons.dev/icons?i=python,fastapi,flask,nodejs,docker,git,linux&theme=dark" />
+</p>
+<p align="center"><sub><b>DATA &amp; MACHINE LEARNING</b></sub><br/>
+  <img src="https://skillicons.dev/icons?i=pytorch,tensorflow,sklearn,opencv&theme=dark" />
+  <img src="https://img.shields.io/badge/NumPy-0B1020?style=for-the-badge&logo=numpy&logoColor=4DABCF" height="48" />
+  <img src="https://img.shields.io/badge/Pandas-0B1020?style=for-the-badge&logo=pandas&logoColor=E70488" height="48" />
+</p>
+<p align="center"><sub><b>FRONTEND &amp; DATABASES</b></sub><br/>
+  <img src="https://skillicons.dev/icons?i=react,ts,js,html,css,postgres,mysql&theme=dark" />
+</p>
+
+<img src="./assets/divider.svg" width="100%" />
+
+<h2 align="center">GitHub in numbers</h2>
+
+<p align="center">
+  <img width="49%" src="https://github-readme-stats.vercel.app/api?username=Nickfuse21&show_icons=true&hide_border=true&rank_icon=github&bg_color=0B1020&title_color=38BDF8&icon_color=A78BFA&text_color=CBD5E1&ring_color=38BDF8&border_radius=16" alt="GitHub stats" />
+  <img width="49%" src="https://streak-stats.demolab.com?user=Nickfuse21&hide_border=true&background=0B1020&ring=38BDF8&fire=A78BFA&currStreakNum=E2E8F0&sideNums=E2E8F0&currStreakLabel=38BDF8&sideLabels=94A3B8&dates=64748B&stroke=1E293B&border_radius=16" alt="Contribution streak" />
+</p>
+<p align="center">
+  <img width="49%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Nickfuse21&layout=compact&hide_border=true&bg_color=0B1020&title_color=38BDF8&text_color=CBD5E1&border_radius=16&langs_count=8" alt="Top languages" />
 </p>
 
 <p align="center">
-  <img width="40%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Nickfuse21&layout=compact&theme=tokyonight&hide_border=true" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Nickfuse21/Nickfuse21/output/github-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Nickfuse21/Nickfuse21/output/github-snake.svg" />
+    <img alt="Contribution snake" src="https://raw.githubusercontent.com/Nickfuse21/Nickfuse21/output/github-snake-dark.svg" width="100%" />
+  </picture>
 </p>
+
+<img src="./assets/divider.svg" width="100%" />
 
 <p align="center">
-  <img width="98%" src="https://github-readme-activity-graph.vercel.app/graph?username=Nickfuse21&theme=tokyo-night&hide_border=true" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=18&pause=1400&color=38BDF8&center=true&vCenter=true&width=700&lines=Currently%3A+agent+orchestration+%26+decision+systems;Next%3A+reliable+AI+features+for+real+business+workflows;Let's+build+something+useful+together" alt="Current focus" />
 </p>
 
----
-
-## Current Focus
-
-- Agentic AI orchestration patterns and decision systems
-- Backend reliability, observability, and API-first development
-- AI features that are useful in real business workflows
-
----
-
-## Connect
-
-<p align="left">
-  <a href="https://linkedin.com/in/nikhil-pratap-singh-5336122b4">
-    <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" />
-  </a>
-  <a href="mailto:nikhilpratap5683@gmail.com">
-    <img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" />
-  </a>
-  <a href="https://instagram.com/_theogre">
-    <img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=Instagram&logoColor=white" />
-  </a>
-</p>
+<p align="center"><sub>Built and maintained by Nikhil · India</sub></p>

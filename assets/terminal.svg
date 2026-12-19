@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-label="whoami terminal">
+  <defs>
+    <style>
+      text { font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace; font-size: 17px; white-space: pre; }
+      .t { fill: #E2E8F0; } .m { fill: #64748B; } .k { fill: #38BDF8; } .v { fill: #A78BFA; } .g { fill: #34D399; } .y { fill: #FBBF24; }
+      .ln { opacity: 0; animation: show .01s forwards; }
+      .type { clip-path: inset(0 100% 0 0); animation: type .9s steps(36) forwards; }
+      @keyframes type { to { clip-path: inset(0 0 0 0); } }
+      @keyframes show { to { opacity: 1; } }
+      .caret { animation: blink 1s steps(1) infinite; }
+      @keyframes blink { 50% { opacity: 0 } }
+    </style>
+  </defs>
+  <rect width="1200" height="420" rx="18" fill="#0B1020"/>
+  <rect x="0.5" y="0.5" width="1199" height="419" rx="18" fill="none" stroke="#1E293B"/>
+  <path d="M0 18 a18 18 0 0 1 18 -18 h1164 a18 18 0 0 1 18 18 v26 h-1200z" fill="#111827"/>
+  <circle cx="28" cy="22" r="7" fill="#F87171"/><circle cx="52" cy="22" r="7" fill="#FBBF24"/><circle cx="76" cy="22" r="7" fill="#34D399"/>
+  <text x="600" y="28" text-anchor="middle" class="m" style="font-size:14px">nikhil@india: ~/profile</text>
+
+  <g transform="translate(36 86)">
+    <g class="type" style="animation-delay:.2s"><text><tspan class="g">❯</tspan> <tspan class="t">whoami --verbose</tspan></text></g>
+
+    <g class="ln" style="animation-delay:1.3s">
+      <text y="40"><tspan class="k">role      </tspan><tspan class="m">: </tspan><tspan class="t">Machine Learning Engineer · Backend-first AI products</tspan></text>
+    </g>
+    <g class="ln" style="animation-delay:1.6s">
+      <text y="70"><tspan class="k">focus     </tspan><tspan class="m">: </tspan><tspan class="t">Agentic AI · decision systems · reliable APIs</tspan></text>
+    </g>
+    <g class="ln" style="animation-delay:1.9s">
+      <text y="100"><tspan class="k">building  </tspan><tspan class="m">: </tspan><tspan class="v">Autonomous AI Ops Manager</tspan><tspan class="m">, </tspan><tspan class="v">OCR Pilot</tspan><tspan class="m"> (Indic OCR API)</tspan></text>
+    </g>
+    <g class="ln" style="animation-delay:2.2s">
+      <text y="130"><tspan class="k">principles</tspan><tspan class="m">: </tspan><tspan class="t">tests first · log everything · fail safe · ship</tspan></text>
+    </g>
+    <g class="ln" style="animation-delay:2.5s">
+      <text y="160"><tspan class="k">languages </tspan><tspan class="m">: </tspan><tspan class="t">English · Hindi</tspan></text>
+    </g>
+    <g class="ln" style="animation-delay:2.8s">
+      <text y="190"><tspan class="k">status    </tspan><tspan class="m">: </tspan><tspan class="g">● open to Software Engineer / AI Engineer roles</tspan></text>
+    </g>
+
+    <g class="type" style="animation-delay:3.4s"><text y="240"><tspan class="g">❯</tspan> <tspan class="t">echo $MOTTO</tspan></text></g>
+    <g class="ln" style="animation-delay:4.4s">
+      <text y="270" class="y">"Models are easy. Systems that are trusted in production are the real work."</text>
+    </g>
+    <g class="ln" style="animation-delay:5s">
+      <text y="310"><tspan class="g">❯</tspan> <tspan class="caret t">█</tspan></text>
+    </g>
+  </g>
+</svg>

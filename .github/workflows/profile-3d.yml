@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: human-in-the-loop
+  group: profile-writes
   cancel-in-progress: false
 
 jobs:

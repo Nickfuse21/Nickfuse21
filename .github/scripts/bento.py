@@ -308,6 +308,35 @@ def p_ops():
     return svg(600, 421, f'<g transform="translate(10 0)">{tile(590, 400, TILE, body + vis)}</g>', "Autonomous AI Ops Manager: agents that detect, decide, wait for approval and learn from outcomes.")
 
 
+def timeline():
+    steps = [("2022", "First website", "HTML, CSS"),
+             ("2025", "Data systems", "SQL dashboards, MySQL"),
+             ("Early 2026", "Vision and ML", "YOLOv8, PyTorch"),
+             ("Mid 2026", "Agents and RAG", "AI Ops, SpecRAG")]
+    x0, x1, y = 110, 730, 150
+    step = (x1 - x0) / (len(steps) - 1)
+    parts = [f'<rect width="1200" height="300" rx="28" fill="{TILE}"/>',
+             f'<text x="36" y="58" font-family="{SANS}" font-size="20" fill="{MU}">Journey</text>',
+             f'<line x1="{x0}" y1="{y}" x2="850" y2="{y}" stroke="{LINE}" stroke-width="2"/>',
+             f'<line x1="{x0}" y1="{y}" x2="850" y2="{y}" stroke="{AC}" stroke-width="2" style="stroke-dasharray:800;stroke-dashoffset:800;animation:draw 2.2s .2s ease-out forwards"/>']
+    for i, (when, what, detail) in enumerate(steps):
+        x = x0 + i * step
+        d = .3 + i * .4
+        parts.append(f'<circle class="u" style="animation-delay:{d}s" cx="{x:.0f}" cy="{y}" r="7" fill="{INK}" stroke="{AC}" stroke-width="2"/>')
+        parts.append(f'<g class="u" style="animation-delay:{d + .1}s" text-anchor="middle">'
+                     f'<text x="{x:.0f}" y="{y - 26}" font-family="{MONO}" font-size="16" fill="{MU}">{when}</text>'
+                     f'<text x="{x:.0f}" y="{y + 50}" font-family="{SERIF}" font-size="26" fill="{FG}">{what}</text>'
+                     f'<text x="{x:.0f}" y="{y + 80}" font-family="{SANS}" font-size="16" fill="{MU}">{detail}</text></g>')
+    parts.append(f'''<g class="u" style="animation-delay:2s">
+  <rect x="870" y="24" width="306" height="252" rx="22" fill="{AC}"/>
+  <circle cx="1140" cy="60" r="7" fill="{INK}"/><circle class="ping" cx="1140" cy="60" r="7" fill="{INK}"/>
+  <text x="896" y="68" font-family="{MONO}" font-size="16" fill="{INK}">Now</text>
+  <text x="894" y="130" font-family="{SERIF}" font-size="34" fill="{INK}">AI Software</text>
+  <text x="894" y="170" font-family="{SERIF}" font-size="34" fill="{INK}">Engineer</text>
+  <text x="896" y="210" font-family="{SANS}" font-size="19" font-weight="600" fill="{INK}">Kalpit Ltd · UK</text>
+  <text x="896" y="246" font-family="{SANS}" font-size="16" fill="{INK}" fill-opacity=".75">and building OCR Pilot</text></g>''')
+    return svg(1200, 321, "".join(parts), "Journey: 2022 first website, 2025 data systems, early 2026 vision and ML, mid 2026 agents and RAG, now AI Software Engineer at Kalpit Ltd, UK.")
+
 def pill(label, primary=False):
     w = int(len(label) * 11 + 64)
     f, fg = (AC, INK) if primary else (TILE, FG)
@@ -318,6 +347,7 @@ def pill(label, primary=False):
 if __name__ == "__main__":
     (OUT / "bento-a.svg").write_text(row_a(), encoding="utf-8")
     (OUT / "bento-b.svg").write_text(row_b(), encoding="utf-8")
+    (OUT / "timeline.svg").write_text(timeline(), encoding="utf-8")
     (OUT / "feat-ocr.svg").write_text(featured(), encoding="utf-8")
     for n, f in [("specrag", p_specrag), ("retail", p_retail), ("procure", p_procure), ("ops", p_ops)]:
         (OUT / f"proj-{n}.svg").write_text(f(), encoding="utf-8")

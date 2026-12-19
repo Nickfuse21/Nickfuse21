@@ -12,37 +12,8 @@
   <a href="https://linkedin.com/in/nikhil-pratap-singh-5336122b4"><img src="./assets/pill-linkedin.svg" height="44" alt="LinkedIn" /></a>
 </p>
 
-<br />
-
-### Human in the loop
-
-My agents never act on anything risky without a person signing off. Here, that person is you. Make the call and the agent plays out what happens next.
-
-<!-- LOOP:START -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/loop-dark.svg?r=3" />
-  <img src="./assets/loop-light.svg?r=3" width="100%" alt="Pending decision for round 3" />
-</picture>
-
-<p>
-  <a href="https://github.com/Nickfuse21/Nickfuse21/issues/new?title=loop%3A%20approve%20%233&body=Just%20press%20Submit.%20The%20agent%20will%20act%20on%20your%20call%20and%20update%20the%20profile%20in%20about%20a%20minute."><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-approve-dark.svg" /><img src="./assets/btn-approve-light.svg" height="52" alt="Approve" /></picture></a>
-  &nbsp;
-  <a href="https://github.com/Nickfuse21/Nickfuse21/issues/new?title=loop%3A%20reject%20%233&body=Just%20press%20Submit.%20The%20agent%20will%20act%20on%20your%20call%20and%20update%20the%20profile%20in%20about%20a%20minute."><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-reject-dark.svg" /><img src="./assets/btn-reject-light.svg" height="52" alt="Reject" /></picture></a>
-</p>
-
-<sub>2 decisions so far from 1 reviewer · 2 approved · 0 rejected · Each button opens a pre-filled issue; just press Submit.</sub>
-
-<details>
-<summary><b>Audit log</b></summary>
-<br />
-
-| Round | Reviewer | Decision | What happened |
-|:--|:--|:--|:--|
-| 002 | [@Nickfuse21](https://github.com/Nickfuse21) | Approved · Hold the payment of ₹4.2 lakh for manual review | Payment held. Change turned out to be a phishing attempt. |
-| 001 | [@Nickfuse21](https://github.com/Nickfuse21) | Approved · Reorder 400 units from Supplier B | Order placed. Stock-out avoided; holding cost up 2.1%. |
-
-</details>
-<!-- LOOP:END -->
+<img src="./assets/live.svg" width="100%" alt="Live GitHub stats, updated daily" />
+<img src="./assets/timeline.svg" width="100%" alt="Journey: 2022 first website, 2025 data systems, early 2026 vision and ML, mid 2026 agents and RAG, now AI Software Engineer at Kalpit Ltd, UK." />
 
 <br />
 

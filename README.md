@@ -27,7 +27,7 @@ My agents never act on anything risky without a person signing off. Here, that p
   <a href="https://github.com/Nickfuse21/Nickfuse21/issues/new?title=loop%3A%20reject%20%232&body=Just%20press%20Submit.%20The%20agent%20will%20act%20on%20your%20call%20and%20update%20the%20profile%20in%20about%20a%20minute."><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-reject-dark.svg" /><img src="./assets/btn-reject-light.svg" height="52" alt="Reject" /></picture></a>
 </p>
 
-<sub>1 decisions so far from 1 reviewers · 1 approved · 0 rejected · Each button opens a pre-filled issue; just press Submit.</sub>
+<sub>1 decision so far from 1 reviewer · 1 approved · 0 rejected · Each button opens a pre-filled issue; just press Submit.</sub>
 
 <details>
 <summary><b>Audit log</b></summary>

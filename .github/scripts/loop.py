@@ -139,6 +139,10 @@ def issue_link(action, rnd):
             f"&body={quote(APPROVE_BODY)}")
 
 
+def plural(n, word):
+    return f"{n} {word}{'' if n == 1 else 's'}"
+
+
 def block(state):
     rnd = state["round"]
     total = state["approved"] + state["rejected"]
@@ -160,7 +164,7 @@ def block(state):
   <a href="{issue_link('reject', rnd)}"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-reject-dark.svg" /><img src="./assets/btn-reject-light.svg" height="52" alt="Reject" /></picture></a>
 </p>
 
-<sub>{total} decisions so far from {len({e['user'] for e in state['log']}) if state['log'] else 0} reviewers · {state['approved']} approved · {state['rejected']} rejected · Each button opens a pre-filled issue; just press Submit.</sub>
+<sub>{plural(total, 'decision')} so far from {plural(len({e['user'] for e in state['log']}), 'reviewer')} · {state['approved']} approved · {state['rejected']} rejected · Each button opens a pre-filled issue; just press Submit.</sub>
 
 <details>
 <summary><b>Audit log</b></summary>

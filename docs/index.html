@@ -628,7 +628,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
       <div class="foot"><p>Your details are only used to reply to you. Never shared.</p><button class="btn p mag" type="submit" id="qbtn">Send message <svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 9h11M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
-      <p class="err" role="alert">That didn't go through. Please email me directly at nikhilpratap5683@gmail.com.</p>
+      <p class="err" role="alert">The form service is busy right now. Your message is ready, tap below to send it from your email app.<br><a id="qmail" class="btn" href="mailto:nikhilpratap5683@gmail.com" style="margin-top:12px;display:inline-flex">Send via email app →</a></p>
       <div class="ok" aria-live="polite"><svg viewBox="0 0 56 56" fill="none"><circle cx="28" cy="28" r="27" stroke="var(--line)"/><path d="M17 29l7 7 15-16" stroke="var(--ac)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Message sent.</h3><p id="okp">Thanks! It's in my inbox now. I'll reply to your email soon.</p><button type="button" class="btn mag" id="qagain">Send another</button></div>
     </form>
   </div>
@@ -702,11 +702,13 @@ f.addEventListener('submit',async e=>{e.preventDefault();f.classList.remove('bad
   if(!f.checkValidity()){f.querySelectorAll('input,textarea').forEach(x=>{if(!x.checkValidity())x.style.borderColor='#c0392b';else x.style.borderColor=''});const bad=f.querySelector(':invalid');bad&&bad.focus();return}
   if(f.elements._honey.value)return;
   b.disabled=true;const t=b.innerHTML;b.textContent='Sending…';
-  try{const ac=new AbortController();const to=setTimeout(()=>ac.abort(),12000);
+  try{const ac=new AbortController();const to=setTimeout(()=>ac.abort(),10000);
     const r=await fetch('https://formsubmit.co/ajax/nikhilpratap5683@gmail.com',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
     clearTimeout(to);const j=await r.json().catch(()=>({}));if(!r.ok||j.success==='false'||j.success===false)throw 0;
     $('#okp').textContent=`Thanks ${f.elements.name.value.split(' ')[0]}! It's in my inbox now. I'll reply to ${f.elements.email.value} soon.`;f.classList.add('sent');f.reset()}
-  catch(_){b.textContent='Sending…';HTMLFormElement.prototype.submit.call(f);return}
+  catch(_){const v=n=>(f.elements[n]&&f.elements[n].value||'').trim();const tp=(f.querySelector('[name=topic]:checked')||{}).value||'Query';
+    const body=`${v('message')}\n\n— ${v('name')}\nEmail: ${v('email')}`+(v('phone')?`\nPhone: ${v('phone')}`:'')+(v('company')?`\nCompany/role: ${v('company')}`:'');
+    $('#qmail').href='mailto:nikhilpratap5683@gmail.com?subject='+encodeURIComponent(tp+' from '+v('name'))+'&body='+encodeURIComponent(body);f.classList.add('bad')}
   b.disabled=false;b.innerHTML=t});
 f.addEventListener('input',e=>{if(e.target.checkValidity())e.target.style.borderColor=''});
 $('#qagain').onclick=()=>f.classList.remove('sent');

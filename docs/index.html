@@ -607,7 +607,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
         <li><i>03</i><div><b>I reply</b>To the email you leave, within 24 hours on working days.</div></li>
       </ol>
     </div>
-    <form class="qf rv" id="qf" action="https://formsubmit.co/nikhilpratap5683@gmail.com" method="POST" novalidate>
+    <form class="qf rv" id="qf" action="https://api.web3forms.com/submit" method="POST" novalidate>
       <input type="hidden" name="_next" value="https://nickfuse21.github.io/Nickfuse21/?sent=1#ask">
       <div class="lbl">I'm reaching out about</div>
       <div class="chipset" role="radiogroup" aria-label="Topic">
@@ -703,7 +703,9 @@ f.addEventListener('submit',async e=>{e.preventDefault();f.classList.remove('bad
   if(f.elements._honey.value)return;
   b.disabled=true;const t=b.innerHTML;b.textContent='Sending…';
   try{const ac=new AbortController();const to=setTimeout(()=>ac.abort(),10000);
-    const r=await fetch('https://formsubmit.co/ajax/nikhilpratap5683@gmail.com',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
+    const d=Object.fromEntries(new FormData(f));['_honey','_subject','_template','_captcha','_next'].forEach(k=>delete d[k]);
+    const pl={access_key:'c8223f32-a35e-4dfd-816f-a96c3ba59669',subject:`New query (${d.topic||'Query'}) from ${d.name}`,from_name:'Portfolio queries',replyto:d.email,botcheck:'',...d};
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(pl)});
     clearTimeout(to);const j=await r.json().catch(()=>({}));if(!r.ok||j.success==='false'||j.success===false)throw 0;
     $('#okp').textContent=`Thanks ${f.elements.name.value.split(' ')[0]}! It's in my inbox now. I'll reply to ${f.elements.email.value} soon.`;f.classList.add('sent');f.reset()}
   catch(_){const v=n=>(f.elements[n]&&f.elements[n].value||'').trim();const tp=(f.querySelector('[name=topic]:checked')||{}).value||'Query';

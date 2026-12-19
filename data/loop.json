@@ -1,7 +1,7 @@
 {
-  "round": 2,
-  "index": 1,
-  "approved": 1,
+  "round": 3,
+  "index": 2,
+  "approved": 2,
   "rejected": 0,
   "log": [
     {
@@ -11,6 +11,14 @@
       "proposal": "Reorder 400 units from Supplier B",
       "result": "Order placed. Stock-out avoided; holding cost up 2.1%.",
       "at": "2026-12-19T05:54:46+00:00"
+    },
+    {
+      "round": 2,
+      "user": "Nickfuse21",
+      "decision": "approve",
+      "proposal": "Hold the payment of ₹4.2 lakh for manual review",
+      "result": "Payment held. Change turned out to be a phishing attempt.",
+      "at": "2026-12-19T06:21:37+00:00"
     }
   ]
 }

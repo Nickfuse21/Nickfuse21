@@ -458,14 +458,15 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 
 /* wide laptops & desktops: keep the hero composed in one frame */
 @media(min-width:1500px){
- nav{padding-inline:calc((100vw - min(1480px,92vw))/2)}
- .hero .in-wrap{width:min(1480px,92vw);margin:0 auto;padding:118px 0 72px;grid-template-columns:minmax(0,1fr) 270px;align-items:center;gap:48px}
- .hero .side{align-self:center;justify-content:flex-start;gap:64px;padding-top:0}
- .hero .photo{right:calc((100vw - min(1480px,92vw))/2 + 200px);width:min(44vw,820px);top:84px}
- .hero h1{font-size:clamp(92px,6vw,124px)}
- .hero .in-wrap>div:first-child{max-width:900px}
+ :root{--fw:min(1560px,90vw);--fl:calc((100vw - var(--fw))/2);--ph:min(calc(100svh - 120px),760px)}
+ nav{padding-inline:var(--fl)}
+ .hero,.hero .in-wrap{min-height:100svh}
+ .hero .in-wrap{width:var(--fw);margin:0 auto;padding:110px 0 64px;grid-template-columns:minmax(0,1fr) 260px;align-items:center;gap:40px}
+ .hero .side{align-self:center;justify-content:flex-start;gap:56px;padding-top:0}
+ .hero .photo{top:auto;bottom:0;right:auto;left:calc(var(--fl) + var(--fw) * .37);height:var(--ph);width:calc(var(--ph) * 1.105)}
+ .hero h1{font-size:clamp(78px,4.4vw,112px)}
 }
-@media(min-width:1500px) and (max-height:820px){.hero .in-wrap{padding-top:96px;padding-bottom:48px}.hero h1{font-size:clamp(80px,5.2vw,112px)}}
+@media(min-width:1500px) and (max-height:820px){.hero .in-wrap{padding-top:92px;padding-bottom:40px}.hero h1{font-size:clamp(70px,4.6vw,96px)}}
 </style>
 </head>
 <body>

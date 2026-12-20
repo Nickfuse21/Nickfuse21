@@ -387,6 +387,42 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
  .js main>section.band.sx.sv{clip-path:none}
 }
 .js main>section.band.dn{clip-path:none!important}
+
+/* EMS spotlight */
+.ems .g{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.ems h2{font-size:clamp(38px,5vw,76px)}
+.ems .lede{color:var(--mu);font-size:17px;max-width:46ch;margin-top:18px}
+.ems .roles{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.ems .roles button{font:500 14px var(--sans);padding:9px 15px;border-radius:99px;border:1px solid var(--line);color:var(--mu);background:none;cursor:pointer;transition:all .25s}
+.ems .roles button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ems .can{list-style:none;margin-top:16px;display:grid;gap:8px;min-height:150px}
+.ems .can li{display:flex;gap:10px;align-items:baseline;font-size:15px;animation:canin .45s var(--ease) both}
+.ems .can li b{font:500 12px var(--mono);color:var(--ac);min-width:18px}
+.ems .can li.no{color:#555;text-decoration:line-through;text-decoration-color:#333}
+.ems .can li.no b{color:#444}
+@keyframes canin{from{opacity:0;transform:translateY(8px)}}
+.ems .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.ems .meta span{font:500 12px var(--mono);padding:6px 11px;border:1px solid var(--line);border-radius:99px;color:#bbb}
+.con{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.con .hd{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);font:500 12px var(--mono);color:var(--mu);letter-spacing:.06em;text-transform:uppercase}
+.con .live{display:flex;align-items:center;gap:8px;color:var(--ink)}.con .live i{width:7px;height:7px;border-radius:50%;background:var(--ac);animation:ping 2s infinite}
+.con .kp{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.con .kp div{padding:14px 18px;border-right:1px solid var(--line)}.con .kp div:last-child{border-right:0}
+.con .kp b{display:block;font:700 30px/1 var(--disp);letter-spacing:-.03em;transition:color .4s}
+.con .kp b.bump{color:var(--ac)}
+.con .kp span{font-size:12px;color:var(--mu)}
+.con .fd{list-style:none;height:300px;overflow:hidden;padding:6px 0;position:relative}
+.con .fd::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(transparent,var(--card));pointer-events:none}
+.con .fd li{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:11px 18px;font-size:14px;line-height:1.45;border-bottom:1px solid rgba(255,255,255,.04);animation:fdin .6s var(--ease) both}
+.con .fd li time{font:500 11px var(--mono);color:#666;padding-top:3px}
+.con .fd li em{font-style:normal;font:500 11px var(--mono);padding:2px 7px;border-radius:6px;margin-right:6px;background:#1f1f1f;color:#bbb;text-transform:uppercase;letter-spacing:.04em}
+.con .fd li em.a{background:rgba(255,74,28,.15);color:var(--ac)}
+.con .fd li em.k{background:rgba(156,191,154,.14);color:var(--ok)}
+.con .fd li small{display:block;color:var(--mu);font-size:12.5px}
+@keyframes fdin{from{opacity:0;transform:translateY(-14px)}}
+.con .ft{padding:12px 18px;border-top:1px solid var(--line);font-size:12px;color:#666;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.con .ft a{color:var(--ink);text-decoration:none}
+@media(max-width:900px){.ems .g{grid-template-columns:minmax(0,1fr)}.ems .can{min-height:0}.con .fd{height:280px}.con .kp b{font-size:24px}}
 </style>
 </head>
 <body>
@@ -581,6 +617,23 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     </article>
   </div>
 </div></section>
+
+<section class="band ems" id="ems"><div class="wrap"><div class="g">
+  <div>
+    <div class="kick rv">Spotlight · EMS</div>
+    <h2 class="rv">People ops, <em>live.</em></h2>
+    <p class="lede rv">A full-stack Employee Management System. Every action updates the dashboard, routes to the right person and leaves an audit trail. Pick a role to see what it can do.</p>
+    <div class="roles rv" id="emsr" role="group" aria-label="Role"><button aria-pressed="true" data-r="0">Super Admin</button><button aria-pressed="false" data-r="1">HR Manager</button><button aria-pressed="false" data-r="2">Employee</button></div>
+    <ul class="can" id="emsc"></ul>
+    <div class="meta rv"><span>React + TS</span><span>Node · Express</span><span>MongoDB</span><span>JWT · RBAC</span><span>119 API tests · CI</span><span>Docker</span></div>
+  </div>
+  <div class="con rv" aria-label="Simulated activity feed">
+    <div class="hd"><span class="live"><i></i>Live activity</span><span>ems / dashboard</span></div>
+    <div class="kp"><div><b id="ek0">128</b><span>Active staff</span></div><div><b id="ek1">6</b><span>On leave today</span></div><div><b id="ek2">9</b><span>Open tickets</span></div></div>
+    <ul class="fd" id="emsf"></ul>
+    <div class="ft"><span>Simulated walk-through of real features</span><a href="https://github.com/Nickfuse21/EMPLOYEE-MANAGEMENT-SYSTEM-EMS-" target="_blank" rel="noopener">Repository ↗</a></div>
+  </div>
+</div></div></section>
 
 <section class="band paper" id="demo"><div class="wrap">
   <div class="kick rv">Live demo</div>
@@ -883,6 +936,32 @@ const cv=$('#dots');if(cv&&!RM){const hero=$('#top'),ctx=cv.getContext('2d');let
     for(const [x,y,k] of hot){ctx.fillStyle=`rgba(255,74,28,${.25+k*.75})`;ctx.beginPath();ctx.arc(x,y,.9+k*2.2,0,6.283);ctx.fill()}
   }
   requestAnimationFrame(draw)}
+}
+
+
+/* EMS spotlight */
+{
+const CAN=[["View dashboard & all employees",1,1,0],["Create and edit employees",1,1,0],["Assign Super Admin role",1,0,0],["Read the audit trail",1,0,0],["See attrition-risk report",1,1,0],["Approve leave","any","any","own team"],["Apply for leave, raise tickets, ask policy bot",1,1,1],["Edit own profile",1,1,1]];
+const cv=$('#emsc'),rb=$$('#emsr button');
+const showR=r=>{rb.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===r));cv.innerHTML=CAN.map(([t,...v],i)=>{const x=v[r];const ok=!!x;return `<li class="${ok?'':'no'}" style="animation-delay:${i*.04}s"><b>${ok?'✓':'—'}</b><span>${t}${typeof x==='string'?` <span style="color:var(--mu)">(${x})</span>`:''}</span></li>`}).join('')};
+rb.forEach(b=>b.addEventListener('click',()=>showR(+b.dataset.r)));showR(0);
+const EV=[
+ ['Leave','Priya applied for leave · 24–26 Dec','Charged 2 working days. 25 Dec is a public holiday, so it is skipped.','',[0,0,0]],
+ ['Route','Request sent to her manager, Rahul','Goes to the reporting manager, HR can step in.','',[0,0,0]],
+ ['Approved','Rahul approved · balance 12 → 10 days','Balance is derived from requests, so it can never drift.','k',[0,1,0]],
+ ['Audit','leave.approved by rahul · logged','Append-only trail, readable by Super Admin only.','',[0,0,0]],
+ ['Ticket','#214 "VPN keeps dropping" raised by Aman','HR triaged it: assigned to IT, priority High.','',[0,0,1]],
+ ['Blocked','Org change rejected: circular reporting','Meera cannot report to someone who reports to her.','a',[0,0,0]],
+ ['Joined','New hire onboarded · Design team','Role set to Employee, manager assigned, dashboard updated.','k',[1,0,0]],
+ ['Security','5 failed logins · account locked 15 min','Rate limiting and lockout, recorded in the audit trail.','a',[0,0,0]],
+ ['Resolved','#214 closed by IT','Comment thread kept with the ticket.','k',[0,0,-1]],
+ ['Policy','"How many sick days do I get?"','Answer quoted from the handbook, with the source cited.','',[0,0,0]]];
+const fd=$('#emsf'),K=[$('#ek0'),$('#ek1'),$('#ek2')],kv=[128,6,9];let ei=0,clock=9*60+41,tm=null;
+const push=()=>{const [tag,t,sub,c,d]=EV[ei%EV.length];ei++;clock+=1+((ei*7)%4);const hh=String(Math.floor(clock/60)%24).padStart(2,'0'),mm=String(clock%60).padStart(2,'0');
+  const li=document.createElement('li');li.innerHTML=`<time>${hh}:${mm}</time><div><em class="${c}">${tag}</em>${t}<small>${sub}</small></div>`;fd.prepend(li);while(fd.children.length>6)fd.lastChild.remove();
+  d.forEach((x,i)=>{if(x){kv[i]+=x;K[i].textContent=kv[i];K[i].classList.add('bump');setTimeout(()=>K[i].classList.remove('bump'),700)}})};
+for(let i=0;i<3;i++)push();
+if(!RM){new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!tm){push();tm=setInterval(push,2300)}}else{clearInterval(tm);tm=null}},{threshold:0}).observe(fd)}
 }
 
 }

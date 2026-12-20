@@ -423,6 +423,38 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 .con .ft{padding:12px 18px;border-top:1px solid var(--line);font-size:12px;color:#666;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .con .ft a{color:var(--ink);text-decoration:none}
 @media(max-width:900px){.ems .g{grid-template-columns:minmax(0,1fr)}.ems .can{min-height:0}.con .fd{height:280px}.con .kp b{font-size:24px}}
+
+/* Ask assistant */
+#akb{position:fixed;right:max(2vw,14px);bottom:max(2vw,14px);z-index:70;display:flex;align-items:center;gap:10px;padding:12px 16px 12px 14px;border-radius:99px;background:var(--ink);color:#0b0b0b;border:0;font:600 14px var(--sans);cursor:pointer;box-shadow:0 18px 40px -12px rgba(0,0,0,.7);transform:translateY(120px);transition:transform .6s var(--ease),box-shadow .3s}
+#akb.on{transform:none}#akb:hover{box-shadow:0 18px 50px -10px rgba(255,74,28,.45)}
+#akb .o{width:22px;height:22px;border-radius:50%;background:conic-gradient(from 0deg,#ff4a1c,#ffb199,#ff4a1c);animation:akspin 3s linear infinite;position:relative}
+#akb .o::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--ink)}
+#akb kbd{font:500 11px var(--mono);padding:3px 6px;border-radius:6px;background:#ddd9d2;color:#555}
+@keyframes akspin{to{transform:rotate(360deg)}}
+#akp{position:fixed;right:max(2vw,14px);bottom:max(2vw,14px);z-index:95;width:min(420px,calc(100vw - 28px));height:min(600px,calc(100svh - 40px));display:flex;flex-direction:column;background:rgba(14,14,14,.98);border:1px solid #2a2a2a;border-radius:26px;overflow:hidden;box-shadow:0 40px 100px -20px #000;opacity:0;pointer-events:none;transform:translateY(24px) scale(.97);transform-origin:100% 100%;transition:opacity .35s var(--ease),transform .45s var(--ease)}
+#akp.open{opacity:1;pointer-events:auto;transform:none}
+#akp header{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid #222}
+#akp header .o{width:30px;height:30px;border-radius:50%;background:conic-gradient(from 0deg,#ff4a1c,#ffb199,#ff4a1c);animation:akspin 3s linear infinite;flex:none}
+#akp header b{display:block;font:600 15px var(--sans)}#akp header small{display:block;font-size:12px;color:var(--mu)}
+#akp header button{margin-left:auto;background:none;border:1px solid #2a2a2a;color:var(--mu);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:16px}
+#akm{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin}
+.am{max-width:88%;padding:12px 15px;border-radius:18px;font-size:14.5px;line-height:1.55;animation:amin .35s var(--ease) both}
+.am.u{align-self:flex-end;background:var(--ink);color:#111;border-bottom-right-radius:6px}
+.am.b{align-self:flex-start;background:#1a1a1a;border:1px solid #252525;border-bottom-left-radius:6px}
+.am.b strong{color:var(--ink)}.am.b .hl{color:var(--ac)}
+.am .go{display:inline-flex;margin-top:10px;font:500 12px var(--mono);letter-spacing:.04em;color:var(--ac);text-decoration:none;text-transform:uppercase}
+.am.t{display:flex;gap:5px;padding:14px 16px}.am.t i{width:6px;height:6px;border-radius:50%;background:#666;animation:amdot 1s infinite}.am.t i:nth-child(2){animation-delay:.15s}.am.t i:nth-child(3){animation-delay:.3s}
+@keyframes amin{from{opacity:0;transform:translateY(8px)}}@keyframes amdot{50%{opacity:.25;transform:translateY(-3px)}}
+#aks{display:flex;gap:8px;overflow-x:auto;padding:0 18px 12px;scrollbar-width:none}#aks::-webkit-scrollbar{display:none}
+#aks button{flex:none;font:500 13px var(--sans);padding:8px 13px;border-radius:99px;border:1px solid #2c2c2c;background:#121212;color:#ccc;cursor:pointer;transition:border-color .2s,color .2s}
+#aks button:hover{border-color:var(--ac);color:var(--ink)}
+#akf{display:flex;gap:8px;padding:12px;border-top:1px solid #222}
+#akf input{flex:1;min-width:0;background:#0b0b0b;border:1px solid #2a2a2a;border-radius:99px;padding:12px 16px;color:var(--ink);font:15px var(--sans);outline:none}
+#akf input:focus{border-color:#444}
+#akf button{width:46px;height:46px;border-radius:50%;border:0;background:var(--ac);color:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
+#akp .note{font-size:11px;color:#555;text-align:center;padding:0 0 10px}
+@media(max-width:600px){#akb kbd{display:none}#akp{right:8px;left:8px;bottom:8px;width:auto;height:min(78svh,640px)}}
+@media(prefers-reduced-motion:reduce){#akb .o,#akp header .o{animation:none}}
 </style>
 </head>
 <body>
@@ -735,6 +767,15 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 <footer><span>© 2026 Nikhil Pratap Singh</span><span>Designed and built by hand</span><span><a href="#top">Back to top ↑</a></span></footer>
 <div class="wordmark" aria-hidden="true">Nikhil Pratap Singh</div>
 
+
+<button id="akb" aria-haspopup="dialog" aria-controls="akp"><span class="o"></span>Ask about Nikhil<kbd>⌘K</kbd></button>
+<div id="akp" role="dialog" aria-modal="false" aria-label="Ask about Nikhil">
+  <header><span class="o"></span><div><b>Ask about Nikhil</b><small>Instant answers from this portfolio</small></div><button id="akx" aria-label="Close">✕</button></header>
+  <div id="akm" aria-live="polite"></div>
+  <div id="aks"></div>
+  <form id="akf" autocomplete="off"><input id="aki" placeholder="Ask anything… e.g. what does he do at Kalpit?" aria-label="Your question"><button aria-label="Send"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 9h11M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></form>
+  <div class="note">Answers come from what's on this site · press Esc to close</div>
+</div>
 <script>
 {
 const D=document,$=s=>D.querySelector(s),$$=s=>[...D.querySelectorAll(s)];
@@ -962,6 +1003,53 @@ const push=()=>{const [tag,t,sub,c,d]=EV[ei%EV.length];ei++;clock+=1+((ei*7)%4);
   d.forEach((x,i)=>{if(x){kv[i]+=x;K[i].textContent=kv[i];K[i].classList.add('bump');setTimeout(()=>K[i].classList.remove('bump'),700)}})};
 for(let i=0;i<3;i++)push();
 if(!RM){new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!tm){push();tm=setInterval(push,2300)}}else{clearInterval(tm);tm=null}},{threshold:0}).observe(fd)}
+}
+
+
+/* Ask assistant */
+{
+const KB=[
+ {k:'hi hello hey namaste who about intro yourself introduce nikhil summary tell',a:"<strong>Nikhil Pratap Singh</strong> is an AI Software Engineer at <strong>Kalpit Ltd (UK)</strong>, based in New Delhi. He takes LLM, RAG, OCR and computer-vision features from prototype to production, with the evaluation and guardrails that keep them reliable.",go:'#about',l:'About'},
+ {k:'kalpit current job role now work company doing present uk',a:"At <strong>Kalpit Ltd</strong> (UK · remote · full-time, since Sep 2026) he builds production <strong>LLM and RAG pipelines</strong> for enterprise SaaS, with automated evaluation and deterministic guardrails, plus Dockerised <strong>FastAPI</strong> services that expose LLM and retrieval features over REST.",go:'#experience',l:'Experience'},
+ {k:'experience previous infinity assurance before intern history career jobs worked',a:"Before Kalpit he was a Software Engineer (AI & ML) at <strong>Infinity Assurance Solutions</strong>, New Delhi (Mar–Jul 2026), moving from computer-vision intern to full-time. He cut manual document processing by <span class='hl'>~40%</span>, built a pipeline across <strong>15+ vendor formats</strong> at ~90% extraction accuracy, and trained damage-detection models at ~88% accuracy.",go:'#experience',l:'Experience'},
+ {k:'skills stack tech technologies tools languages python framework know',a:"Core stack: <strong>Python, SQL, C++, TypeScript</strong> · LLMs, RAG, fine-tuning, agents, evaluation & guardrails · PyTorch, OpenCV, YOLOv8 · <strong>FastAPI, Docker, AWS, Azure</strong>, GitHub Actions · PostgreSQL, MongoDB and vector DBs.",go:'#skills',l:'Toolkit'},
+ {k:'ocr pilot flagship hindi sanskrit document invoice accuracy extract read scan',a:"<strong>OCR Pilot</strong> is his flagship: production OCR for Indian paperwork in <strong>Hindi, English and Sanskrit</strong>, including handwriting and GST/PAN fields, on an ordinary CPU. <span class='hl'>99.7%</span> on printed English, 97.8% Hindi, 97.0% on forms, exposed as a REST API and an MCP server.",go:'#demo',l:'Try the demo'},
+ {k:'aws cloud cost bill cheap optimise optimize deploy deployment devops saving 70',a:"He deploys on <strong>AWS</strong> with Docker and GitHub Actions, then tunes the bill. On one business deployment he brought the monthly AWS bill down by <span class='hl'>about 70%</span> without changing what users got: right-sizing to Graviton, scale-to-zero, caching LLM calls, Spot for batch jobs and storage lifecycle rules.",go:'#deploy',l:'Deploy & cost'},
+ {k:'research paper publish published publication crop uncertainty atlantis journal doi',a:"Published: <strong>“Hybrid Uncertainty Aware Model for Precision Crop Recommendation System Using Machine Learning”</strong>, a book chapter in Atlantis Press COMPUTATIA-26 (2026). The model says how confident it is, not just what it predicts.",go:'#research',l:'Research'},
+ {k:'ems employee management hr leave people',a:"<strong>EMS</strong> is a full-stack Employee Management System (React + TS, Node, MongoDB): role-based access for 3 roles, leave counted in working days and routed to the right manager, an audit trail, helpdesk and <strong>119 API tests</strong> in CI.",go:'#ems',l:'EMS spotlight'},
+ {k:'projects built portfolio work rag specrag sanskritrag retail sack fraud agents procure best',a:"Highlights: <strong>OCR Pilot</strong>, <strong>SpecRAG-i</strong> and <strong>SanskritRAG</strong> (retrieval with citations), an autonomous <strong>AI ops manager</strong>, <strong>retail loss prevention</strong> with vision, <strong>ProcureForge-AI</strong>, YOLOv8 sack counting, fraud detection and EMS. 11 projects in all, each with a “how it works” walk-through.",go:'#work',l:'See the work'},
+ {k:'hire hiring available availability open role job opportunity recruit notice join looking',a:"Yes, he is <strong>open to AI Engineer and Software Engineer roles</strong>. The quickest way is the query form below: it lands straight in his inbox and he replies personally, usually within a day.",go:'#ask',l:'Send a query'},
+ {k:'contact email mail reach linkedin connect talk message phone number call',a:"Email: <strong>nikhilpratap5683@gmail.com</strong> · LinkedIn: <strong>nikhil-pratap-singh21</strong> · or use the query form. His phone number is shared once you're in touch.",go:'#contact',l:'Contact'},
+ {k:'education college university degree lpu btech study studied graduate',a:"<strong>B.Tech in Computer Science and Engineering</strong> at Lovely Professional University (2022–2026).",go:'#skills',l:'Education'},
+ {k:'where location based city india delhi live timezone time',a:"He's based in <strong>New Delhi, India</strong> (IST) and works remotely with a UK team, so overlapping with UK and EU hours is routine.",go:'#contact',l:'Contact'},
+ {k:'language speak english hindi spoken',a:"He speaks <strong>English</strong> (professional) and <strong>Hindi</strong> (native).",go:'#skills',l:'Toolkit'},
+ {k:'certification certificate certified course',a:"His certifications are listed with education in the toolkit section.",go:'#skills',l:'Toolkit'},
+ {k:'rag retrieval llm genai generative chatbot vector embedding',a:"RAG is his day job: chunking, hybrid search, re-ranking and <strong>citations</strong>, with evaluation harnesses so answers stay grounded. See SpecRAG-i and SanskritRAG, and his production pipelines at Kalpit.",go:'#work',l:'See the work'},
+ {k:'vision cv yolo detection image camera',a:"Computer vision: YOLOv8 sack detection and counting, smartphone damage detection (~88% accuracy), retail loss prevention and multi-label image classification in PyTorch.",go:'#work',l:'See the work'},
+ {k:'resume cv pdf download',a:"A full CV is shared on request. Send a quick note through the query form and he'll email it.",go:'#ask',l:'Ask for CV'}];
+const SUG=['What does he do at Kalpit?','How did he cut AWS costs 70%?','Tell me about OCR Pilot','Is he open to roles?','Published research?','Tech stack'];
+const STOP=new Set('a an the is are was he his him me you your of to in on for and or what how did does do tell about with at can i it this that who where which'.split(' '));
+const tok=q=>q.toLowerCase().replace(/[^a-z0-9% ]/g,' ').split(/\s+/).filter(w=>w&&!STOP.has(w));
+const best=q=>{const t=tok(q);let bi=-1,bs=0;KB.forEach((e,i)=>{const ks=e.k.split(' ');let sc=0;t.forEach(w=>{ks.forEach(k=>{if(k===w)sc+=2;else if(w.length>3&&(k.startsWith(w)||w.startsWith(k)))sc+=1})});if(sc>bs){bs=sc;bi=i}});return bs>=1?KB[bi]:null};
+const P=$('#akp'),M=$('#akm'),I=$('#aki'),Bt=$('#akb');
+const add=(h,c)=>{const d=document.createElement('div');d.className='am '+c;d.innerHTML=h;M.appendChild(d);M.scrollTop=M.scrollHeight;return d};
+let busy=false;
+const answer=q=>{if(busy||!q.trim())return;busy=true;add(q.replace(/</g,'&lt;'),'u');const t=add('<i></i><i></i><i></i>','b t');
+  const e=best(q);const html=e?e.a:"I don't have that one on this site yet. Try one of the topics below, or ask Nikhil directly through the query form.";
+  setTimeout(()=>{t.remove();const d=add('','b');
+    const words=html.split(/(\s+)/);let i=0;const tmp=document.createElement('div');
+    const step=()=>{i=Math.min(words.length,i+3);tmp.innerHTML=words.slice(0,i).join('');d.innerHTML=tmp.innerHTML;M.scrollTop=M.scrollHeight;if(i<words.length)setTimeout(step,RM?0:18);else{const g=e?e.go:'#ask',l=e?e.l:'Send a query';d.insertAdjacentHTML('beforeend',`<br><a class="go" href="${g}">${l} →</a>`);busy=false}};step()},RM?0:450)};
+$('#aks').innerHTML=SUG.map(x=>`<button type="button">${x}</button>`).join('');
+$('#aks').addEventListener('click',e=>{const b=e.target.closest('button');if(b)answer(b.textContent)});
+$('#akf').addEventListener('submit',e=>{e.preventDefault();const q=I.value;I.value='';answer(q)});
+M.addEventListener('click',e=>{const a=e.target.closest('a.go');if(a){close()}});
+let greeted=false;
+const open=()=>{P.classList.add('open');Bt.setAttribute('aria-expanded','true');if(!greeted){greeted=true;add("Hi! I can answer questions about Nikhil's work, skills, projects and availability. What would you like to know?",'b')}if(FINE)setTimeout(()=>I.focus(),200)};
+const close=()=>{P.classList.remove('open');Bt.setAttribute('aria-expanded','false')};
+Bt.addEventListener('click',()=>P.classList.contains('open')?close():open());$('#akx').addEventListener('click',close);
+addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();P.classList.contains('open')?close():open()}else if(e.key==='Escape')close();else if(e.key==='/'&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();open()}});
+if(!/Mac|iPhone|iPad/.test(navigator.platform))Bt.querySelector('kbd').textContent='Ctrl K';
+setTimeout(()=>Bt.classList.add('on'),RM?0:2600);
 }
 
 }

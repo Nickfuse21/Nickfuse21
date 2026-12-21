@@ -19,5 +19,12 @@
       "title": "Operator console and alert-quality analytics",
       "now": "Store teams triage a money-ranked review queue with an SLA, every decision feeds per-camera precision and threshold advice, and alerts no longer escalate as theft when the POS can't be checked."
     }
+  ],
+  "autonomous-ai-ops-manager": [
+    {
+      "date": "2026-12-21T09:05:00Z",
+      "title": "1.0: stock-out forecasting, margin guardrails and a new console",
+      "now": "Reads a store's daily SKU export, forecasts demand, and recommends a reorder, price move or alert per SKU within margin and spend limits, then measures whether it worked."
+    }
   ]
 }

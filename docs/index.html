@@ -467,6 +467,28 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
  .hero h1{font-size:clamp(78px,4.4vw,112px)}
 }
 @media(min-width:1500px) and (max-height:820px){.hero .in-wrap{padding-top:92px;padding-bottom:40px}.hero h1{font-size:clamp(70px,4.6vw,96px)}}
+
+/* latest update strip */
+.upd{position:relative;margin:14px 0 4px;padding:12px 14px 12px 14px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,rgba(255,74,28,.06),rgba(255,74,28,0) 70%);overflow:hidden;opacity:0;transform:translateY(10px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.upd.on{opacity:1;transform:none}
+.upd::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--ac);transform:scaleY(0);transform-origin:0 0;transition:transform .9s var(--ease) .15s}
+.upd.on::before{transform:scaleY(1)}
+.upd::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.07) 50%,transparent 70%);transform:translateX(-100%);pointer-events:none}
+.upd.on::after{animation:updsh 1.6s var(--ease) .4s}
+@keyframes updsh{to{transform:translateX(100%)}}
+.upd .h{display:flex;align-items:center;gap:8px;font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+.upd .h i{width:7px;height:7px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 0 rgba(255,74,28,.6);animation:updp 2s infinite}
+.upd .h .ago{margin-left:auto;color:#666}
+@keyframes updp{70%{box-shadow:0 0 0 7px rgba(255,74,28,0)}100%{box-shadow:0 0 0 0 rgba(255,74,28,0)}}
+.upd .t{margin-top:7px;font-size:14.5px;font-weight:500;color:var(--ink);min-height:1.4em}
+.upd .t .cur{display:inline-block;width:2px;height:1em;background:var(--ac);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
+.upd .n{margin-top:4px;font-size:13px;color:var(--mu);line-height:1.5;opacity:0;transition:opacity .6s}
+.upd.done .n{opacity:1}
+.upd .n b{color:var(--ink);font-weight:500}
+.upd.more{cursor:pointer}
+.upd .ls{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);list-style:none;font-size:12.5px;color:var(--mu)}
+.upd.open .ls{display:grid;gap:6px}
+.upd .ls time{font:500 11px var(--mono);color:#666;margin-right:8px}
 </style>
 </head>
 <body>
@@ -592,6 +614,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
         <p>Production OCR for Indian paperwork: Hindi, English and Sanskrit, handwriting, GST, PAN and ID fields, on an ordinary CPU. Exposed as a REST API and an MCP server, with webhooks, batch jobs and exports to JSON, Markdown and Excel.</p>
         <div class="figs"><div><b>99.7%</b><span>printed English</span></div><div><b>97.8%</b><span>Hindi</span></div><div><b>97.0%</b><span>forms (XFUND)</span></div></div>
         <div class="how" data-k="ocr"></div>
+        <div class="upd" data-repo="OCR-PILOT" hidden></div>
         <a class="go" href="#demo">Try the live demo <svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
       </div>
     </article>
@@ -607,6 +630,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
       <div class="body"><div class="meta"><span>RAG</span><span>bge-m3 · ChromaDB · BM25</span></div>
         <h3>SpecRAG</h3><p>Cited answers over 15 official 3GPP Release-18 specs. Hybrid dense and BM25 retrieval, a relevance gate that refuses weak matches, and NLI checks on every claim. 9,577 chunks indexed.</p>
         <div class="how" data-k="rag"></div>
+        <div class="upd" data-repo="SpecRAG-i" hidden></div>
         <a class="go" href="https://github.com/Nickfuse21/SpecRAG-i" target="_blank" rel="noopener">View repository <svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
     </article>
     <article class="pj rv" data-c="agents">
@@ -614,6 +638,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
       <div class="body"><div class="meta"><span>Agentic AI</span><span>FastAPI · multi-agent</span></div>
         <h3>Autonomous AI Ops Manager</h3><p>Agents ingest data, detect anomalies, decide, execute and learn from the outcome. Rules and forecasts handle routine calls, LLM reasoning handles the rest, and high-impact actions wait for a human. Cut routine review effort by ~30%.</p>
         <div class="how" data-k="ops"></div>
+        <div class="upd" data-repo="autonomous-ai-ops-manager" hidden></div>
         <a class="go" href="https://github.com/Nickfuse21/autonomous-ai-ops-manager" target="_blank" rel="noopener">View repository <svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
     </article>
     <article class="pj rv" data-c="vision agents">
@@ -621,42 +646,49 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
       <div class="body"><div class="meta"><span>Computer vision</span><span>Python · FastAPI</span></div>
         <h3>Retail Loss Prevention</h3><p>Tracks behaviour and store zones from camera feeds, cross-checks POS scans, and explains each alert as a reasoning chain instead of a black-box flag.</p>
         <div class="how" data-k="retail"></div>
+        <div class="upd" data-repo="autonomous-retail-loss-prevention-intelligence-platform" hidden></div>
         <a class="go" href="https://github.com/Nickfuse21/autonomous-retail-loss-prevention-intelligence-platform" target="_blank" rel="noopener">View repository <svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
     </article>
     <article class="pj third rv" data-c="llm">
       <div class="body"><div class="meta"><span>RAG · LangChain</span></div>
         <h3>SanskritRAG</h3><p>Question answering over a 1,000+ document Sanskrit corpus, returning the source passage with every answer so it can be checked.</p>
         <div class="how" data-k="sanskrit"></div>
+        <div class="upd" data-repo="SanskritRAG" hidden></div>
         <a class="go" href="https://github.com/Nickfuse21/SanskritRAG" target="_blank" rel="noopener">Repository <svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
     </article>
     <article class="pj third rv" data-c="full llm">
       <div class="body"><div class="meta"><span>TypeScript · React · Prisma</span></div>
         <h3>ProcureForge AI</h3><p>Turns a buyer's rough notes into an RFQ specification, then ranks capable suppliers with a plain-language reason for each fit.</p>
         <div class="how" data-k="procure"></div>
+        <div class="upd" data-repo="ProcureForge-AI" hidden></div>
         <a class="go" href="https://github.com/Nickfuse21/ProcureForge-AI" target="_blank" rel="noopener">Repository <svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
     </article>
     <article class="pj third rv" data-c="vision">
       <div class="body"><div class="meta"><span>PyTorch · ResNet18</span></div>
         <h3>Multi-label classification</h3><p>Transfer learning with augmentation to 0.89 F1, judged per label on precision and recall to find where more data was needed.</p>
         <div class="how" data-k="mlc"></div>
+        <div class="upd" data-repo="multilabel-image-classification-pytorch" hidden></div>
         <a class="go" href="https://github.com/Nickfuse21/multilabel-image-classification-pytorch" target="_blank" rel="noopener">Repository <svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
     </article>
     <article class="pj third rv" data-c="vision">
       <div class="body"><div class="meta"><span>YOLOv8 · OpenCV</span></div>
         <h3>Sack counting</h3><p>Real-time detection and counting on industrial video, with filtering and centroid tracking so nothing is counted twice.</p>
         <div class="how" data-k="sack"></div>
+        <div class="upd" data-repo="sack-detection-and-counting-yolov8" hidden></div>
         <a class="go" href="https://github.com/Nickfuse21/sack-detection-and-counting-yolov8" target="_blank" rel="noopener">Repository <svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
     </article>
     <article class="pj third rv" data-c="full">
       <div class="body"><div class="meta"><span>React · Node · MongoDB</span></div>
         <h3>Employee Management</h3><p>Full-stack HR platform with JWT auth, role-based access, org hierarchy and live analytics, running in one docker compose.</p>
         <div class="how" data-k="ems"></div>
+        <div class="upd" data-repo="EMPLOYEE-MANAGEMENT-SYSTEM-EMS-" hidden></div>
         <a class="go" href="https://github.com/Nickfuse21/EMPLOYEE-MANAGEMENT-SYSTEM-EMS-" target="_blank" rel="noopener">Repository <svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
     </article>
     <article class="pj third rv" data-c="llm">
       <div class="body"><div class="meta"><span>scikit-learn</span></div>
         <h3>Fraud detection</h3><p>Cost-sensitive learning for fraud on heavily imbalanced transactions, where a missed fraud costs far more than a false alarm.</p>
         <div class="how" data-k="fraud"></div>
+        <div class="upd" data-repo="cost-sensitive-fraud-detection" hidden></div>
         <a class="go" href="https://github.com/Nickfuse21/cost-sensitive-fraud-detection" target="_blank" rel="noopener">Repository <svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
     </article>
   </div>
@@ -1062,6 +1094,28 @@ Bt.addEventListener('click',()=>P.classList.contains('open')?close():open());$('
 addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();P.classList.contains('open')?close():open()}else if(e.key==='Escape')close();else if(e.key==='/'&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();open()}});
 if(!/Mac|iPhone|iPad/.test(navigator.platform))Bt.querySelector('kbd').textContent='Ctrl K';
 setTimeout(()=>Bt.classList.add('on'),RM?0:2600);
+}
+
+
+/* latest updates per project: curated notes in updates.json, live commits from GitHub for public repos */
+{
+const strips=$$('.upd[data-repo]');
+const ago=d=>{const s=(Date.now()-new Date(d))/1000;if(s<3600)return Math.max(1,Math.round(s/60))+'m ago';if(s<86400)return Math.round(s/3600)+'h ago';if(s<86400*30)return Math.round(s/86400)+'d ago';return new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const clean=m=>{m=m.split('\n')[0].replace(/^(feat|fix|chore|docs|refactor|perf|style|test|build|ci)(\([^)]*\))?!?:\s*/i,'');return m.charAt(0).toUpperCase()+m.slice(1)};
+const live=async repo=>{const ck='upd:'+repo,c=JSON.parse(localStorage.getItem(ck)||'null');if(c&&Date.now()-c.t<30*60e3)return c.v;
+  const r=await fetch(`https://api.github.com/repos/Nickfuse21/${repo}/commits?per_page=4`,{headers:{Accept:'application/vnd.github+json'}});if(!r.ok)throw 0;
+  const j=await r.json();const v=j.filter(x=>!/^merge/i.test(x.commit.message)).slice(0,3).map(x=>({date:x.commit.author.date,title:clean(x.commit.message)}));localStorage.setItem(ck,JSON.stringify({t:Date.now(),v}));return v};
+const type=(el,txt,done)=>{if(RM){el.textContent=txt;done();return}let i=0;const c=document.createElement('span');c.className='cur';const st=()=>{i+=2;el.textContent=txt.slice(0,i);el.appendChild(c);if(i<txt.length)setTimeout(st,16);else{setTimeout(()=>c.remove(),900);done()}};st()};
+const show=(el,list)=>{if(!list||!list.length)return;const [u,...rest]=list;el.hidden=false;
+  el.innerHTML=`<div class="h"><i></i>Latest update<span class="ago">${esc(ago(u.date))}</span></div><div class="t"></div>${u.now?`<div class="n"><b>What it does now:</b> ${esc(u.now)}</div>`:'<div class="n"></div>'}${rest.length?`<ul class="ls">${rest.map(r=>`<li><time>${esc(ago(r.date))}</time>${esc(r.title)}</li>`).join('')}</ul>`:''}`;
+  if(rest.length){el.classList.add('more');el.title='Tap for earlier updates';el.addEventListener('click',()=>el.classList.toggle('open'))}
+  const go=()=>{el.classList.add('on');type(el.querySelector('.t'),u.title,()=>el.classList.add('done'))};
+  if(RM){go();return}new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();setTimeout(go,150)}},{threshold:.4}).observe(el)};
+fetch('updates.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(cur=>{
+  strips.forEach(el=>{const repo=el.dataset.repo,c=(cur[repo]||[]).slice().sort((a,b)=>new Date(b.date)-new Date(a.date));
+    live(repo).catch(()=>[]).then(lv=>{const merged=c.concat((lv||[]).filter(l=>!c.some(x=>Math.abs(new Date(x.date)-new Date(l.date))<36e5*12)));
+      merged.sort((a,b)=>new Date(b.date)-new Date(a.date));show(el,merged.slice(0,3))})})});
 }
 
 }

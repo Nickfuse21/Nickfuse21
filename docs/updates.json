@@ -1,0 +1,9 @@
+{
+  "OCR-PILOT": [
+    {
+      "date": "2026-12-15T18:00:00+05:30",
+      "title": "Passports, visas and ID cards now read automatically",
+      "now": "The id_card template reads the machine-readable zone and checks every field's checksum, 99.2% exact on all four key fields in testing."
+    }
+  ]
+}

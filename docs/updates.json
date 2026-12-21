@@ -40,5 +40,12 @@
       "title": "Sack counter 2.0",
       "now": "Tracks every bag across a line you draw on the dock camera, checks the count against the dispatch note, and reports pace, pauses and doubtful counts, with an API, live camera support and webhooks."
     }
+  ],
+  "multilabel-image-classification-pytorch": [
+    {
+      "date": "2026-12-21T18:55:00+05:30",
+      "title": "Catalog tagger 2.0",
+      "now": "Tags product photos and only auto-fills the tags it is at least 95% sure of, tags new attributes from a written description, and audits a catalog's labels for contradictions before you train on them."
+    }
   ]
 }

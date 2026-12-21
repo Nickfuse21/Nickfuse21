@@ -12,5 +12,12 @@
       "title": "SpecRAG 2.0: live web app, developer API and editor integration",
       "now": "Engineers watch each answer move through retrieve, gate, generate and verify live, every claim is scored against its 3GPP clause, and editors and agents can query the specs over MCP or a no-LLM search API."
     }
+  ],
+  "autonomous-retail-loss-prevention-intelligence-platform": [
+    {
+      "date": "2026-12-21T14:35:00+05:30",
+      "title": "Operator console and alert-quality analytics",
+      "now": "Store teams triage a money-ranked review queue with an SLA, every decision feeds per-camera precision and threshold advice, and alerts no longer escalate as theft when the POS can't be checked."
+    }
   ]
 }

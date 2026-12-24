@@ -120,8 +120,9 @@ main{position:relative;z-index:1}
 .now h3{font-size:clamp(40px,5.2vw,88px);font-weight:750;font-stretch:106%;line-height:.95;letter-spacing:-.045em;margin:12px 0 10px}
 .now .ro{color:var(--mu)}.now .nl{font-size:clamp(21px,2vw,33px);line-height:1.2;font-weight:600;letter-spacing:-.025em;text-wrap:pretty}
 .own{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(36px,4.4vw,68px);border-top:3px solid var(--ac)}
-.own li{position:relative;padding:26px clamp(16px,2vw,34px) 0 0}.own li::before{content:"";position:absolute;left:0;top:-10px;width:17px;height:17px;border-radius:50%;background:var(--ac)}
+.own li{display:flex;flex-direction:column;position:relative;padding:26px clamp(16px,2vw,34px) 0 0}.own li::before{content:"";position:absolute;left:0;top:-10px;width:17px;height:17px;border-radius:50%;background:var(--ac)}
 .own b{font-size:clamp(25px,2.2vw,36px);font-weight:740;letter-spacing:-.035em;line-height:1}.own p{margin-top:12px;color:#c9c9c9;font-size:16.5px;line-height:1.5;text-wrap:pretty}
+.own small{margin-top:auto;padding-top:20px;color:#fff;font-size:15px;font-weight:600;line-height:1.4}
 .now+.jobs .jb:first-child{border-top:0}
 @media(max-width:1000px){.now .nh{grid-template-columns:minmax(0,1fr)}.own{grid-template-columns:minmax(0,1fr);border-top:0;border-left:3px solid var(--ac);margin-left:7px;gap:28px}.own li{padding:0 0 0 24px}.own li::before{left:-10px;top:4px}}
 /* try it */
@@ -711,23 +712,23 @@ footer{position:relative;z-index:1;display:flex;justify-content:space-between;ga
 
 
 <section class="ch t-white" id="experience"><div class="wrap">
-  <div class="head"><h2 class="rv">Where I do this for a living.</h2><p class="lead rv">Two AI roles in 2026, one job in both: take work that people were doing by hand and build AI they can rely on for it.</p></div>
+  <div class="head"><h2 class="rv">AI engineering in production.</h2><p class="lead rv">Two AI engineering roles in 2026: LLM and RAG systems for enterprise SaaS, and before that document AI and computer vision that took over manual work.</p></div>
   <article class="now t-black">
     <div class="nh"><div><p class="nw"><i></i>Now, since September 2026</p><h3>Kalpit Ltd</h3><p class="ro">AI Software Engineer. United Kingdom, remote, full-time.</p></div>
-    <p class="nl">I look after AI features for enterprise SaaS from the first idea to live traffic: I build them, evaluate them, run them and keep watching.</p></div>
+    <p class="nl">I build production LLM and RAG systems for enterprise SaaS, and own the work from architecture and evaluation to deployment and monitoring.</p></div>
     <ol class="own">
-      <li><b>Build</b><p>Every day is Python, LLMs and MCP. I design and scale the LLM and RAG pipelines behind new projects, and ship them as FastAPI services with guardrails and strict schemas.</p></li>
-      <li><b>Evaluate</b><p>I took on LLM evaluation as well. I check answers for hallucinations, measure character and word error rate, omissions and insertions, trace which step of the pipeline went wrong, and take that to the data science team.</p></li>
-      <li><b>Run</b><p>I take responsibility for the AWS side too. When something is deployed, I make sure it works the way it should, and stays quick.</p></li>
-      <li><b>Watch</b><p>Grafana, PostHog and Cloudflare show me how the site is doing and how its traffic moves. What I see there decides what I fix next.</p></li>
+      <li><b>LLM systems</b><p>Architected and scaled LLM and RAG pipelines for enterprise SaaS operations, with deterministic guardrails that keep model output reliable.</p><small>Python, Claude, RAG, MCP</small></li>
+      <li><b>Backend</b><p>Built containerised FastAPI microservices that expose LLM and retrieval features over REST, with strict JSON schemas, logging and error handling. Work with engineering teams on inference latency.</p><small>FastAPI, SQL, Docker, REST</small></li>
+      <li><b>Evaluation</b><p>Built automated evaluation harnesses and test for hallucinations. Took on metric evaluation beyond the core role: trace errors to the pipeline stage that caused them and hand the findings to data science.</p><small>CER, WER, omissions, insertions</small></li>
+      <li><b>Operations</b><p>Own the AWS side of deployments and verify that they work correctly in production. Monitor service health, product usage and site traffic once they are live.</p><small>AWS, Grafana, PostHog, Cloudflare</small></li>
     </ol>
   </article>
   <div class="jobs">
     <article class="jb"><p class="w"><b>Mar to Jul 2026</b>New Delhi, India</p><div><h3>Infinity Assurance Solutions</h3><p class="ro">Software Engineer (AI &amp; ML), from computer vision intern to full-time</p></div><ul>
-      <li>People were typing business documents in by hand. I deployed and fine-tuned the AI services that turned them into structured data, and <b>manual processing time fell by about 40%</b>.</li>
-      <li>Phone damage claims needed someone to judge every photo. I fine-tuned vision models that flag cracks, dents and scratches with <b>about 88% accuracy</b>.</li>
-      <li>Every vendor sent a different format. One pipeline of image clean-up, text reading and an LLM step now covers <b>15+ of them at about 90% extraction accuracy</b>.</li>
-      <li>Retraining was slow, repetitive work. I automated data preparation and retraining, <b>cutting that effort by about 35%</b>.</li></ul></article>
+      <li>Deployed and fine-tuned production document processing services with Python, FastAPI, Azure and LLMs, <b>cutting manual processing time by about 40%</b>.</li>
+      <li>Built a document pipeline for <b>15+ vendor formats</b>: OpenCV prepares the scan, OCR reads it, and an LLM step corrects and maps the fields, at <b>about 90% extraction accuracy</b>.</li>
+      <li>Fine-tuned CNN object detection models that flag cracks, dents and scratches on smartphones with <b>about 88% accuracy</b>, and benchmarked 4+ OCR engines on accuracy and latency.</li>
+      <li>Automated data preparation and model retraining in Python, <b>cutting manual effort by about 35%</b>.</li></ul></article>
     <article class="jb"><p class="w"><b>Aug 2022 to Jul 2026</b>Punjab, India</p><div><h3>Lovely Professional University</h3></div><p class="ro" style="margin:0">B.Tech, Computer Science and Engineering</p></article>
   </div>
   <article class="pub t-black" id="pub"><span id="research" style="position:absolute"></span>
@@ -1041,7 +1042,7 @@ const KB=[
  {k:'hi hello hey namaste who about intro yourself introduce nikhil summary tell',a:"<strong>Nikhil Pratap Singh</strong> is an AI/ML engineer, currently AI Software Engineer at <strong>Kalpit Ltd (UK)</strong>, based in New Delhi. He takes everyday demanding work, such as judging payments, watching cameras, planning stock or searching long documents, and builds AI that people can trust to do it: LLMs, computer vision, forecasting and decision models, from first idea to monitored production.",go:'#bridge',l:'See the problems'},
  {k:'problem problems solve solves solving capability capabilities ml machine learning engineer gap daily everyday strength',a:"He starts from a problem people have every day. Is this payment fraud? Which camera alert matters? What should we reorder? Where is that clause? Then he builds the system that answers it, tests it, and keeps a person in charge of the big calls.",go:'#bridge',l:'See the problems'},
  {k:'fraud payment decision cost lightgbm score risk',a:"<strong>Fraud Decisions</strong> scores each card payment with LightGBM, then approves, reviews or declines by <strong>expected cost</strong> instead of a fixed cut-off. On held-out synthetic payments that cost <span class='hl'>72% less</span> than a 0.5 threshold.",go:'#demo',l:'Try it'},
- {k:'kalpit current currently job role now company doing present uk owns ownership responsibility',a:"At <strong>Kalpit Ltd</strong> (UK, remote, full-time, since Sep 2026) he looks after AI features from idea to live traffic. He builds <strong>LLM and RAG pipelines</strong> in Python with MCP, handles <strong>AI QA and LLM evaluation</strong> so hallucinations get caught, takes responsibility for <strong>AWS</strong> and deployments, and watches it all with Grafana, PostHog and Cloudflare.",go:'#experience',l:'Career'},
+ {k:'kalpit current currently job role now company doing present uk owns ownership responsibility',a:"At <strong>Kalpit Ltd</strong> (UK, remote, full-time, since Sep 2026) he builds production <strong>LLM and RAG pipelines</strong> for enterprise SaaS and ships them as containerised <strong>FastAPI</strong> microservices with guardrails and strict schemas. He also built automated <strong>evaluation harnesses</strong>, tests for hallucinations, takes responsibility for <strong>AWS</strong> and deployments, and monitors production with Grafana, PostHog and Cloudflare.",go:'#experience',l:'Career'},
  {k:'evaluation eval evaluate metrics metric cer wer omission insertion error qa hallucination hallucinations quality test testing monitor monitoring grafana posthog cloudflare mcp claude',a:"Next to building, he took on LLM evaluation at Kalpit: hallucination checks, <strong>CER, WER, omissions and insertions</strong>, and tracing which step of a pipeline caused an error, so the data science team knows what to fix. Then <strong>Grafana, PostHog and Cloudflare</strong> show health and traffic once it is live.",go:'#experience',l:'Career'},
  {k:'experience previous infinity assurance before intern history career jobs worked',a:"Before Kalpit he was a Software Engineer (AI & ML) at <strong>Infinity Assurance Solutions</strong>, New Delhi (Mar–Jul 2026), moving from computer-vision intern to full-time. He cut manual document processing by <span class='hl'>~40%</span>, built a pipeline across <strong>15+ vendor formats</strong> at ~90% extraction accuracy, and trained damage-detection models at ~88% accuracy.",go:'#experience',l:'Experience'},
  {k:'skills stack tech technologies tools languages python framework know',a:"Machine learning with <strong>PyTorch, scikit-learn and LightGBM</strong>. LLMs, RAG, MCP, fine-tuning, agents and evaluation. Computer vision with OpenCV and YOLO. <strong>Python, SQL, C++, TypeScript, FastAPI</strong>. Runs on <strong>AWS, Azure, Docker</strong>, watched with Grafana and PostHog.",go:'#skills',l:'Toolkit'},

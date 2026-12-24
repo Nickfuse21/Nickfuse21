@@ -60,8 +60,8 @@ nav.s .cn,nav.s .mb{background:#ff4a1c;color:#0b0b0b}nav .mb{display:none}
 .kin{letter-spacing:0;display:flex;justify-content:space-between;white-space:nowrap;font-weight:800;line-height:.7;color:#fff;user-select:none}
 .kin i{font-style:normal;display:block;flex:none;will-change:font-variation-settings}
 .hero .kin{position:absolute;left:max(2.4vw,10px);right:max(2.4vw,10px);bottom:calc(var(--r) + clamp(14px,1.6vw,26px));z-index:2;pointer-events:none}
-.hero figure{position:absolute;z-index:1;left:50%;top:calc(76px + 1vh);height:calc(100svh - 76px - 11vh);aspect-ratio:1200/1086;transform:translateX(-47%)}
-.hero figure img{width:100%;height:100%;object-fit:contain;object-position:50% 0}
+.hero figure{position:absolute;z-index:1;left:50%;top:calc(76px + 1vh);--ph:calc(133*max(1svh,6px) - 281px);height:var(--ph);width:calc(var(--ph)*.754);transform:translateX(-50%)}
+.hero figure img{width:100%;height:var(--ph);max-width:none;transition:transform .7s var(--ease)}
 .hero .a{position:absolute;z-index:3;left:max(4vw,16px);top:clamp(96px,15vh,190px);width:min(29vw,520px)}
 .hero h1{font-size:clamp(34px,3.7vw,76px);font-weight:720;font-stretch:104%;line-height:.98;letter-spacing:-.04em}
 .hero .b{position:absolute;z-index:3;right:max(4vw,16px);top:clamp(96px,15vh,190px);width:min(23vw,400px);font-size:clamp(16px,1.2vw,20px);line-height:1.42;font-weight:500}
@@ -69,10 +69,10 @@ nav.s .cn,nav.s .mb{background:#ff4a1c;color:#0b0b0b}nav .mb{display:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:99px;border:2px solid var(--ink);color:inherit;text-decoration:none;font-weight:650;font-size:16.5px;transition:background .25s,color .25s,transform .4s var(--ease)}
 .btn svg{transition:transform .35s var(--ease)}.btn:hover svg{transform:translateX(4px)}
 .btn.p{background:var(--ink);color:var(--bg)}.btn:hover{background:var(--ink);color:var(--bg)}
-.js .hero:not(.in) figure{transform:translate(-47%,9%);opacity:0}.js .hero:not(.in) .a,.js .hero:not(.in) .b{opacity:0;transform:translateY(24px)}
+.js .hero:not(.in) figure{transform:translate(-50%,9%);opacity:0}.js .hero:not(.in) .a,.js .hero:not(.in) .b{opacity:0;transform:translateY(24px)}
 .hero figure,.hero .a,.hero .b{transition:transform 1.3s var(--ease),opacity .7s}.hero .b{transition-delay:.12s}
 @media(max-width:760px),(max-width:1000px) and (orientation:portrait){.hero{min-height:660px}.hero .a{top:84px;width:auto;right:16px}.hero h1{font-size:clamp(34px,10vw,46px);max-width:9em}
-.hero figure{top:auto;bottom:calc(172px + 12vw);height:min(58svh,112vw);transform:translateX(-46%)}.js .hero:not(.in) figure{transform:translate(-46%,9%)}
+.hero figure{--ph:min(165vw,(max(660px,100svh) - 395px - 27vw)/.477);top:auto;bottom:190px;height:calc(var(--ph)*.477 + 26.5vw);overflow:hidden}
 .hero .kin{bottom:190px}.hero .b{top:auto;bottom:calc(var(--r) + 14px);left:max(4vw,16px);right:16px;width:auto;font-size:15.5px}.hero .cta{flex-direction:row;margin-top:12px;gap:8px}.hero .btn{min-height:48px;padding:0 17px;font-size:15.5px}}
 main{position:relative;z-index:1}
 
@@ -83,6 +83,9 @@ main{position:relative;z-index:1}
 .facts b{display:block;font-size:clamp(46px,5.6vw,96px);font-weight:760;font-stretch:88%;line-height:.9;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
 .facts span{display:block;margin-top:12px;color:var(--mu);font-size:16px;line-height:1.4;max-width:24ch}
 @media(max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* very wide laptops: scale the content, not only the margins */
+@media(min-width:2100px) and (min-height:900px){.ch>.wrap{zoom:1.22;max-width:66vw}nav{zoom:1.14}.hero .b{font-size:23px;width:460px}.hero .btn{font-size:19px;min-height:58px;padding:0 28px}}
 
 /* showreel */
 .reel{position:relative;background:#fff;padding-bottom:var(--r)}
@@ -527,7 +530,7 @@ footer{position:relative;z-index:1;display:flex;justify-content:space-between;ga
 
 <header class="hero t-red" id="top">
   <div class="a"><h1>AI that reads, reasons and delivers.</h1></div>
-  <figure><img src="me-cut.webp" alt="Portrait of Nikhil Pratap Singh" width="1200" height="1086" fetchpriority="high"></figure>
+  <figure><img src="me-hero.webp" srcset="me-hero-m.webp 1000w, me-hero.webp 1840w" sizes="(max-width:1000px) 130vw, 78vh" alt="Portrait of Nikhil Pratap Singh" width="1840" height="2440" fetchpriority="high"></figure>
   <div class="kin" data-t="NIKHIL" data-max=".355" aria-hidden="true"></div>
   <div class="b"><p>AI Software Engineer at Kalpit Ltd, UK, working from New Delhi. Open to new roles.</p><div class="cta"><a class="btn p" href="#work">See the work</a><a class="btn" href="#contact">Get in touch</a></div></div>
 </header>
@@ -786,13 +789,16 @@ const kin=el=>{const txt=el.dataset.t,cap=+el.dataset.max,L=[...txt].map(c=>{con
   const go=g=>{to=solve(g);if(!raf)raf=requestAnimationFrame(run)};
   const rest=()=>L.map(()=>.4);
   const bump=x=>{const r=el.getBoundingClientRect(),p=(x-r.left)/r.width*L.length-.5;return L.map((_,k)=>1.5*Math.exp(-((k-p)**2)/1.6))};
-  const fit=()=>{W=el.clientWidth;el.style.fontSize='100px';const keep=L.map(l=>l.style.fontVariationSettings);
-    T=L.map(l=>WD.map(w=>{l.style.fontVariationSettings=`"wdth" ${w}`;return l.getBoundingClientRect().width/100}));L.forEach((l,k)=>l.style.fontVariationSettings=keep[k]);
+  const fit=()=>{const Z=el.currentCSSZoom||1;W=el.clientWidth;el.style.fontSize='100px';const keep=L.map(l=>l.style.fontVariationSettings);
+    T=L.map(l=>WD.map(w=>{l.style.fontVariationSettings=`"wdth" ${w}`;return l.getBoundingClientRect().width/100/Z}));L.forEach((l,k)=>l.style.fontVariationSettings=keep[k]);
     const v=small()?.12:.42;fs=Math.min(W/sum(L.map(()=>v)),innerHeight*cap/.7);el.style.fontSize=fs+'px';a=solve(rest());to=a;paint()};
   D.fonts.load('800 100px Archivo').then(()=>{fit();let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w||FINE){w=innerWidth;fit()}});
     let first=true;new IntersectionObserver(es=>{on=es[es.length-1].isIntersecting;if(on&&first&&!RM){first=false;a=solve(bump(el.getBoundingClientRect().left));paint();const t0=performance.now(),n=FINE?1500:1100;const sw=t=>{const k=(t-t0)/n,r=el.getBoundingClientRect();if(k<1&&on){to=solve(bump(r.left+r.width*k));if(!raf)raf=requestAnimationFrame(run);requestAnimationFrame(sw)}else go(rest())};requestAnimationFrame(sw)}}).observe(el);
     if(FINE&&!RM){const box=el.closest('header,section');box.addEventListener('pointermove',e=>{if(on)go(bump(e.clientX))},{passive:true});box.addEventListener('pointerleave',()=>go(rest()))}})};
 $$('.kin').forEach(kin);
+/* depth: the portrait follows the pointer a little, the name goes the other way */
+if(FINE&&!RM){const h=$('#top'),im=h.querySelector('figure img'),k=h.querySelector('.kin');k.style.transition='transform .7s cubic-bezier(.2,.8,.2,1)';
+h.addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;im.style.transform=`translate(${x*26}px,${y*12}px)`;k.style.transform=`translate(${x*-12}px,0)`},{passive:true});h.addEventListener('pointerleave',()=>{im.style.transform=k.style.transform=''})}
 
 /* live recordings: loaded when near, only the one in front plays */
 const LITE=RM||(navigator.connection&&navigator.connection.saveData);

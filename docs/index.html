@@ -141,26 +141,60 @@ nav .links{display:flex;gap:10px;justify-content:flex-end;color:var(--line)}nav 
 .filters button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);color:var(--mu);font-size:15px;transition:all .25s}
 .filters button:hover{color:var(--ink);border-color:var(--ink)}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.work{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;margin-top:48px}
-.pj{grid-column:span 6;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;position:relative;transition:transform .5s var(--ease),border-color .3s,opacity 1s var(--ease)}
-.pj.wide{grid-column:span 12;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
-.pj.third{grid-column:span 4}
-@media(max-width:980px){.pj.third{grid-column:span 6}}
-@media(max-width:760px){.pj,.pj.third{grid-column:span 12}.pj.wide{grid-template-columns:minmax(0,1fr)}}
-.pj:hover{border-color:#3a3834}
-.pj.hide{display:none}
-.pj .vis{position:relative;aspect-ratio:16/10;background:#0f0f0e;border-bottom:1px solid var(--line);overflow:hidden}
-.pj.wide .vis{aspect-ratio:auto;min-height:340px;border-bottom:0;border-left:1px solid var(--line);order:2}
-@media(max-width:760px){.pj.wide .vis{order:0;border-left:0;border-bottom:1px solid var(--line);min-height:260px}}
-.pj .vis svg,.pj .vis canvas{position:absolute;inset:0;width:100%;height:100%}
-.pj .body{padding:clamp(22px,2.6vw,34px);display:flex;flex-direction:column;gap:12px;flex:1}
-.pj .meta{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mu);flex-wrap:wrap}
-.pj h3{font-size:clamp(28px,2.8vw,40px)}
-.pj.wide h3{font-size:clamp(36px,4vw,56px)}
-.pj p{color:var(--mu)}
-.pj .figs{display:flex;gap:28px;flex-wrap:wrap;margin-top:6px}
-.pj .figs b{display:block;font:700 34px/1 var(--disp);letter-spacing:-.04em}
-.pj .figs span{font-size:13px;color:var(--mu)}
+.ww{max-width:1440px}
+.work{margin-top:48px}
+.case{--card:transparent;position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(28px,4vw,72px);align-items:center;padding:clamp(28px,3.4vw,56px);border-radius:28px;background:var(--bg);color:var(--ink);margin-bottom:20px}
+.c-ocr{--bg:#06332a;--ink:#f1f7f2;--mu:#a9c4ba;--line:rgba(255,255,255,.17);--ac:#ff9ec4}
+.c-spec{--bg:#ebe6da;--ink:#17150f;--mu:#5d594d;--line:rgba(23,21,15,.17);--ac:#b8360f}
+.c-ret{--bg:#141b28;--ink:#eef1f6;--mu:#9aa5b8;--line:rgba(255,255,255,.14);--ac:#f3a53a}
+.c-ops{--bg:#f1d3c5;--ink:#22130d;--mu:#6d4f43;--line:rgba(34,19,13,.18);--ac:#a92a12}
+.case.hide,.row.hide{display:none}
+.case .ct{display:flex;flex-direction:column;gap:14px;min-width:0}
+.case .cm{font-size:14px;color:var(--mu)}
+.case h3{font:800 clamp(38px,4.3vw,66px)/.94 var(--disp);letter-spacing:-.045em}
+.case .cl{font-size:17px;line-height:1.5;max-width:44ch;text-wrap:pretty}
+.figs{display:flex;gap:14px 28px;flex-wrap:wrap;margin-top:4px}
+.figs div{max-width:130px}
+.figs b{display:block;font:700 28px/1.1 var(--disp);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.figs span{display:block;font-size:13px;line-height:1.35;color:var(--mu);margin-top:3px}
+.case .cs{min-width:0}
+.shot{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;cursor:zoom-in;box-shadow:0 0 0 1px rgba(0,0,0,.14),0 30px 60px -28px rgba(0,0,0,.6)}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.shot img.on{opacity:1}
+.stabs{display:flex;gap:4px 22px;flex-wrap:wrap;margin-top:12px}
+.stabs button{position:relative;min-height:44px;font-size:14.5px;color:var(--mu);transition:color .25s}
+.stabs button::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:var(--ac);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--ease)}
+.stabs button:hover,.stabs button[aria-pressed=true]{color:var(--ink)}
+.stabs button[aria-pressed=true]::after{transform:none}
+@media(min-width:981px) and (min-height:780px){.case{position:sticky;top:72px;min-height:min(700px,calc(100vh - 110px))}.case+.case{box-shadow:0 -22px 50px -22px rgba(0,0,0,.55)}}
+@media(max-width:980px){.case{grid-template-columns:minmax(0,1fr);gap:22px;padding:18px 18px 26px;border-radius:22px}.case .cs{order:-1}.stabs{flex-wrap:nowrap;overflow-x:auto;margin-top:4px;scrollbar-width:none}.stabs button{white-space:nowrap;flex:none}.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.figs b{font-size:25px}.case .cl{font-size:16px}}
+.index{position:relative;z-index:1;background:var(--bg);padding-top:clamp(28px,4vw,56px)}
+.row{border-top:1px solid var(--line)}.row:last-child{border-bottom:1px solid var(--line)}
+.row h3{font:inherit;letter-spacing:0}
+.rh{width:100%;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr) minmax(0,2.4fr) 24px;gap:24px;align-items:center;text-align:left;padding:22px 0;min-height:64px;color:var(--ink)}
+.rn{font:700 clamp(23px,2.3vw,34px)/1.08 var(--disp);letter-spacing:-.035em;transition:transform .45s var(--ease),color .3s}
+.rl{font-size:15.5px;line-height:1.45;color:var(--mu)}.rt{font-size:14px;color:var(--mu);text-align:right}
+.rh i{position:relative;width:18px;height:18px;justify-self:end}
+.rh i::before,.rh i::after{content:"";position:absolute;left:0;top:8px;width:18px;height:2px;background:currentColor;transition:transform .4s var(--ease)}
+.rh i::after{transform:rotate(90deg)}.row.open .rh i::after{transform:none}
+.row.open .rn{color:var(--ac)}
+@media(hover:hover){.rh:hover .rn{color:var(--ac);transform:translateX(10px)}}
+.rb{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .5s var(--ease),visibility 0s .5s}
+.row.open .rb{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .5s var(--ease)}
+.rb>div{min-height:0;overflow:hidden}
+.ri{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:clamp(22px,3vw,48px);padding:6px 0 36px;align-items:start}
+.ri.solo{grid-template-columns:minmax(0,720px)}
+.rs{aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#ddd}.rs.dk{background:#0f0f0e;border:1px solid var(--line)}
+.rs img,.rs canvas{width:100%;height:100%;object-fit:cover;display:block}
+.rc{display:flex;flex-direction:column;gap:12px;min-width:0}.rc .how{border-top:0;margin-top:0;padding-top:0}
+@media(max-width:760px){.rh{grid-template-columns:minmax(0,1fr) 20px;gap:6px 16px;padding:18px 0}.rl{grid-column:1;grid-row:2}.rt{display:none}.rh i{grid-column:2;grid-row:1}.ri{grid-template-columns:minmax(0,1fr)}}
+#pv{position:fixed;left:0;top:0;width:360px;aspect-ratio:16/10;border-radius:12px;overflow:hidden;pointer-events:none;z-index:60;opacity:0;transition:opacity .25s;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+#pv.on{opacity:1}#pv img{width:100%;height:100%;object-fit:cover;display:block}
+#zoom{margin:auto;padding:0;border:0;background:none;width:min(94vw,1500px);max-width:none;max-height:92vh;color:#fff}
+#zoom::backdrop{background:rgba(0,0,0,.86)}
+#zoom button{display:block;margin:0 0 8px auto;min-height:44px;padding:0 18px;border-radius:99px;background:#fff;color:#111;font-size:15px}
+#zoom div{overflow:auto;max-height:calc(92vh - 60px);border-radius:12px}
+#zoom img{display:block;width:100%;height:auto;min-width:860px}
 .how{margin-top:10px;border-top:1px solid var(--line);padding-top:16px}
 .how .hl{display:flex;justify-content:space-between;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mu);margin-bottom:12px}
 .how .hl b{font-weight:500;color:var(--ac)}
@@ -175,12 +209,11 @@ nav .links{display:flex;gap:10px;justify-content:flex-end;color:var(--line)}nav 
 .how .cap em{font-style:normal;font:500 12px var(--mono);color:var(--ac);margin-right:8px}
 .how .cap span{display:inline;animation:capin .5s var(--ease)}
 @keyframes capin{from{opacity:0;filter:blur(4px)}to{opacity:1;filter:none}}
-.pj.third .how .st button{font-size:12px;padding:6px 10px 6px 9px}
-.pj .go{margin-top:auto;text-decoration:none;align-self:flex-start;padding-top:10px;display:inline-flex;align-items:center;gap:8px;font-weight:500}
-.pj .go svg{transition:transform .35s var(--ease)}
-.pj:hover .go svg{transform:translate(4px,-4px)}
-.pj .badge{position:absolute;top:16px;left:16px;z-index:2;font-size:12px;padding:5px 11px;border-radius:99px;background:rgba(12,13,16,.8);border:1px solid rgba(255,255,255,.1);color:var(--ink);display:flex;align-items:center;gap:7px}
-.pj .badge i{width:6px;height:6px;border-radius:50%;background:var(--ok);animation:ping 2s infinite}
+.go{text-decoration:none;align-self:flex-start;min-height:44px;display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.go svg{transition:transform .35s var(--ease)}
+.go:hover svg{transform:translate(4px,-4px)}
+.case .how{margin-top:4px;padding-top:12px}.case .how .st button i{color:var(--mu)}.case .how .st button.on i{color:inherit}
+.case .how .hl{display:none}.case .how .cap{min-height:3.1em}
 
 .demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:44px}
 @media(max-width:900px){.demo{grid-template-columns:minmax(0,1fr)}}
@@ -362,8 +395,6 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 .sw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em;margin-bottom:-.06em}
 .sw>span{display:inline-block;transform:translateY(105%);transition:transform 1s var(--ease)}
 .sp .sw>span{transform:none}
-.pj::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,74,28,.13),transparent 60%);z-index:3}
-.pj:hover::after{opacity:1}
 #cur.view{width:84px;height:84px;margin:-42px 0 0 -42px;opacity:1!important;mix-blend-mode:normal}
 #cur::after{content:"VIEW";position:absolute;inset:0;display:grid;place-items:center;font:500 11px var(--mono);letter-spacing:.12em;color:#fff;opacity:0;transition:opacity .2s}
 #cur.view::after{opacity:1}
@@ -489,6 +520,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 .upd .ls{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);list-style:none;font-size:12.5px;color:var(--mu)}
 .upd.open .ls{display:grid;gap:6px}
 .upd .ls time{font:500 11px var(--mono);color:#666;margin-right:8px}
+.case .upd{margin:0;padding:0;border:0;border-radius:0;background:none}.case .upd::before,.case .upd::after,.case .upd .n{display:none}
+.case .upd .h{font:500 13px var(--sans);letter-spacing:0;text-transform:none}.case .upd .h .ago{margin-left:0;color:var(--mu)}.case .upd .t{margin-top:2px}.case .upd .ls,.case .upd .ls time{color:var(--mu)}
 
 /* OCR Pilot departures board */
 .brd .top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
@@ -644,7 +677,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   </article>
 </div></section>
 
-<section class="band" id="work"><div class="wrap">
+<section class="band" id="work"><div class="wrap ww">
   <div class="wtop">
     <div><div class="kick rv">Selected work</div><h2 class="rv">Things I've built.</h2></div>
     <div class="filters rv" id="filters" role="group" aria-label="Filter projects">
@@ -652,93 +685,90 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     </div>
   </div>
   <div class="work" id="grid">
-    <article class="pj wide rv" data-c="vision llm">
-      <div class="vis"><span class="badge"><i></i>Private beta</span><canvas id="v-ocr"></canvas></div>
-      <div class="body">
-        <div class="meta"><span>Flagship product</span><span>Python · ONNX · CPU only</span></div>
+    <div class="cases">
+    <article class="case c-ocr" data-c="vision llm">
+      <div class="ct">
+        <p class="cm">Flagship product · private beta</p>
         <h3>OCR Pilot</h3>
-        <p>Production OCR for Indian and global paperwork on an ordinary CPU: 18 languages with regional Indian scripts detected automatically, handwriting, invoices and receipts down to each line item, bank statements straight into Tally, QuickBooks and Xero, and passports, visas and licences. REST API, MCP server and a live web console.</p>
-        <div class="figs"><div><b>99.7%</b><span>printed English</span></div><div><b>97.8%</b><span>Hindi</span></div><div><b>97.0%</b><span>forms (XFUND)</span></div></div>
+        <p class="cl">Reads Indian and global paperwork on an ordinary CPU, then hands over data you can use: line items, ledger entries, checked IDs.</p>
+        <div class="figs"><div><b>99.7%</b><span>printed English</span></div><div><b>97.8%</b><span>printed Hindi</span></div><div><b>97.0%</b><span>real scanned forms, 7 languages</span></div></div>
         <div class="how" data-k="ocr"></div>
         <div class="upd" data-repo="OCR-PILOT" hidden></div>
-        <a class="go" href="#demo">Try the live demo <svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        <a class="go" href="#demo">Try the walk-through <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
       </div>
+      <div class="cs"><div class="shot" role="button" tabindex="0" aria-label="Open OCR Pilot screenshot larger"><img src="work/ocr-statement.webp" width="1600" height="1000" alt="OCR Pilot turning a sample bank statement into transactions, with exports for Tally, QuickBooks and Xero" loading="lazy" decoding="async" class=on><img src="work/ocr-hindi.webp" width="1600" height="1000" alt="OCR Pilot reading a sample printed Hindi notice line by line" loading="lazy" decoding="async"><img src="work/ocr-fields.webp" width="1600" height="1000" alt="OCR Pilot listing the checked fields of a sample US invoice" loading="lazy" decoding="async"><img src="work/ocr-redact.webp" width="1600" height="1000" alt="OCR Pilot blacking out the number on a sample passport" loading="lazy" decoding="async"></div><div class="stabs" role="group" aria-label="Screens"><button type="button" aria-pressed="true">Bank statement</button><button type="button" aria-pressed="false">Hindi notice</button><button type="button" aria-pressed="false">Invoice fields</button><button type="button" aria-pressed="false">Safe to share</button></div></div>
     </article>
-    <article class="pj rv" data-c="vision">
-      <div class="vis"><span class="badge"><i></i>In production</span><canvas id="v-dmg"></canvas></div>
-      <div class="body"><div class="meta"><span>Computer vision · at Infinity Assurance</span><span>CNN · PyTorch · OpenCV</span></div>
-        <h3>Smartphone damage detection</h3><p>Fine-tuned CNN detection models that flag screen cracks, dents and scratches from a photo, around 88% accurate, built for insurance claim checks alongside an OCR benchmark of 4+ engines.</p>
-        <div class="how" data-k="dmg"></div>
-        <span class="go" style="color:var(--mu)">Client work · details on request</span></div>
-    </article>
-    <article class="pj rv" data-c="llm">
-      <div class="vis"><svg id="v-rag" viewBox="0 0 400 250"></svg></div>
-      <div class="body"><div class="meta"><span>RAG</span><span>bge-m3 · ChromaDB · BM25</span></div>
-        <h3>SpecRAG</h3><p>Cited answers over 15 official 3GPP Release-18 specs. Hybrid dense and BM25 retrieval, a relevance gate that refuses weak matches, and NLI checks on every claim. 9,577 chunks indexed.</p>
+    <article class="case c-spec" data-c="llm">
+      <div class="ct">
+        <p class="cm">Retrieval · telecom standards</p>
+        <h3>SpecRAG</h3>
+        <p class="cl">Ask a 3GPP Release-18 question and get the clause, not a guess. A claim the text does not support is struck out before you read it.</p>
+        <div class="figs"><div><b>9,577</b><span>indexed passages</span></div><div><b>15</b><span>official specs</span></div><div><b>0.90</b><span>evidence bar to answer</span></div></div>
         <div class="how" data-k="rag"></div>
         <div class="upd" data-repo="SpecRAG-i" hidden></div>
-        <a class="go" href="https://github.com/Nickfuse21/SpecRAG-i" target="_blank" rel="noopener">View repository <svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
+        <a class="go" href="https://github.com/Nickfuse21/SpecRAG-i" target="_blank" rel="noopener">View repository <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      </div>
+      <div class="cs"><div class="shot" role="button" tabindex="0" aria-label="Open SpecRAG screenshot larger"><img src="work/spec-partial.webp" width="1600" height="1000" alt="SpecRAG striking out a claim its cited clause does not support" loading="lazy" decoding="async" class=on><img src="work/spec-grounded.webp" width="1600" height="1000" alt="SpecRAG answer with every claim matched to highlighted lines of the standard" loading="lazy" decoding="async"></div><div class="stabs" role="group" aria-label="Screens"><button type="button" aria-pressed="true">Claim removed</button><button type="button" aria-pressed="false">Fully grounded</button></div></div>
     </article>
-    <article class="pj rv" data-c="agents">
-      <div class="vis"><svg id="v-ops" viewBox="0 0 400 250"></svg></div>
-      <div class="body"><div class="meta"><span>Agentic AI</span><span>FastAPI · multi-agent</span></div>
-        <h3>Autonomous AI Ops Manager</h3><p>Agents ingest data, detect anomalies, decide, execute and learn from the outcome. Rules and forecasts handle routine calls, LLM reasoning handles the rest, and high-impact actions wait for a human. Cut routine review effort by ~30%.</p>
-        <div class="how" data-k="ops"></div>
-        <div class="upd" data-repo="autonomous-ai-ops-manager" hidden></div>
-        <a class="go" href="https://github.com/Nickfuse21/autonomous-ai-ops-manager" target="_blank" rel="noopener">View repository <svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
-    </article>
-    <article class="pj rv" data-c="vision agents">
-      <div class="vis"><svg id="v-retail" viewBox="0 0 400 250"></svg></div>
-      <div class="body"><div class="meta"><span>Computer vision</span><span>Python · FastAPI</span></div>
-        <h3>Retail Loss Prevention</h3><p>Tracks behaviour and store zones from camera feeds, cross-checks POS scans, and explains each alert as a reasoning chain instead of a black-box flag.</p>
+    <article class="case c-ret" data-c="vision agents">
+      <div class="ct">
+        <p class="cm">Computer vision · store operations</p>
+        <h3>Retail Loss Prevention</h3>
+        <p class="cl">Too many false alarms and staff stop looking. This ranks alerts by the money at risk and never calls it theft until the till has been checked.</p>
+        <div class="figs"><div><b>1 queue</b><span>ranked by risk, value and age</span></div><div><b>15 min</b><span>default review target</span></div></div>
         <div class="how" data-k="retail"></div>
         <div class="upd" data-repo="autonomous-retail-loss-prevention-intelligence-platform" hidden></div>
-        <a class="go" href="https://github.com/Nickfuse21/autonomous-retail-loss-prevention-intelligence-platform" target="_blank" rel="noopener">View repository <svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
+        <a class="go" href="https://github.com/Nickfuse21/autonomous-retail-loss-prevention-intelligence-platform" target="_blank" rel="noopener">View repository <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      </div>
+      <div class="cs"><div class="shot" role="button" tabindex="0" aria-label="Open Retail Loss Prevention screenshot larger"><img src="work/retail-queue.webp" width="1600" height="1000" alt="Retail loss prevention review queue with sample alerts" loading="lazy" decoding="async" class=on><img src="work/retail-insights.webp" width="1600" height="1000" alt="Per-camera precision with a suggested alert threshold, on sample data" loading="lazy" decoding="async"></div><div class="stabs" role="group" aria-label="Screens"><button type="button" aria-pressed="true">Review queue</button><button type="button" aria-pressed="false">Tuning advice</button></div></div>
     </article>
-    <article class="pj third rv" data-c="llm">
-      <div class="body"><div class="meta"><span>RAG · LangChain</span></div>
-        <h3>SanskritRAG</h3><p>Question answering over a 1,000+ document Sanskrit corpus, returning the source passage with every answer so it can be checked.</p>
-        <div class="how" data-k="sanskrit"></div>
-        <div class="upd" data-repo="SanskritRAG" hidden></div>
-        <a class="go" href="https://github.com/Nickfuse21/SanskritRAG" target="_blank" rel="noopener">Repository <svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
+    <article class="case c-ops" data-c="agents">
+      <div class="ct">
+        <p class="cm">Agents with limits · online shops</p>
+        <h3>Ops Manager</h3>
+        <p class="cl">Forecasts demand for every product and recommends one move: reorder, reprice, promote or leave it alone. Anything big waits for a person.</p>
+        <div class="figs"><div><b>20%</b><span>default cap on any discount</span></div><div><b>15%</b><span>default margin floor</span></div></div>
+        <div class="how" data-k="ops"></div>
+        <div class="upd" data-repo="autonomous-ai-ops-manager" hidden></div>
+        <a class="go" href="https://github.com/Nickfuse21/autonomous-ai-ops-manager" target="_blank" rel="noopener">View repository <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      </div>
+      <div class="cs"><div class="shot" role="button" tabindex="0" aria-label="Open Ops Manager screenshot larger"><img src="work/ops-catalog.webp" width="1600" height="1000" alt="Ops Manager catalogue with forecasts and recommended actions for a sample store" loading="lazy" decoding="async" class=on></div></div>
     </article>
-    <article class="pj third rv" data-c="full llm">
-      <div class="body"><div class="meta"><span>TypeScript · React · Prisma</span></div>
-        <h3>ProcureForge AI</h3><p>Turns a buyer's rough notes into an RFQ specification, then ranks capable suppliers with a plain-language reason for each fit.</p>
-        <div class="how" data-k="procure"></div>
-        <div class="upd" data-repo="ProcureForge-AI" hidden></div>
-        <a class="go" href="https://github.com/Nickfuse21/ProcureForge-AI" target="_blank" rel="noopener">Repository <svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
-    </article>
-    <article class="pj third rv" data-c="vision">
-      <div class="body"><div class="meta"><span>PyTorch · SigLIP 2 · FastAPI</span></div>
-        <h3>Catalog tagger</h3><p>Tags product photos and fills in only the tags it is 95% sure of, sending the rest to review: 89% decided automatically at 99% accuracy. Also audits a catalog's labels for contradictions before training.</p>
-        <div class="how" data-k="mlc"></div>
-        <div class="upd" data-repo="multilabel-image-classification-pytorch" hidden></div>
-        <a class="go" href="https://github.com/Nickfuse21/multilabel-image-classification-pytorch" target="_blank" rel="noopener">Repository <svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
-    </article>
-    <article class="pj third rv" data-c="vision">
-      <div class="body"><div class="meta"><span>YOLO11 · ByteTrack · FastAPI</span></div>
-        <h3>Sack counter</h3><p>Counts bags crossing a line on loading-dock video, one count per bag, and checks the total against the dispatch note. Exact on 12 of 12 held-out test clips.</p>
-        <div class="how" data-k="sack"></div>
-        <div class="upd" data-repo="sack-detection-and-counting-yolov8" hidden></div>
-        <a class="go" href="https://github.com/Nickfuse21/sack-detection-and-counting-yolov8" target="_blank" rel="noopener">Repository <svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
-    </article>
-    <article class="pj third rv" data-c="full">
-      <div class="body"><div class="meta"><span>React · Node · MongoDB</span></div>
-        <h3>Employee Management</h3><p>Full-stack HR platform with JWT auth, role-based access, org hierarchy and live analytics, running in one docker compose.</p>
-        <div class="how" data-k="ems"></div>
-        <div class="upd" data-repo="EMPLOYEE-MANAGEMENT-SYSTEM-EMS-" hidden></div>
-        <a class="go" href="https://github.com/Nickfuse21/EMPLOYEE-MANAGEMENT-SYSTEM-EMS-" target="_blank" rel="noopener">Repository <svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
-    </article>
-    <article class="pj third rv" data-c="llm">
-      <div class="body"><div class="meta"><span>LightGBM · FastAPI</span></div>
-        <h3>Fraud decisions</h3><p>Scores card payments in real time and chooses approve, review or decline by the money at stake, with a reason for every flag. 42% cheaper than the best fixed threshold on held-out data.</p>
-        <div class="how" data-k="fraud"></div>
-        <div class="upd" data-repo="cost-sensitive-fraud-detection" hidden></div>
-        <a class="go" href="https://github.com/Nickfuse21/cost-sensitive-fraud-detection" target="_blank" rel="noopener">Repository <svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
-    </article>
+    </div>
+    <div class="index" id="idx">
+      <article class="row" data-c="llm" data-pv="work/fraud.webp">
+        <h3><button type="button" class="rh" aria-expanded="false" aria-controls="r-fraud"><span class="rn">Fraud decisions</span><span class="rl">Approve, review or decline a payment by the money at stake.</span><span class="rt">LightGBM · FastAPI</span><i aria-hidden="true"></i></button></h3>
+        <div class="rb" id="r-fraud"><div><div class="ri"><div class="rs"><img src="work/fraud.webp" width="1200" height="750" alt="Fraud decisions policy screen comparing costs on held-out transactions" loading="lazy" decoding="async"></div><div class="rc"><div class="how" data-k="fraud"></div><div class="upd" data-repo="cost-sensitive-fraud-detection" hidden></div><a class="go" href="https://github.com/Nickfuse21/cost-sensitive-fraud-detection" target="_blank" rel="noopener">View repository <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></div></div></div>
+      </article>
+      <article class="row" data-c="vision" data-pv="work/tagger.webp">
+        <h3><button type="button" class="rh" aria-expanded="false" aria-controls="r-mlc"><span class="rn">Catalog tagger</span><span class="rl">Tags product photos, and says when it is not sure.</span><span class="rt">SigLIP 2 · PyTorch</span><i aria-hidden="true"></i></button></h3>
+        <div class="rb" id="r-mlc"><div><div class="ri"><div class="rs"><img src="work/tagger.webp" width="1200" height="750" alt="Catalog tagger showing product photos with suggested tags" loading="lazy" decoding="async"></div><div class="rc"><div class="how" data-k="mlc"></div><div class="upd" data-repo="multilabel-image-classification-pytorch" hidden></div><a class="go" href="https://github.com/Nickfuse21/multilabel-image-classification-pytorch" target="_blank" rel="noopener">View repository <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></div></div></div>
+      </article>
+      <article class="row" data-c="llm" data-pv="work/sanskrit.webp">
+        <h3><button type="button" class="rh" aria-expanded="false" aria-controls="r-sanskrit"><span class="rn">SanskritRAG</span><span class="rl">Answers from Sanskrit books, with the page for every line.</span><span class="rt">OCR · hybrid search</span><i aria-hidden="true"></i></button></h3>
+        <div class="rb" id="r-sanskrit"><div><div class="ri"><div class="rs"><img src="work/sanskrit.webp" width="1200" height="750" alt="SanskritRAG answering a Sanskrit question with cited passages" loading="lazy" decoding="async"></div><div class="rc"><div class="how" data-k="sanskrit"></div><div class="upd" data-repo="SanskritRAG" hidden></div><a class="go" href="https://github.com/Nickfuse21/SanskritRAG" target="_blank" rel="noopener">View repository <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></div></div></div>
+      </article>
+      <article class="row" data-c="vision" data-pv="work/sack.webp">
+        <h3><button type="button" class="rh" aria-expanded="false" aria-controls="r-sack"><span class="rn">Sack counter</span><span class="rl">Counts bags on a dock camera against the dispatch note.</span><span class="rt">YOLO11 · ByteTrack</span><i aria-hidden="true"></i></button></h3>
+        <div class="rb" id="r-sack"><div><div class="ri"><div class="rs"><img src="work/sack.webp" width="1200" height="750" alt="Sack counter tracking bags across a line in a generated clip" loading="lazy" decoding="async"></div><div class="rc"><div class="how" data-k="sack"></div><div class="upd" data-repo="sack-detection-and-counting-yolov8" hidden></div><a class="go" href="https://github.com/Nickfuse21/sack-detection-and-counting-yolov8" target="_blank" rel="noopener">View repository <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></div></div></div>
+      </article>
+      <article class="row" data-c="vision">
+        <h3><button type="button" class="rh" aria-expanded="false" aria-controls="r-dmg"><span class="rn">Smartphone damage detection</span><span class="rl">Finds cracks, dents and scratches for insurance claims.</span><span class="rt">CNN · OpenCV</span><i aria-hidden="true"></i></button></h3>
+        <div class="rb" id="r-dmg"><div><div class="ri"><div class="rs dk"><canvas id="v-dmg"></canvas></div><div class="rc"><div class="how" data-k="dmg"></div><span class="go" style="color:var(--mu)">Client work · details on request</span></div></div></div></div>
+      </article>
+      <article class="row" data-c="full">
+        <h3><button type="button" class="rh" aria-expanded="false" aria-controls="r-ems"><span class="rn">Employee Management</span><span class="rl">Leave, attendance, payroll and people in one place.</span><span class="rt">React · Node · MongoDB</span><i aria-hidden="true"></i></button></h3>
+        <div class="rb" id="r-ems"><div><div class="ri solo"><div class="rc"><div class="how" data-k="ems"></div><div class="upd" data-repo="EMPLOYEE-MANAGEMENT-SYSTEM-EMS-" hidden></div><a class="go" href="#ems">See it working below <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></div></div></div>
+      </article>
+      <article class="row" data-c="full llm">
+        <h3><button type="button" class="rh" aria-expanded="false" aria-controls="r-procure"><span class="rn">ProcureForge AI</span><span class="rl">Rough buyer notes in, a ranked supplier shortlist out.</span><span class="rt">TypeScript · Prisma</span><i aria-hidden="true"></i></button></h3>
+        <div class="rb" id="r-procure"><div><div class="ri solo"><div class="rc"><div class="how" data-k="procure"></div><div class="upd" data-repo="ProcureForge-AI" hidden></div><a class="go" href="https://github.com/Nickfuse21/ProcureForge-AI" target="_blank" rel="noopener">View repository <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></div></div></div>
+      </article>
+    </div>
   </div>
-</div></section>
+</div>
+<dialog id="zoom" aria-label="Screenshot"><button type="button">Close</button><div><img alt=""></div></dialog>
+</section>
 
 <section class="band brd" id="board"><div class="wrap">
   <div class="top"><div><div class="kick rv">OCR Pilot · now boarding</div><h2 class="rv">What it reads <em>today.</em></h2></div>
@@ -752,8 +782,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   <div>
     <div class="kick rv">Shipping log</div>
     <h2 class="rv">Always <em>shipping.</em></h2>
-    <p class="lede rv">Every push across my projects, straight from GitHub. The squares are the last ten weeks; the brighter, the busier.</p>
-    <div class="kn rv"><div><b id="lg0">0</b><span>pushes · 30 days</span></div><div><b id="lg1">0</b><span>projects active</span></div><div><b id="lg2">–</b><span>last push</span></div></div>
+    <p class="lede rv">Commits from my public projects, live from GitHub, plus release notes from the private one. The squares are the last ten weeks; the brighter, the busier.</p>
+    <div class="kn rv"><div><b id="lg0">0</b><span>updates · 30 days</span></div><div><b id="lg1">0</b><span>projects active</span></div><div><b id="lg2">–</b><span>last update</span></div></div>
     <div class="hm rv" id="hm"><div class="grid" id="hmg"></div><div class="lg">less <i style="background:#161616"></i><i style="background:#4a1e12"></i><i style="background:#8a2f15"></i><i style="background:#c93c17"></i><i style="background:#ff4a1c"></i> more</div></div>
   </div>
   <ol class="feed" id="feed" aria-live="polite"></ol>
@@ -916,7 +946,7 @@ const onScroll=()=>{const y=scrollY,h=D.documentElement.scrollHeight-innerHeight
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
 
 
-const HOW={"ocr": [["Upload", "A phone photo or PDF of an invoice, form or ID comes in through the API or the web app."], ["Clean", "Deskews, removes motion blur and fixes lighting, so bad scans still read well."], ["Read", "PP-OCR reads every line; Hindi and Sanskrit lines get a second pass with a Devanagari model."], ["Validate", "GSTIN, PAN, IFSC and totals are checked with real checksum and sum rules, not just regex."], ["Export", "Clean JSON, Excel or Markdown, with a needs_review flag when confidence is low."]], "dmg": [["Photo", "A customer uploads a phone photo while filing an insurance claim."], ["Locate", "The model finds the screen, back panel and frame in the image."], ["Classify", "A fine-tuned CNN labels each area: crack, dent, scratch or clean (about 88% accurate)."], ["Decide", "Damage is matched against the claim, so agents only review the doubtful ones."]], "rag": [["Ask", "An engineer asks a question about 3GPP Release-18 specs."], ["Search", "Dense vectors (bge-m3) and BM25 keyword search run side by side over 9,577 chunks."], ["Fuse", "Reciprocal rank fusion merges both lists so exact terms and meaning both count."], ["Gate", "A relevance gate refuses to answer when the evidence is weak, instead of guessing."], ["Cite", "Every sentence comes with its source clause, and NLI checks that the source supports it."]], "ops": [["Ingest", "Business metrics and events stream in from connected tools."], ["Detect", "Forecasts and rules flag anomalies like a sudden cost spike."], ["Decide", "Routine cases follow rules; unusual ones get LLM reasoning with the data attached."], ["Approve", "High-impact actions wait for a human click, nothing risky runs on its own."], ["Learn", "Outcomes are logged, so the next decision gets better. Review effort fell by about 30%."]], "retail": [["Watch", "Camera feeds cover aisles, checkout and exit zones."], ["Track", "People are tracked across zones, and concealment behaviour gets a score."], ["Cross-check", "Movements are matched with POS scans: items picked but never billed stand out."], ["Explain", "Each alert comes with a plain reasoning chain, not a black-box flag."]], "sanskrit": [["Ask", "Ask a question in English or Sanskrit."], ["Retrieve", "Finds the right passages from a 1,000+ document Sanskrit corpus."], ["Answer", "Gives the answer with the exact source passage, so it can be checked."]], "procure": [["Notes", "A buyer types rough notes: \"need 500 steel brackets by March\"."], ["RFQ", "The notes become a clean, structured RFQ specification."], ["Rank", "Suppliers are ranked on capability, price history and delivery."], ["Explain", "Each pick comes with a plain-language reason."]], "mlc": [["Photo", "A product photo arrives from a supplier feed or the web app."], ["Embed", "SigLIP 2 turns it into a vector; a small head trained on incomplete labels scores each attribute."], ["Decide", "Each tag is yes, no or review, using cut-offs checked on held-out products."], ["Audit", "Duplicate photos with contradicting labels and doubtful labels are listed for a person to fix."]], "sack": [["Video", "Loading-bay or conveyor camera, a clip or a live RTSP stream."], ["Detect", "YOLO finds every sack in each frame; ByteTrack keeps one id per sack."], ["Count", "A sack counts once when its track crosses the line, with direction."], ["Reconcile", "The total is checked against the dispatch note: matched, short or over."]], "ems": [["Login", "JWT sign-in with role-based access."], ["Organise", "Departments and reporting lines as a live org tree."], ["Analyse", "Dashboards for headcount, attendance and trends, all in one docker compose."]], "fraud": [["Payment", "A card payment arrives with amount, merchant and time."], ["Behaviour", "The card's own history: spend in the last hour and day, new merchant, unusual amount."], ["Score", "LightGBM gives a calibrated fraud probability with the reasons behind it."], ["Decide", "Approve, review or decline, whichever is cheapest given the amount at risk."]]};
+const HOW={"ocr": [["Upload", "A phone photo or PDF of an invoice, form or ID comes in through the API or the web app."], ["Clean", "Deskews, removes motion blur and fixes lighting, so bad scans still read well."], ["Read", "PP-OCR reads every line; Hindi and Sanskrit lines get a second pass with a Devanagari model."], ["Validate", "GSTIN, PAN, IFSC and totals are checked with real checksum and sum rules, not just regex."], ["Export", "Clean JSON, Excel or Markdown, with a needs_review flag when confidence is low."]], "dmg": [["Photo", "A customer uploads a phone photo while filing an insurance claim."], ["Locate", "The model finds the screen, back panel and frame in the image."], ["Classify", "A fine-tuned CNN labels each area: crack, dent, scratch or clean (about 88% accurate)."], ["Decide", "Damage is matched against the claim, so agents only review the doubtful ones."]], "rag": [["Ask", "An engineer asks a question about 3GPP Release-18 specs."], ["Search", "Dense vectors (bge-m3) and BM25 keyword search run side by side over 9,577 chunks."], ["Fuse", "Reciprocal rank fusion merges both lists so exact terms and meaning both count."], ["Gate", "A relevance gate refuses to answer when the evidence is weak, instead of guessing."], ["Cite", "Every sentence comes with its source clause, and NLI checks that the source supports it."]], "ops": [["Read", "A daily export from Shopify, WooCommerce or a spreadsheet comes in."], ["Forecast", "Demand is forecast per product, leaving out days when it was sold out."], ["Recommend", "Each product gets one move, scored on limits, money, fit and past results."], ["Sign off", "Big orders, deep discounts and doubtful moves wait for a person."], ["Measure", "Results are compared with the forecast, not with the bad week before."]], "retail": [["Watch", "A pipeline per camera follows people and items across store zones."], ["Check", "Each alert is matched with till scans; if the till is offline it is marked for review, not theft."], ["Rank", "Open alerts are ordered by risk, item value and age."], ["Decide", "Staff confirm, dismiss or escalate, with the reasoning and evidence in view."], ["Tune", "Those decisions suggest a better threshold for each camera."]], "sanskrit": [["Read", "Pages whose Devanagari text is broken are read again with OCR."], ["Search", "One search works across Devanagari, IAST and loose English spelling."], ["Answer", "Every sentence cites its page. It gave the right page on 82% of test questions, up from 47%, and refuses when the book does not say."]], "procure": [["Notes", "A buyer types rough notes: \"need 500 steel brackets by March\"."], ["RFQ", "The notes become a clean, structured RFQ specification."], ["Rank", "Suppliers are ranked on capability, price history and delivery."], ["Explain", "Each pick comes with a plain-language reason."]], "mlc": [["Photo", "A product photo arrives from a supplier feed or the web app."], ["Embed", "SigLIP 2 turns it into a vector; a small head trained on incomplete labels scores each attribute."], ["Decide", "Each tag is yes, no or review, using cut-offs checked on held-out products."], ["Audit", "Duplicate photos with contradicting labels and doubtful labels are listed for a person to fix."]], "sack": [["Video", "Loading-bay or conveyor camera, a clip or a live RTSP stream."], ["Detect", "YOLO finds every sack in each frame; ByteTrack keeps one id per sack."], ["Count", "A sack counts once when its track crosses the line, with direction."], ["Reconcile", "The total is checked against the dispatch note: matched, short or over."]], "ems": [["Login", "JWT sign-in with role-based access."], ["Organise", "Departments and reporting lines as a live org tree."], ["Analyse", "Dashboards for headcount, attendance and trends, all in one docker compose."]], "fraud": [["Payment", "A card payment arrives with amount, merchant and time."], ["Behaviour", "The card's own history: spend in the last hour and day, new merchant, unusual amount."], ["Score", "LightGBM gives a calibrated fraud probability with the reasons behind it."], ["Decide", "Approve, review or decline, whichever is cheapest given the amount at risk."]]};
 $$('.how').forEach(el=>{const st=HOW[el.dataset.k];if(!st)return;let i=0,hold=0,tm;
   el.innerHTML=`<div class="hl"><span>How it works</span><b>${st.length} steps</b></div><div class="st">${st.map((x,j)=>`<button type="button" data-j="${j}"><i>${String(j+1).padStart(2,'0')}</i>${x[0]}</button>`).join('')}</div><div class="bar"><span></span></div><p class="cap" aria-live="polite"></p>`;
   const bs=[...el.querySelectorAll('button')],bar=el.querySelector('.bar span'),cap=el.querySelector('.cap');
@@ -955,22 +985,13 @@ if(/[?&]sent=1/.test(location.search)){$('#okp').textContent="Thanks! It's in my
 
 if(!RM){const secs=$$('main>section.band');secs.forEach((x,k)=>{if(k>0)x.classList.add('sx')});
  const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('sv');so.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px',threshold:0});secs.forEach(x=>x.classList.contains('sx')&&so.observe(x))}
-const btns=$$('#filters button'),cards=$$('#grid .pj');
+const btns=$$('#filters button'),cards=$$('#grid .case,#grid .row');
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.f;btns.forEach(x=>x.setAttribute('aria-pressed',x===b));
   cards.forEach(c=>{const show=f=='all'||c.dataset.c.split(' ').includes(f);if(show&&c.classList.contains('hide')){c.classList.remove('hide','pre');if(!RM)c.animate([{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.2,.8,.2,1)'})}else if(!show)c.classList.add('hide')})});
 
 const vis=[];const seen=new IntersectionObserver(es=>es.forEach(e=>e.target._on=e.isIntersecting),{threshold:0});
 const setup=(cv,draw)=>{const ctx=cv.getContext('2d');const fit=()=>{const r=cv.getBoundingClientRect(),dp=Math.min(2,devicePixelRatio||1);cv.width=Math.max(1,r.width*dp);cv.height=Math.max(1,r.height*dp);ctx.setTransform(dp,0,0,dp,0,0);cv._w=r.width;cv._h=r.height;draw(ctx,cv._w,cv._h,performance.now())};const ro=new ResizeObserver(fit);ro.observe(cv);seen.observe(cv);vis.push(t=>{if(cv._on&&!RM)draw(ctx,cv._w,cv._h,t)})};
 const rr=(c,x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
-
-setup($('#v-ocr'),(c,w,h,t)=>{c.clearRect(0,0,w,h);const pw=Math.min(w*.44,260),ph=Math.min(h*.78,330),px=w*.07,py=(h-ph)/2;
-  c.fillStyle='#f3eee4';rr(c,px,py,pw,ph,10);c.fill();
-  const rows=9,sy=py+26,gap=(ph-52)/rows,cyc=(t/2800)%1.3,scan=cyc*ph,fx=px+pw+w*.07,fw=Math.min(w-fx-w*.06,200);
-  for(let i=0;i<rows;i++){const y=sy+i*gap,lw=(i==0?.55:.35+((i*37)%50)/100)*(pw-40),hh=i==0?9:6;c.fillStyle=i==0?'#1d1b17':'#bdb4a3';c.fillRect(px+20,y,lw,hh);
-    const fy=py+6+i*(ph/rows),fh=ph/rows-10;c.fillStyle='#141414';rr(c,fx,fy,fw,fh,6);c.fill();
-    if(y<py+scan){c.strokeStyle='#ff4a1c';c.lineWidth=1.2;c.strokeRect(px+16,y-5,lw+8,hh+10);
-      c.fillStyle=i%3?'#f2f0ec':'#ff4a1c';c.fillRect(fx+12,fy+fh/2-3,fw*(.25+((i*29)%45)/100),6)}}
-  if(scan<ph){c.fillStyle='rgba(255,74,28,.2)';c.fillRect(px,py+Math.max(0,scan-30),pw,Math.min(30,scan));c.fillStyle='#ff4a1c';c.fillRect(px,py+scan,pw,2)}});
 
 setup($('#v-dmg'),(c,w,h,t)=>{c.clearRect(0,0,w,h);const ph=h*.8,pw=ph*.5,px=(w-pw)/2,py=(h-ph)/2;
   c.fillStyle='#1e1d1b';rr(c,px-6,py-6,pw+12,ph+12,22);c.fill();c.fillStyle='#0f0f0e';rr(c,px,py,pw,ph,16);c.fill();
@@ -983,29 +1004,6 @@ setup($('#v-dmg'),(c,w,h,t)=>{c.clearRect(0,0,w,h);const ph=h*.8,pw=ph*.5,px=(w-
   B.forEach(([lab,x,y,bw,bh])=>{const by=py+y*ph;if(scan>by-py+bh*ph||scan>=ph){const bx=x>.8?px+pw-6:px+x*pw;c.strokeStyle='#ff4a1c';c.lineWidth=1.6;c.strokeRect(bx,by,bw*pw,bh*ph);c.fillStyle='#ff4a1c';const tw=c.measureText(lab).width+10;const lx=x>.8?bx+bw*pw+6:bx;const lyy=x>.8?by+bh*ph/2-9:by-20;c.fillRect(lx,lyy,tw,18);c.fillStyle='#080808';c.fillText(lab,lx+5,lyy+13)}});
   c.fillStyle='#8a8a8a';c.fillText('detect → classify → claim check',16,h-16)});
 let lf=0;const loop=t=>{if(FINE||t-lf>32){lf=t;vis.forEach(f=>f(t))}requestAnimationFrame(loop)};requestAnimationFrame(loop);
-
-$('#v-rag').innerHTML=`<g font-family="JetBrains Mono,monospace" font-size="11" text-anchor="middle">
-<rect x="30" y="60" width="90" height="34" rx="8" fill="#141414" stroke="#232323"/><text x="75" y="81" fill="#f2f0ec">dense</text>
-<rect x="30" y="150" width="90" height="34" rx="8" fill="#141414" stroke="#232323"/><text x="75" y="171" fill="#f2f0ec">BM25</text>
-<path d="M120 77 C160 77 160 118 190 120 M120 167 C160 167 160 126 190 124" fill="none" stroke="#3a3834" stroke-width="1.5"/>
-<rect x="190" y="104" width="76" height="34" rx="8" fill="#141414" stroke="#232323"/><text x="228" y="125" fill="#f2f0ec">RRF</text>
-<path d="M266 121 H296" stroke="#3a3834" stroke-width="1.5"/>
-<rect x="296" y="104" width="76" height="34" rx="8" fill="#141414" stroke="#ff4a1c" stroke-dasharray="4 4"/><text x="334" y="125" fill="#ff4a1c">gate</text>
-<rect x="246" y="176" width="54" height="22" rx="11" fill="rgba(156,191,154,.15)"/><text x="273" y="191" fill="#9cbf9a">cited</text>
-<rect x="306" y="176" width="66" height="22" rx="11" fill="rgba(255,74,28,.15)"/><text x="339" y="191" fill="#ff4a1c">refused</text></g>
-<circle r="5" fill="#ff4a1c"><animateMotion dur="2.6s" repeatCount="indefinite" path="M120 77 C160 77 160 118 190 120 H296 H372"/></circle>
-<circle r="5" fill="#f2f0ec"><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite" path="M120 167 C160 167 160 126 190 124 H296 H372"/></circle>`;
-{const n=['ingest','detect','decide','approve','execute','learn'],cx=200,cy=125,R=82;let g='<circle cx="200" cy="125" r="82" fill="none" stroke="#232323" stroke-width="1.5"/>';
- n.forEach((s,i)=>{const a=-Math.PI/2+i*Math.PI/3,x=(cx+Math.cos(a)*R).toFixed(1),y=(cy+Math.sin(a)*R).toFixed(1),gt=s=='approve';g+=`<circle cx="${x}" cy="${y}" r="26" fill="#141414" stroke="${gt?'#ff4a1c':'#232323'}" ${gt?'stroke-dasharray="4 4"':''}/><text x="${x}" y="${+y+4}" text-anchor="middle" font-size="11" font-family="Inter Tight,sans-serif" fill="${gt?'#ff4a1c':'#f2f0ec'}">${s}</text>`});
- g+=`<text x="200" y="131" text-anchor="middle" font-size="22" font-family="Newsreader,serif" fill="#f2f0ec">loop</text><circle r="6" fill="#ff4a1c"><animateMotion dur="7s" repeatCount="indefinite" keyPoints="0;.5;.5;1" keyTimes="0;.42;.6;1" calcMode="linear" path="M200 43 a82 82 0 1 1 0 164 a82 82 0 1 1 0 -164"/></circle>`;
- $('#v-ops').innerHTML=g}
-$('#v-retail').innerHTML=`<g font-family="JetBrains Mono,monospace" font-size="10">
-<rect x="24" y="24" width="160" height="96" rx="8" fill="none" stroke="#232323" stroke-dasharray="3 4"/><text x="34" y="42" fill="#8a8a8a">aisle</text>
-<rect x="216" y="24" width="160" height="96" rx="8" fill="none" stroke="#232323" stroke-dasharray="3 4"/><text x="226" y="42" fill="#8a8a8a">checkout</text>
-<rect x="216" y="134" width="160" height="92" rx="8" fill="none" stroke="#ff4a1c" stroke-dasharray="3 4"/><text x="226" y="152" fill="#ff4a1c">exit</text>
-<path d="M90 90 C110 180 200 200 300 186" fill="none" stroke="#3a3834" stroke-dasharray="2 5"/>
-<g><rect x="-16" y="-24" width="32" height="48" rx="4" fill="none" stroke="#ff4a1c" stroke-width="2"/><circle r="5" fill="#f2f0ec"/><text x="20" y="-14" fill="#ff4a1c">conceal 0.91</text><animateMotion dur="5s" repeatCount="indefinite" path="M90 90 C110 180 200 200 300 186"/></g>
-<text x="24" y="226" fill="#9cbf9a">POS: no matching scan</text></g>`;
 
 const DOCS={invoice:{label:'GST invoice',html:`<div class="l t">कर बीजक · Tax Invoice</div><div class="l">Sharma Traders, Pune</div><div class="l" style="font-family:var(--mono);font-size:14px">GSTIN 27ABCDE1234F1Z5</div><hr><table><tr><td><span class="l">चावल (Rice) 25 kg</span></td><td><span class="l">₹1,750.00</span></td></tr><tr><td><span class="l">तेल (Oil) 5 L</span></td><td><span class="l">₹830.00</span></td></tr><tr><td><span class="l">CGST + SGST 5%</span></td><td><span class="l">₹129.00</span></td></tr></table><hr><table><tr><td><b class="l">Total</b></td><td><b class="l">₹2,709.00</b></td></tr></table><div class="l hw" style="margin-top:12px">paid in cash, 14/12</div>`,
   json:[['document','"invoice"'],['language','"hi+en"'],['seller','"Sharma Traders, Pune"'],['gstin','"27ABCDE1234F1Z5"','checksum ok'],['items','3'],['total','2709.00'],['note','"paid in cash, 14/12"','handwriting'],['needs_review','false']]},
@@ -1031,7 +1029,7 @@ const cu=$('#cur');let mx=-99,my=-99,cx=-99,cy=-99;
 addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;mx=e.clientX;my=e.clientY;cu.style.opacity=1;cu.classList.toggle('big',!!e.target.closest('a,button'))},{passive:true});
 if(!RM){if(FINE){const cl=()=>{cx+=(mx-cx)*.2;cy+=(my-cy)*.2;cu.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(cl)};requestAnimationFrame(cl)}
   $$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.22}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
-  cards.forEach(c=>{c.addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(1000px) rotateX(${-y*3}deg) rotateY(${x*3}deg) translateY(-4px)`});c.addEventListener('pointerleave',()=>c.style.transform='')})}
+}
 
 /* ---- motion layer ---- */
 {
@@ -1063,8 +1061,7 @@ if(wm&&!RM){const t=wm.textContent;wm.innerHTML=[...t].map((c,i)=>c===' '?' ':`<
   new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){wm.classList.add('wv');o.disconnect();setTimeout(()=>wm.querySelectorAll('.L').forEach(l=>l.style.transitionDelay='0s'),1800)}}),{threshold:.2}).observe(wm)}
 
 // card spotlight + VIEW cursor
-$$('.pj').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
-const cur=$('#cur');addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;const v=!!e.target.closest('.pj')&&!e.target.closest('a,button');cur.classList.toggle('view',v);if(v)cur.classList.remove('big')},{passive:true});
+const cur=$('#cur');addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;const v=!!e.target.closest('.shot');cur.classList.toggle('view',v);if(v)cur.classList.remove('big')},{passive:true});
 
 // hero dot field
 const cv=$('#dots');if(cv&&!RM){const hero=$('#top'),ctx=cv.getContext('2d');let W=0,H=0,dpr=1,pts=[],px=-999,py=-999,tx=-999,ty=-999,on=true,t0=performance.now();
@@ -1126,7 +1123,7 @@ const KB=[
  {k:'aws cloud cost bill cheap optimise optimize deploy deployment devops saving 70',a:"He deploys on <strong>AWS</strong> with Docker and GitHub Actions, then tunes the bill. On one business deployment he brought the monthly AWS bill down by <span class='hl'>about 70%</span> without changing what users got: right-sizing to Graviton, scale-to-zero, caching LLM calls, Spot for batch jobs and storage lifecycle rules.",go:'#deploy',l:'Deploy & cost'},
  {k:'research paper publish published publication crop uncertainty atlantis journal doi',a:"Published: <strong>“Hybrid Uncertainty Aware Model for Precision Crop Recommendation System Using Machine Learning”</strong>, a book chapter in Atlantis Press COMPUTATIA-26 (2026). The model says how confident it is, not just what it predicts.",go:'#research',l:'Research'},
  {k:'ems employee management hr leave people',a:"<strong>EMS</strong> is a full-stack Employee Management System (React + TS, Node, MongoDB): role-based access for 3 roles, leave counted in working days and routed to the right manager, an audit trail, helpdesk and <strong>119 API tests</strong> in CI.",go:'#ems',l:'EMS spotlight'},
- {k:'projects built portfolio work rag specrag sanskritrag retail sack fraud agents procure best',a:"Highlights: <strong>OCR Pilot</strong>, <strong>SpecRAG-i</strong> and <strong>SanskritRAG</strong> (retrieval with citations), an autonomous <strong>AI ops manager</strong>, <strong>retail loss prevention</strong> with vision, <strong>ProcureForge-AI</strong>, YOLOv8 sack counting, fraud detection and EMS. 11 projects in all, each with a “how it works” walk-through.",go:'#work',l:'See the work'},
+ {k:'projects built portfolio work rag specrag sanskritrag retail sack fraud agents procure best',a:"Highlights: <strong>OCR Pilot</strong>, <strong>SpecRAG-i</strong> and <strong>SanskritRAG</strong> (retrieval with citations), an autonomous <strong>AI ops manager</strong>, <strong>retail loss prevention</strong> with vision, <strong>ProcureForge-AI</strong>, sack counting, fraud detection and EMS. 11 projects in all, each with a “how it works” walk-through.",go:'#work',l:'See the work'},
  {k:'hire hiring available availability open role job opportunity recruit notice join looking',a:"Yes, he is <strong>open to AI Engineer and Software Engineer roles</strong>. The quickest way is the query form below: it lands straight in his inbox and he replies personally, usually within a day.",go:'#ask',l:'Send a query'},
  {k:'contact email mail reach linkedin connect talk message phone number call',a:"Email: <strong>nikhilpratap5683@gmail.com</strong> · LinkedIn: <strong>nikhil-pratap-singh21</strong> · or use the query form. His phone number is shared once you're in touch.",go:'#contact',l:'Contact'},
  {k:'education college university degree lpu btech study studied graduate',a:"<strong>B.Tech in Computer Science and Engineering</strong> at Lovely Professional University (2022–2026).",go:'#skills',l:'Education'},
@@ -1134,7 +1131,7 @@ const KB=[
  {k:'language speak english hindi spoken',a:"He speaks <strong>English</strong> (professional) and <strong>Hindi</strong> (native).",go:'#skills',l:'Toolkit'},
  {k:'certification certificate certified course',a:"His certifications are listed with education in the toolkit section.",go:'#skills',l:'Toolkit'},
  {k:'rag retrieval llm genai generative chatbot vector embedding',a:"RAG is his day job: chunking, hybrid search, re-ranking and <strong>citations</strong>, with evaluation harnesses so answers stay grounded. See SpecRAG-i and SanskritRAG, and his production pipelines at Kalpit.",go:'#work',l:'See the work'},
- {k:'vision cv yolo detection image camera',a:"Computer vision: YOLOv8 sack detection and counting, smartphone damage detection (~88% accuracy), retail loss prevention and multi-label image classification in PyTorch.",go:'#work',l:'See the work'},
+ {k:'vision cv yolo detection image camera',a:"Computer vision: sack detection and counting, smartphone damage detection (~88% accuracy), retail loss prevention and a product-photo tagger in PyTorch.",go:'#work',l:'See the work'},
  {k:'resume cv pdf download',a:"A full CV is shared on request. Send a quick note through the query form and he'll email it.",go:'#ask',l:'Ask for CV'}];
 const SUG=['What does he do at Kalpit?','How did he cut AWS costs 70%?','Tell me about OCR Pilot','Is he open to roles?','Published research?','Tech stack'];
 const STOP=new Set('a an the is are was he his him me you your of to in on for and or what how did does do tell about with at can i it this that who where which'.split(' '));
@@ -1168,9 +1165,9 @@ const strips=$$('.upd[data-repo]');
 const ago=d=>{const s=(Date.now()-new Date(d))/1000;if(s<3600)return Math.max(1,Math.round(s/60))+'m ago';if(s<86400)return Math.round(s/3600)+'h ago';if(s<86400*30)return Math.round(s/86400)+'d ago';return new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const clean=m=>{m=m.split('\n')[0].replace(/^(feat|fix|chore|docs|refactor|perf|style|test|build|ci)(\([^)]*\))?!?:\s*/i,'');return m.charAt(0).toUpperCase()+m.slice(1)};
-const live=async repo=>{const ck='upd2:'+repo,c=JSON.parse(localStorage.getItem(ck)||'null');if(c&&Date.now()-c.t<30*60e3)return c.v;
-  const r=await fetch(`https://api.github.com/repos/Nickfuse21/${repo}/commits?per_page=30`,{headers:{Accept:'application/vnd.github+json'}});if(!r.ok)throw 0;
-  const j=await r.json();const v=j.filter(x=>!/^merge/i.test(x.commit.message)).slice(0,30).map(x=>({date:x.commit.author.date,title:clean(x.commit.message)}));localStorage.setItem(ck,JSON.stringify({t:Date.now(),v}));return v};
+const live=async repo=>{const ck='upd3:'+repo,c=JSON.parse(localStorage.getItem(ck)||'null');if(c&&Date.now()-c.t<30*60e3)return c.v;
+  const r=await fetch(`https://api.github.com/repos/Nickfuse21/${repo}/commits?per_page=100`,{headers:{Accept:'application/vnd.github+json'}});if(!r.ok)throw 0;
+  const j=await r.json();const v=j.filter(x=>!/^merge/i.test(x.commit.message)).map(x=>({date:x.commit.author.date,title:clean(x.commit.message)}));localStorage.setItem(ck,JSON.stringify({t:Date.now(),v}));return v};
 const type=(el,txt,done)=>{if(RM){el.textContent=txt;done();return}let i=0;const c=document.createElement('span');c.className='cur';const st=()=>{i+=2;el.textContent=txt.slice(0,i);el.appendChild(c);if(i<txt.length)setTimeout(st,16);else{setTimeout(()=>c.remove(),900);done()}};st()};
 const show=(el,list)=>{if(!list||!list.length)return;const [u,...rest]=list;el.hidden=false;
   el.innerHTML=`<div class="h"><i></i>Latest update<span class="ago">${esc(ago(u.date))}</span></div><div class="t"></div>${u.now?`<div class="n"><b>What it does now:</b> ${esc(u.now)}</div>`:'<div class="n"></div>'}${rest.length?`<ul class="ls">${rest.map(r=>`<li><time>${esc(ago(r.date))}</time>${esc(r.title)}</li>`).join('')}</ul>`:''}`;
@@ -1185,9 +1182,25 @@ fetch('updates.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}
 }
 
 
+/* case study screens: tabs, slow auto-advance, zoom */
+{const zd=$('#zoom'),zi=zd.querySelector('img');
+$$('.case').forEach(c=>{const im=[...c.querySelectorAll('.shot img')],bs=[...c.querySelectorAll('.stabs button')],sh=c.querySelector('.shot');let i=0,tm,held=false;
+  const go=k=>{i=k;im.forEach((x,n)=>x.classList.toggle('on',n===k));bs.forEach((x,n)=>x.setAttribute('aria-pressed',n===k))};
+  bs.forEach((b,k)=>b.addEventListener('click',()=>{held=true;go(k)}));
+  const open=()=>{held=true;zi.src=im[i].src;zi.alt=im[i].alt;zd.showModal()};
+  sh.addEventListener('click',open);sh.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+  if(im.length>1&&!RM)new IntersectionObserver(es=>{clearInterval(tm);if(es[es.length-1].isIntersecting)tm=setInterval(()=>{if(!held&&!sh.matches(':hover'))go((i+1)%im.length)},4800)},{threshold:.5}).observe(sh)});
+zd.addEventListener('click',e=>{if(e.target!==zi)zd.close()})}
+/* project index: expand a row, preview follows the pointer */
+{const rows=$$('#idx .row');let pv=null;
+rows.forEach(r=>r.querySelector('.rh').addEventListener('click',()=>{const on=!r.classList.contains('open');rows.forEach(x=>{const o=x===r&&on;x.classList.toggle('open',o);x.querySelector('.rh').setAttribute('aria-expanded',o)});pv&&pv.classList.remove('on')}));
+if(FINE){pv=document.createElement('div');pv.id='pv';pv.setAttribute('aria-hidden','true');pv.innerHTML='<img alt="">';document.body.appendChild(pv);const pi=pv.querySelector('img');
+  rows.forEach(r=>{const h=r.querySelector('.rh');h.addEventListener('pointermove',e=>{if(!r.dataset.pv||r.classList.contains('open')){pv.classList.remove('on');return}
+    if(pi.getAttribute('src')!==r.dataset.pv)pi.src=r.dataset.pv;const x=Math.min(innerWidth-376,e.clientX+28),y=Math.min(innerHeight-240,Math.max(10,e.clientY-112));pv.style.transform=`translate(${x}px,${y}px)`;pv.classList.add('on')});
+    h.addEventListener('pointerleave',()=>pv.classList.remove('on'))})}}
 /* OCR Pilot departures board */
 {
-const ROWS=[['Printed English','99.7%'],['Hindi print','97.8%'],['Invoice line items','99.9%'],['Receipt line items','99.0%'],['Statements to Tally','100%'],['Passport & visa MRZ','99.2%'],['GST e-invoice QR','95.6%'],['Tick boxes on forms','95.0%'],['US driver licences','92.1%'],['Handwritten answers','90.9%'],['Regional scripts','AUTO']];
+const ROWS=[['Printed English','99.7%'],['Printed Hindi','97.8%'],['Real scanned forms','97.0%'],['English handwriting','94.3%'],['Hindi handwriting','88.7%'],['Invoice line items','98.5%'],['Receipt line items','99.0%'],['Statements, scans','100%'],['Statements, photos','89.5%'],['Passport & visa MRZ','97.7%'],['GST e-invoice QR','95.2%'],['US licence barcode','92.1%'],['Regional scripts','AUTO']];
 const bd=$('#bd'),W1=26,W2=6,W3=7,CH=' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.%-';
 const cell=(txt,w,cls)=>`<div class="fl ${cls}">${Array.from({length:w},(_,i)=>`<b class="${(txt[i]||' ')===' '?'sp':''}" data-c="${(txt[i]||' ').toUpperCase()}"> </b>`).join('')}</div>`;
 const mob=matchMedia('(max-width:700px)').matches,w1=mob?20:W1;
@@ -1199,7 +1212,7 @@ if(RM||!FINE){settle();if(!RM){bd.querySelectorAll('.br').forEach((r,i)=>{r.styl
   const f=now=>{if(now-last<55){requestAnimationFrame(f);return}last=now;let live=0;const el=now-t0;
     tiles.forEach((t,i)=>{const c=t.dataset.c;if(c===' '){return}if(el>st[i]+420){if(t.textContent!==c)t.textContent=c}else{live++;if(el>st[i]-200)t.textContent=CH[(Math.random()*CH.length)|0]}});
     if(live)requestAnimationFrame(f)};requestAnimationFrame(f)},{threshold:.25}).observe(bd)}
-bd.insertAdjacentHTML('afterend','<div class="ft"><span>Scores are measured on OCR Pilot\'s own benchmark sets, mostly generated documents under scan and phone-photo conditions.</span><span>Updated Dec 2026</span></div>');
+bd.insertAdjacentHTML('afterend','<div class="ft"><span>Forms and handwriting are real public samples; the other rows are generated documents under scan and photo conditions. On random real documents it found 96% of words on receipts, 86% on forms and 62% in regional scripts.</span><span>Updated Dec 2026</span></div>');
 }
 /* Shipping log: heatmap + newest pushes across projects */
 {
@@ -1209,13 +1222,15 @@ const ago=d=>{const s=(Date.now()-new Date(d))/1000;if(s<3600)return Math.max(1,
 const day=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x.getTime()};
 const draw=all=>{const ev=[];all.forEach(({repo,notes,commits})=>{(commits||[]).forEach(c=>ev.push({repo,date:c.date,title:c.title}));(notes||[]).forEach(n=>ev.push({repo,date:n.date,title:n.title,now:n.now,note:1}))});
   if(!ev.length)return;
+  // count each change once: commits where the repo is public, release notes where it is private or GitHub is unreachable
+  const pub=new Set(all.filter(r=>(r.commits||[]).length).map(r=>r.repo)),cv=ev.filter(e=>!e.note||!pub.has(e.repo));
   // heatmap: 10 weeks ending today
   const today=day(Date.now()),start=today-(69-((new Date(today).getDay()+6)%7))*864e5,cnt={};
-  ev.forEach(e=>{const k=day(e.date);if(k>=start)cnt[k]=(cnt[k]||0)+1});
-  const g=$('#hmg');let h='';for(let k=start;k<=today;k+=864e5){const n=cnt[day(k)]||0;const l=n==0?0:n<2?1:n<4?2:n<7?3:4;h+=`<i data-l="${l}" title="${new Date(k).toDateString()}: ${n} push${n==1?'':'es'}"></i>`}g.innerHTML=h;
+  cv.forEach(e=>{const k=day(e.date);if(k>=start)cnt[k]=(cnt[k]||0)+1});
+  const g=$('#hmg');let h='';for(let k=start;k<=today;k+=864e5){const n=cnt[day(k)]||0;const l=n==0?0:n<2?1:n<4?2:n<7?3:4;h+=`<i data-l="${l}" title="${new Date(k).toDateString()}: ${n} update${n==1?'':'s'}"></i>`}g.innerHTML=h;
   [...g.children].forEach((x,i)=>x.style.transitionDelay=(i*.008)+'s');
   // counters
-  const m30=ev.filter(e=>Date.now()-new Date(e.date)<30*864e5);const ac=new Set(m30.map(e=>e.repo)).size;const newest=ev.reduce((a,b)=>new Date(a.date)>new Date(b.date)?a:b);
+  const m30=cv.filter(e=>Date.now()-new Date(e.date)<30*864e5);const ac=new Set(m30.map(e=>e.repo)).size;const newest=ev.reduce((a,b)=>new Date(a.date)>new Date(b.date)?a:b);
   const cnt2=(el,n)=>{if(RM){el.textContent=n;return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1200);el.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
   // feed: newest 6, a curated note wins over a commit from the same repo within 12h
   const seen=[];const feed=ev.sort((a,b)=>(b.note||0)-(a.note||0)).filter(e=>{if(seen.some(s=>s.repo===e.repo&&Math.abs(new Date(s.date)-new Date(e.date))<432e5))return false;seen.push(e);return true}).sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,6);

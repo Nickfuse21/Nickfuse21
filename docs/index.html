@@ -133,7 +133,7 @@ main{position:relative;z-index:1}
 .pin2 input{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;cursor:pointer;display:block}
 .pin2 input::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:var(--ink)}.pin2 input::-moz-range-track{height:6px;border-radius:9px;background:var(--ink)}
 .pin2 input::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-13px;border-radius:50%;background:var(--ac);border:4px solid var(--bg)}.pin2 input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--ac);border:4px solid var(--bg)}
-.pre{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.pin2 .pre button{min-height:44px;padding:0 16px;border-radius:99px;border:2px solid var(--ink);font-size:15.5px;font-weight:600}.pin2 .pre button:hover{background:var(--ink);color:var(--bg)}
+.pin2 .pre{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.pin2 .pre button{min-height:44px;padding:0 16px;border-radius:99px;border:2px solid var(--ink);font-size:15.5px;font-weight:600}.pin2 .pre button:hover{background:var(--ink);color:var(--bg)}
 .pn{margin-top:20px;font-size:15px;color:var(--mu);max-width:52ch}
 .pout{border-radius:28px;background:#06332a;color:#f1f7f2;padding:clamp(22px,3vw,48px);display:flex;flex-direction:column;transition:background .4s,color .4s}
 .pout[data-v="1"]{background:#ffcf3f;color:#161103}.pout[data-v="2"]{background:#ff4a1c;color:#0b0b0b}
@@ -687,7 +687,7 @@ footer{position:relative;z-index:1;display:flex;justify-content:space-between;ga
     </article>
     </div>
     <div class="index" id="idx">
-      <article class="row" id="damage" data-c="vision ml" data-pv="work/damage.webp" data-pvv="work/live-damage.mp4">
+      <article class="row" id="damage" data-c="vision ml" data-pv="work/damage.webp" data-pvv="work/live-damage-m.mp4">
         <h3><button type="button" class="rh" aria-expanded="false" aria-controls="r-dmg"><span class="rn">Smartphone damage detection</span><span class="rl">Finds cracks, dents and scratches for insurance claims.</span><span class="rt">CNN · OpenCV</span><i aria-hidden="true"></i></button></h3>
         <div class="rb" id="r-dmg"><div><div class="ri"><div class="rs"><video data-v="work/live-damage.mp4" poster="work/damage.webp" muted loop playsinline preload="none" width="1280" height="800" aria-label="Drawn animation: a scan passes over a damaged phone and marks a crack, a scratch and a dent"></video></div><div class="rc"><p class="rcap">Drawn illustration of what the model looks for. The real system is client work from Infinity Assurance, so its photos stay private.</p><div class="how" data-k="dmg"></div><span class="go" style="color:var(--mu)">Client work · details on request</span></div></div></div></div>
       </article>
@@ -699,7 +699,7 @@ footer{position:relative;z-index:1;display:flex;justify-content:space-between;ga
         <h3><button type="button" class="rh" aria-expanded="false" aria-controls="r-sanskrit"><span class="rn">SanskritRAG</span><span class="rl">Answers from Sanskrit books, with the page for every line.</span><span class="rt">OCR · hybrid search</span><i aria-hidden="true"></i></button></h3>
         <div class="rb" id="r-sanskrit"><div><div class="ri"><div class="rs"><img src="work/sanskrit.webp" width="1200" height="750" alt="SanskritRAG answering a Sanskrit question with cited passages" loading="lazy" decoding="async"></div><div class="rc"><div class="how" data-k="sanskrit"></div><div class="upd" data-repo="SanskritRAG" hidden></div><a class="go" href="https://github.com/Nickfuse21/SanskritRAG" target="_blank" rel="noopener">View repository <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></div></div></div>
       </article>
-      <article class="row" data-c="vision" data-pv="work/sack.webp" data-pvv="work/live-sack.mp4">
+      <article class="row" data-c="vision" data-pv="work/sack.webp" data-pvv="work/live-sack-m.mp4">
         <h3><button type="button" class="rh" aria-expanded="false" aria-controls="r-sack"><span class="rn">Sack counter</span><span class="rl">Counts bags on a dock camera against the dispatch note.</span><span class="rt">YOLO11 · ByteTrack</span><i aria-hidden="true"></i></button></h3>
         <div class="rb" id="r-sack"><div><div class="ri"><div class="rs"><video data-v="work/live-sack.mp4" poster="work/sack.webp" muted loop playsinline preload="none" width="1280" height="800" aria-label="Sack counter tracking bags across a line in a generated clip"></video></div><div class="rc"><p class="rcap">Real recording on a generated clip, sped up 5 times.</p><div class="how" data-k="sack"></div><div class="upd" data-repo="sack-detection-and-counting-yolov8" hidden></div><a class="go" href="https://github.com/Nickfuse21/sack-detection-and-counting-yolov8" target="_blank" rel="noopener">View repository <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></div></div></div>
       </article>
@@ -895,6 +895,8 @@ const sb=$$('.swt button');sb.forEach(b=>b.addEventListener('click',()=>{sb.forE
 
 /* live recordings: loaded when near, only the one in front plays */
 const LITE=RM||(navigator.connection&&navigator.connection.saveData);
+/* sharp recordings on wide screens, light ones on phones */
+if(!matchMedia('(min-width:901px)').matches)$$('video[data-v]').forEach(v=>v.dataset.v=v.dataset.v.replace('.mp4','-m.mp4'));
 const vids=$$('video[data-v]'),vseen=new Set();
 const VS=()=>{let best=null;vids.forEach(v=>{if(vseen.has(v)&&!v.closest('.hide')&&v.getBoundingClientRect().top<innerHeight*.62)best=v});
   if(best&&best.closest('.shot')&&!best.classList.contains('on'))best=null;
@@ -905,7 +907,9 @@ else{let vt=0;addEventListener('scroll',()=>{if(!vt&&vseen.size)vt=setTimeout(()
 /* showreel: grows to the full screen as you scroll */
 const reel=$('#reel'),fr=reel.querySelector('.fr'),rv=$('#rv'),wide=matchMedia('(min-width:901px)');let rp=-1,ron=false;
 const RC=[[0,'#ff4a1c'],[1.06,'#20304e'],[3.56,'#d6ccf6'],[6.06,'#ebe6da'],[8.56,'#ffcf3f'],[11.06,'#f1d3c5'],[13.56,'#0a4a3d'],[16.06,'#ff4a1c']];
-const load=()=>{if(rv.src)return;const m=wide.matches?'':'-m';rv.poster='reel'+m+'.jpg';rv.src='reel'+m+'.mp4?v=3'};
+const load=()=>{if(rv.src)return;const m=wide.matches?'':'-m',n=navigator.connection,big=wide.matches&&innerWidth*devicePixelRatio>2100&&!(n&&n.downlink<5);rv.poster='reel'+m+'.jpg';rv.preload='auto';rv.src='reel'+(big?'-hq':m)+'.mp4?v=4'};
+/* the large film steps down to the smaller one if the connection cannot keep up */
+let wt=0;rv.addEventListener('waiting',()=>{clearTimeout(wt);wt=setTimeout(()=>{if(!/-hq/.test(rv.src)||rv.readyState>2)return;const t=rv.currentTime;rv.src='reel.mp4?v=4';rv.currentTime=t;if(ron)rv.play().catch(()=>{})},2500)});rv.addEventListener('playing',()=>clearTimeout(wt));
 if(LITE){new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();load();rv.controls=true}},{rootMargin:'400px'}).observe(fr)}
 else{new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();load()}},{rootMargin:'900px'}).observe(fr);
   new IntersectionObserver(es=>{const r=es[es.length-1].intersectionRatio,was=ron;ron=r>.05;if(ron&&!was){load();if(rv.paused)mplay();if(wide.matches)tint()}

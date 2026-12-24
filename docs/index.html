@@ -918,8 +918,14 @@ const snd=$('#snd');let want=true,near=false,vf=0;try{want=sessionStorage.getIte
 const label=ask=>{snd.textContent=rv.muted?(ask?(FINE?'Click for sound':'Tap for sound'):'Sound on'):'Sound off';snd.setAttribute('aria-pressed',!rv.muted);snd.classList.toggle('ask',!!ask&&rv.muted)};
 const ramp=(to,ms,done)=>{const id=++vf,a=rv.volume,t0=performance.now();const f=t=>{if(id!==vf)return;const k=Math.max(0,Math.min(1,(t-t0)/ms));rv.volume=a+(to-a)*k;k<1?requestAnimationFrame(f):done&&done()};requestAnimationFrame(f)};
 const mplay=()=>rv.play().catch(e=>{if(e.name==='NotAllowedError'&&rv.muted)rv.controls=true});
-const unmute=()=>{rv.volume=0;rv.muted=false;return rv.play().then(()=>{if(!near){hush(!ron);return}label();ramp(1,700)}).catch(()=>{rv.muted=true;label(true);if(ron)mplay()})};
-const hear=()=>{if(near||LITE)return;near=true;if(want&&rv.muted){load();unmute()}};
+/* A browser may accept play() with sound and then pause the film without an error, so ask first, and treat any pause we did not
+   make as a refusal: back to muted and playing, with the button asking for a tap. */
+const allowed=()=>{const u=navigator.userActivation;if(u?u.hasBeenActive:false)return true;try{const c=new (window.AudioContext||window.webkitAudioContext)(),ok=c.state==='running';c.close();return ok}catch{return false}};
+const silent=()=>{++vf;rv.muted=true;label(near&&want);if(ron&&!document.hidden)mplay()};
+const unmute=()=>{rv.volume=0;rv.muted=false;return rv.play().then(()=>{if(!near){hush(!ron);return}if(rv.paused||rv.muted){silent();return}label();ramp(1,700)}).catch(silent)};
+if(!LITE){rv.addEventListener('pause',()=>{if(ron&&!document.hidden&&!rv.controls)silent()});
+  setInterval(()=>{if(ron&&!document.hidden&&!rv.controls&&rv.src&&rv.paused)silent()},800)}
+const hear=()=>{if(near||LITE)return;near=true;if(want&&rv.muted){load();allowed()?unmute():label(true)}};
 const hush=stop=>{near=false;const end=()=>{if(near)return;rv.muted=true;label();if(!ron)rv.pause()};if(rv.muted||stop&&document.hidden){++vf;end()}else ramp(0,350,end)};
 ['pointerup','keydown','click'].forEach(e=>document.addEventListener(e,v=>{if(near&&want&&rv.muted&&!(v.target.closest&&v.target.closest('#snd'))&&(!navigator.userActivation||navigator.userActivation.isActive))unmute()},{capture:true,passive:true}));
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!rv.muted){near=false;++vf;rv.muted=true;rv.pause();label()}else if(!document.hidden&&ron&&!LITE){rv.play().catch(()=>{});const q=fr.getBoundingClientRect();if(Math.min(innerHeight,q.bottom)-Math.max(0,q.top)>q.height*.5)hear()}});

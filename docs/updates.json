@@ -18,6 +18,11 @@
   ],
   "SpecRAG-i": [
     {
+      "date": "2026-12-24T13:32:00+05:30",
+      "title": "Every claim shows the lines behind it",
+      "now": "Under each claim are the exact lines of the 3GPP clause it rests on, highlighted in the passage and ready to copy with the citation."
+    },
+    {
       "date": "2026-12-21T14:20:00+05:30",
       "title": "SpecRAG 2.0: live web app, developer API and editor integration",
       "now": "Engineers watch each answer move through retrieve, gate, generate and verify live, every claim is scored against its 3GPP clause, and editors and agents can query the specs over MCP or a no-LLM search API."
@@ -63,6 +68,13 @@
       "date": "2026-12-21T19:20:00+05:30",
       "title": "Fraud decisions 2.0",
       "now": "Scores card payments in real time and picks approve, review or decline by the money at stake, with reasons for every flag and a console to set what mistakes cost; 42% cheaper than the best fixed threshold on held-out data."
+    }
+  ],
+  "EMPLOYEE-MANAGEMENT-SYSTEM-EMS-": [
+    {
+      "date": "2026-12-24T13:28:00+05:30",
+      "title": "Bring in a whole team from one spreadsheet",
+      "now": "HR uploads a CSV and sees every mistake by line before anything is saved. Then everyone is added at once, with managers linked and a temporary password each."
     }
   ]
 }

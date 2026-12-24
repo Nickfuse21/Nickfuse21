@@ -501,7 +501,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 .board .br{padding:9px 4px;border-bottom:1px solid #161616}
 .board .br:last-child{border-bottom:0}
 .fl{display:flex;gap:2px;flex-wrap:nowrap;overflow:hidden}
-.fl b{display:inline-grid;place-items:center;width:1.05em;height:1.45em;font:600 clamp(11px,1.15vw,16px)/1 var(--mono);background:linear-gradient(180deg,#191919 0 49%,#111 51% 100%);color:#e9e6e0;border-radius:3px;position:relative;flex:none}
+.fl b{contain:layout paint;display:inline-grid;place-items:center;width:1.05em;height:1.45em;font:600 clamp(11px,1.15vw,16px)/1 var(--mono);background:linear-gradient(180deg,#191919 0 49%,#111 51% 100%);color:#e9e6e0;border-radius:3px;position:relative;flex:none}
 .fl b::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#050505}
 .fl b.sp{background:transparent}.fl b.sp::after{display:none}
 .fl.v b{color:var(--ac)}
@@ -533,6 +533,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 .feed h4{font:600 17px/1.35 var(--sans);margin-top:6px}
 .feed p{font-size:14px;color:var(--mu);margin-top:4px;line-height:1.55}
 @media(max-width:900px){.slog .g{grid-template-columns:minmax(0,1fr)}}
+@media(hover:none){.hm .grid i{transition:none;transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){.feed li,.hm .grid i{opacity:1!important;transform:none!important}}
 </style>
 </head>
@@ -1193,7 +1194,7 @@ const mob=matchMedia('(max-width:700px)').matches,w1=mob?20:W1;
 ROWS.forEach(([a,b])=>{bd.insertAdjacentHTML('beforeend',`<div class="br">${cell(a.slice(0,w1),w1,'')}${cell(b,W2,'v')}<div class="c3">${cell('LIVE',W3,'st')}</div></div>`)});
 const tiles=[...bd.querySelectorAll('.fl b')];
 const settle=()=>tiles.forEach(t=>t.textContent=t.dataset.c===' '?'':t.dataset.c);
-if(RM){settle()}else{let run=false;new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting||run)return;run=true;o.disconnect();
+if(RM||!FINE){settle();if(!RM){bd.querySelectorAll('.br').forEach((r,i)=>{r.style.cssText='opacity:0;transform:translateY(8px);transition:opacity .5s ease '+(i*.06)+'s,transform .5s ease '+(i*.06)+'s'});new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();bd.querySelectorAll('.br').forEach(r=>{r.style.opacity=1;r.style.transform='none'})}},{threshold:.2}).observe(bd)}}else{let run=false;new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting||run)return;run=true;o.disconnect();
   const t0=performance.now(),st=tiles.map((t,i)=>{const row=Math.floor(i/(w1+W2+W3));return 120+row*90+(i%(w1+W2+W3))*14+Math.random()*120});let last=0;
   const f=now=>{if(now-last<55){requestAnimationFrame(f);return}last=now;let live=0;const el=now-t0;
     tiles.forEach((t,i)=>{const c=t.dataset.c;if(c===' '){return}if(el>st[i]+420){if(t.textContent!==c)t.textContent=c}else{live++;if(el>st[i]-200)t.textContent=CH[(Math.random()*CH.length)|0]}});

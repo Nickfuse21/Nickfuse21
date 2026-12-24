@@ -489,6 +489,51 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 .upd .ls{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);list-style:none;font-size:12.5px;color:var(--mu)}
 .upd.open .ls{display:grid;gap:6px}
 .upd .ls time{font:500 11px var(--mono);color:#666;margin-right:8px}
+
+/* OCR Pilot departures board */
+.brd .top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.brd h2{font-size:clamp(38px,5vw,76px)}
+.brd .lede{color:var(--mu);max-width:46ch;font-size:16px}
+.board{margin-top:34px;background:#0a0a0a;border:1px solid var(--line);border-radius:22px;padding:clamp(14px,2vw,24px);overflow:hidden;position:relative}
+.board::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 3px,rgba(255,255,255,.012) 3px 4px);pointer-events:none}
+.board .bh,.board .br{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:clamp(10px,2vw,28px);align-items:center}
+.board .bh span:not(:first-child){min-width:4ch}.board .bh{font:500 11px var(--mono);letter-spacing:.12em;color:#666;text-transform:uppercase;padding:0 4px 12px;border-bottom:1px solid #1c1c1c}
+.board .br{padding:9px 4px;border-bottom:1px solid #161616}
+.board .br:last-child{border-bottom:0}
+.fl{display:flex;gap:2px;flex-wrap:nowrap;overflow:hidden}
+.fl b{display:inline-grid;place-items:center;width:1.05em;height:1.45em;font:600 clamp(11px,1.15vw,16px)/1 var(--mono);background:linear-gradient(180deg,#191919 0 49%,#111 51% 100%);color:#e9e6e0;border-radius:3px;position:relative;flex:none}
+.fl b::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#050505}
+.fl b.sp{background:transparent}.fl b.sp::after{display:none}
+.fl.v b{color:var(--ac)}
+.fl.st b{color:#9cbf9a}
+.brd .ft{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;font-size:12px;color:#666}
+@media(max-width:700px){.board .bh,.board .br{grid-template-columns:minmax(0,1fr) auto}.board .c3{display:none}.fl b{font-size:10px;width:1em}}
+/* Shipping log */
+.slog .g{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px);align-items:start}
+.slog h2{font-size:clamp(38px,5vw,76px)}
+.slog .lede{color:var(--mu);font-size:16px;margin-top:16px;max-width:42ch}
+.slog .kn{display:flex;gap:28px;margin-top:26px;flex-wrap:wrap}
+.slog .kn div b{display:block;font:700 clamp(34px,4vw,52px)/1 var(--disp);letter-spacing:-.04em}
+.slog .kn div span{font-size:13px;color:var(--mu)}
+.hm{margin-top:28px}
+.hm .grid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:4px;width:max-content;max-width:100%}
+.hm .grid i{width:clamp(9px,1vw,13px);aspect-ratio:1;border-radius:3px;background:#161616;transform:scale(.3);opacity:0;transition:transform .5s var(--ease),opacity .5s,background .3s}
+.hm.on .grid i{transform:none;opacity:1}
+.hm .grid i[data-l="1"]{background:#4a1e12}.hm .grid i[data-l="2"]{background:#8a2f15}.hm .grid i[data-l="3"]{background:#c93c17}.hm .grid i[data-l="4"]{background:#ff4a1c}
+.hm .lg{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:11px;color:#666;font-family:var(--mono)}
+.hm .lg i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.feed{list-style:none;position:relative;padding-left:22px}
+.feed::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--ac),var(--line) 40%)}
+.feed li{position:relative;padding:0 0 22px;opacity:0;transform:translateX(16px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.feed.on li{opacity:1;transform:none}
+.feed li::before{content:"";position:absolute;left:-21px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--ac)}
+.feed li:first-child::before{background:var(--ac);box-shadow:0 0 0 5px rgba(255,74,28,.15)}
+.feed .m{display:flex;gap:10px;align-items:center;font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+.feed .m em{font-style:normal;color:var(--ink);background:#1b1b1b;border:1px solid #262626;padding:2px 8px;border-radius:99px}
+.feed h4{font:600 17px/1.35 var(--sans);margin-top:6px}
+.feed p{font-size:14px;color:var(--mu);margin-top:4px;line-height:1.55}
+@media(max-width:900px){.slog .g{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.feed li,.hm .grid i{opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body>
@@ -611,7 +656,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
       <div class="body">
         <div class="meta"><span>Flagship product</span><span>Python · ONNX · CPU only</span></div>
         <h3>OCR Pilot</h3>
-        <p>Production OCR for Indian paperwork: Hindi, English and Sanskrit, handwriting, GST, PAN and ID fields, on an ordinary CPU. Exposed as a REST API and an MCP server, with webhooks, batch jobs and exports to JSON, Markdown and Excel.</p>
+        <p>Production OCR for Indian and global paperwork on an ordinary CPU: 18 languages with regional Indian scripts detected automatically, handwriting, invoices and receipts down to each line item, bank statements straight into Tally, QuickBooks and Xero, and passports, visas and licences. REST API, MCP server and a live web console.</p>
         <div class="figs"><div><b>99.7%</b><span>printed English</span></div><div><b>97.8%</b><span>Hindi</span></div><div><b>97.0%</b><span>forms (XFUND)</span></div></div>
         <div class="how" data-k="ocr"></div>
         <div class="upd" data-repo="OCR-PILOT" hidden></div>
@@ -693,6 +738,25 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     </article>
   </div>
 </div></section>
+
+<section class="band brd" id="board"><div class="wrap">
+  <div class="top"><div><div class="kick rv">OCR Pilot · now boarding</div><h2 class="rv">What it reads <em>today.</em></h2></div>
+  <p class="lede rv">The flagship keeps shipping. Every row is a capability that is live in the product, with its score on the project's own test sets.</p></div>
+  <div class="board rv" id="bd" aria-label="OCR Pilot capabilities and scores">
+    <div class="bh"><span>Capability</span><span>Score</span><span class="c3">Status</span></div>
+  </div>
+</div></section>
+
+<section class="band slog" id="log"><div class="wrap"><div class="g">
+  <div>
+    <div class="kick rv">Shipping log</div>
+    <h2 class="rv">Always <em>shipping.</em></h2>
+    <p class="lede rv">Every push across my projects, straight from GitHub. The squares are the last ten weeks; the brighter, the busier.</p>
+    <div class="kn rv"><div><b id="lg0">0</b><span>pushes · 30 days</span></div><div><b id="lg1">0</b><span>projects active</span></div><div><b id="lg2">–</b><span>last push</span></div></div>
+    <div class="hm rv" id="hm"><div class="grid" id="hmg"></div><div class="lg">less <i style="background:#161616"></i><i style="background:#4a1e12"></i><i style="background:#8a2f15"></i><i style="background:#c93c17"></i><i style="background:#ff4a1c"></i> more</div></div>
+  </div>
+  <ol class="feed" id="feed" aria-live="polite"></ol>
+</div></div></section>
 
 <section class="band ems" id="ems"><div class="wrap"><div class="g">
   <div>
@@ -1057,7 +1121,7 @@ const KB=[
  {k:'kalpit current job role now work company doing present uk',a:"At <strong>Kalpit Ltd</strong> (UK · remote · full-time, since Sep 2026) he builds production <strong>LLM and RAG pipelines</strong> for enterprise SaaS, with automated evaluation and deterministic guardrails, plus Dockerised <strong>FastAPI</strong> services that expose LLM and retrieval features over REST.",go:'#experience',l:'Experience'},
  {k:'experience previous infinity assurance before intern history career jobs worked',a:"Before Kalpit he was a Software Engineer (AI & ML) at <strong>Infinity Assurance Solutions</strong>, New Delhi (Mar–Jul 2026), moving from computer-vision intern to full-time. He cut manual document processing by <span class='hl'>~40%</span>, built a pipeline across <strong>15+ vendor formats</strong> at ~90% extraction accuracy, and trained damage-detection models at ~88% accuracy.",go:'#experience',l:'Experience'},
  {k:'skills stack tech technologies tools languages python framework know',a:"Core stack: <strong>Python, SQL, C++, TypeScript</strong> · LLMs, RAG, fine-tuning, agents, evaluation & guardrails · PyTorch, OpenCV, YOLOv8 · <strong>FastAPI, Docker, AWS, Azure</strong>, GitHub Actions · PostgreSQL, MongoDB and vector DBs.",go:'#skills',l:'Toolkit'},
- {k:'ocr pilot flagship hindi sanskrit document invoice accuracy extract read scan',a:"<strong>OCR Pilot</strong> is his flagship: production OCR for Indian paperwork in <strong>Hindi, English and Sanskrit</strong>, including handwriting and GST/PAN fields, on an ordinary CPU. <span class='hl'>99.7%</span> on printed English, 97.8% Hindi, 97.0% on forms, exposed as a REST API and an MCP server.",go:'#demo',l:'Try the demo'},
+ {k:'ocr pilot flagship hindi sanskrit document invoice accuracy extract read scan',a:"<strong>OCR Pilot</strong> is his flagship: production OCR on an ordinary CPU in <strong>18 languages</strong>, detecting regional Indian scripts automatically. It reads handwriting, invoice and receipt line items, bank statements straight into Tally, QuickBooks and Xero, and passports, visas and licences. <span class='hl'>99.7%</span> printed English, 97.8% Hindi, ~99% on invoice and receipt items. REST API, MCP server and a web console.",go:'#demo',l:'Try the demo'},
  {k:'aws cloud cost bill cheap optimise optimize deploy deployment devops saving 70',a:"He deploys on <strong>AWS</strong> with Docker and GitHub Actions, then tunes the bill. On one business deployment he brought the monthly AWS bill down by <span class='hl'>about 70%</span> without changing what users got: right-sizing to Graviton, scale-to-zero, caching LLM calls, Spot for batch jobs and storage lifecycle rules.",go:'#deploy',l:'Deploy & cost'},
  {k:'research paper publish published publication crop uncertainty atlantis journal doi',a:"Published: <strong>“Hybrid Uncertainty Aware Model for Precision Crop Recommendation System Using Machine Learning”</strong>, a book chapter in Atlantis Press COMPUTATIA-26 (2026). The model says how confident it is, not just what it predicts.",go:'#research',l:'Research'},
  {k:'ems employee management hr leave people',a:"<strong>EMS</strong> is a full-stack Employee Management System (React + TS, Node, MongoDB): role-based access for 3 roles, leave counted in working days and routed to the right manager, an audit trail, helpdesk and <strong>119 API tests</strong> in CI.",go:'#ems',l:'EMS spotlight'},
@@ -1103,9 +1167,9 @@ const strips=$$('.upd[data-repo]');
 const ago=d=>{const s=(Date.now()-new Date(d))/1000;if(s<3600)return Math.max(1,Math.round(s/60))+'m ago';if(s<86400)return Math.round(s/3600)+'h ago';if(s<86400*30)return Math.round(s/86400)+'d ago';return new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const clean=m=>{m=m.split('\n')[0].replace(/^(feat|fix|chore|docs|refactor|perf|style|test|build|ci)(\([^)]*\))?!?:\s*/i,'');return m.charAt(0).toUpperCase()+m.slice(1)};
-const live=async repo=>{const ck='upd:'+repo,c=JSON.parse(localStorage.getItem(ck)||'null');if(c&&Date.now()-c.t<30*60e3)return c.v;
-  const r=await fetch(`https://api.github.com/repos/Nickfuse21/${repo}/commits?per_page=4`,{headers:{Accept:'application/vnd.github+json'}});if(!r.ok)throw 0;
-  const j=await r.json();const v=j.filter(x=>!/^merge/i.test(x.commit.message)).slice(0,3).map(x=>({date:x.commit.author.date,title:clean(x.commit.message)}));localStorage.setItem(ck,JSON.stringify({t:Date.now(),v}));return v};
+const live=async repo=>{const ck='upd2:'+repo,c=JSON.parse(localStorage.getItem(ck)||'null');if(c&&Date.now()-c.t<30*60e3)return c.v;
+  const r=await fetch(`https://api.github.com/repos/Nickfuse21/${repo}/commits?per_page=30`,{headers:{Accept:'application/vnd.github+json'}});if(!r.ok)throw 0;
+  const j=await r.json();const v=j.filter(x=>!/^merge/i.test(x.commit.message)).slice(0,30).map(x=>({date:x.commit.author.date,title:clean(x.commit.message)}));localStorage.setItem(ck,JSON.stringify({t:Date.now(),v}));return v};
 const type=(el,txt,done)=>{if(RM){el.textContent=txt;done();return}let i=0;const c=document.createElement('span');c.className='cur';const st=()=>{i+=2;el.textContent=txt.slice(0,i);el.appendChild(c);if(i<txt.length)setTimeout(st,16);else{setTimeout(()=>c.remove(),900);done()}};st()};
 const show=(el,list)=>{if(!list||!list.length)return;const [u,...rest]=list;el.hidden=false;
   el.innerHTML=`<div class="h"><i></i>Latest update<span class="ago">${esc(ago(u.date))}</span></div><div class="t"></div>${u.now?`<div class="n"><b>What it does now:</b> ${esc(u.now)}</div>`:'<div class="n"></div>'}${rest.length?`<ul class="ls">${rest.map(r=>`<li><time>${esc(ago(r.date))}</time>${esc(r.title)}</li>`).join('')}</ul>`:''}`;
@@ -1113,9 +1177,51 @@ const show=(el,list)=>{if(!list||!list.length)return;const [u,...rest]=list;el.h
   const go=()=>{el.classList.add('on');type(el.querySelector('.t'),u.title,()=>el.classList.add('done'))};
   if(RM){go();return}new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();setTimeout(go,150)}},{threshold:.4}).observe(el)};
 fetch('updates.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(cur=>{
-  strips.forEach(el=>{const repo=el.dataset.repo,c=(cur[repo]||[]).slice().sort((a,b)=>new Date(b.date)-new Date(a.date));
-    live(repo).catch(()=>[]).then(lv=>{const merged=c.concat((lv||[]).filter(l=>!c.some(x=>Math.abs(new Date(x.date)-new Date(l.date))<36e5*12)));
-      merged.sort((a,b)=>new Date(b.date)-new Date(a.date));show(el,merged.slice(0,3))})})});
+  Promise.all(strips.map(el=>{const repo=el.dataset.repo,c=(cur[repo]||[]).slice().sort((a,b)=>new Date(b.date)-new Date(a.date));
+    return live(repo).catch(()=>[]).then(lv=>{lv=lv||[];const merged=c.concat(lv.filter(l=>!c.some(x=>Math.abs(new Date(x.date)-new Date(l.date))<36e5*12)));
+      merged.sort((a,b)=>new Date(b.date)-new Date(a.date));show(el,merged.slice(0,3));return {repo,notes:c,commits:lv}})}))
+  .then(all=>{window.NPS_LOG=all;dispatchEvent(new CustomEvent('npslog',{detail:all}))});});
+}
+
+
+/* OCR Pilot departures board */
+{
+const ROWS=[['Printed English','99.7%'],['Hindi print','97.8%'],['Invoice line items','99.9%'],['Receipt line items','99.0%'],['Statements to Tally','100%'],['Passport & visa MRZ','99.2%'],['GST e-invoice QR','95.6%'],['Tick boxes on forms','95.0%'],['US driver licences','92.1%'],['Handwritten answers','90.9%'],['Regional scripts','AUTO']];
+const bd=$('#bd'),W1=26,W2=6,W3=7,CH=' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.%-';
+const cell=(txt,w,cls)=>`<div class="fl ${cls}">${Array.from({length:w},(_,i)=>`<b class="${(txt[i]||' ')===' '?'sp':''}" data-c="${(txt[i]||' ').toUpperCase()}"> </b>`).join('')}</div>`;
+const mob=matchMedia('(max-width:700px)').matches,w1=mob?20:W1;
+ROWS.forEach(([a,b])=>{bd.insertAdjacentHTML('beforeend',`<div class="br">${cell(a.slice(0,w1),w1,'')}${cell(b,W2,'v')}<div class="c3">${cell('LIVE',W3,'st')}</div></div>`)});
+const tiles=[...bd.querySelectorAll('.fl b')];
+const settle=()=>tiles.forEach(t=>t.textContent=t.dataset.c===' '?'':t.dataset.c);
+if(RM){settle()}else{let run=false;new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting||run)return;run=true;o.disconnect();
+  const t0=performance.now(),st=tiles.map((t,i)=>{const row=Math.floor(i/(w1+W2+W3));return 120+row*90+(i%(w1+W2+W3))*14+Math.random()*120});let last=0;
+  const f=now=>{if(now-last<55){requestAnimationFrame(f);return}last=now;let live=0;const el=now-t0;
+    tiles.forEach((t,i)=>{const c=t.dataset.c;if(c===' '){return}if(el>st[i]+420){if(t.textContent!==c)t.textContent=c}else{live++;if(el>st[i]-200)t.textContent=CH[(Math.random()*CH.length)|0]}});
+    if(live)requestAnimationFrame(f)};requestAnimationFrame(f)},{threshold:.25}).observe(bd)}
+bd.insertAdjacentHTML('afterend','<div class="ft"><span>Scores are measured on OCR Pilot\'s own benchmark sets, mostly generated documents under scan and phone-photo conditions.</span><span>Updated Dec 2026</span></div>');
+}
+/* Shipping log: heatmap + newest pushes across projects */
+{
+const NAME={'OCR-PILOT':'OCR Pilot','SpecRAG-i':'SpecRAG','autonomous-retail-loss-prevention-intelligence-platform':'Retail loss prevention','autonomous-ai-ops-manager':'AI ops manager','SanskritRAG':'SanskritRAG','sack-detection-and-counting-yolov8':'Sack counter','multilabel-image-classification-pytorch':'Catalog tagger','cost-sensitive-fraud-detection':'Fraud decisions','EMPLOYEE-MANAGEMENT-SYSTEM-EMS-':'EMS','ProcureForge-AI':'ProcureForge'};
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ago=d=>{const s=(Date.now()-new Date(d))/1000;if(s<3600)return Math.max(1,Math.round(s/60))+'m ago';if(s<86400)return Math.round(s/3600)+'h ago';return Math.round(s/86400)+'d ago'};
+const day=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x.getTime()};
+const draw=all=>{const ev=[];all.forEach(({repo,notes,commits})=>{(commits||[]).forEach(c=>ev.push({repo,date:c.date,title:c.title}));(notes||[]).forEach(n=>ev.push({repo,date:n.date,title:n.title,now:n.now,note:1}))});
+  if(!ev.length)return;
+  // heatmap: 10 weeks ending today
+  const today=day(Date.now()),start=today-(69-((new Date(today).getDay()+6)%7))*864e5,cnt={};
+  ev.forEach(e=>{const k=day(e.date);if(k>=start)cnt[k]=(cnt[k]||0)+1});
+  const g=$('#hmg');let h='';for(let k=start;k<=today;k+=864e5){const n=cnt[day(k)]||0;const l=n==0?0:n<2?1:n<4?2:n<7?3:4;h+=`<i data-l="${l}" title="${new Date(k).toDateString()}: ${n} push${n==1?'':'es'}"></i>`}g.innerHTML=h;
+  [...g.children].forEach((x,i)=>x.style.transitionDelay=(i*.008)+'s');
+  // counters
+  const m30=ev.filter(e=>Date.now()-new Date(e.date)<30*864e5);const ac=new Set(m30.map(e=>e.repo)).size;const newest=ev.reduce((a,b)=>new Date(a.date)>new Date(b.date)?a:b);
+  const cnt2=(el,n)=>{if(RM){el.textContent=n;return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1200);el.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+  // feed: newest 6, a curated note wins over a commit from the same repo within 12h
+  const seen=[];const feed=ev.sort((a,b)=>(b.note||0)-(a.note||0)).filter(e=>{if(seen.some(s=>s.repo===e.repo&&Math.abs(new Date(s.date)-new Date(e.date))<432e5))return false;seen.push(e);return true}).sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,6);
+  $('#feed').innerHTML=feed.map((e,i)=>`<li style="transition-delay:${i*.09}s"><div class="m"><em>${esc(NAME[e.repo]||e.repo)}</em>${esc(ago(e.date))}</div><h4>${esc(e.title)}</h4>${e.now?`<p>${esc(e.now)}</p>`:''}</li>`).join('');
+  const go=()=>{$('#hm').classList.add('on');$('#feed').classList.add('on');cnt2($('#lg0'),m30.length);cnt2($('#lg1'),ac);$('#lg2').textContent=ago(newest.date)};
+  if(RM)go();else new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();go()}},{threshold:.2}).observe($('#log'))};
+if(window.NPS_LOG)draw(window.NPS_LOG);else addEventListener('npslog',e=>draw(e.detail),{once:true});
 }
 
 }

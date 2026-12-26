@@ -1,19 +1,19 @@
 {
   "OCR-PILOT": [
     {
-      "date": "2026-12-22T16:33:00+05:30",
-      "title": "Supplier invoices straight into Tally, QuickBooks and Xero",
-      "now": "An invoice, or a month of them, comes out as purchase bills ready to import, line by line with tax, and only when each bill adds up to its printed total."
+      "date": "2026-12-25T22:29:00+05:30",
+      "title": "Dot-matrix receipts and very large scans read whole",
+      "now": "Letters printed as dots are read as letters and 600 dpi scans are brought down cleanly first: on one real dot-matrix receipt, words found went from 50% to 93%."
     },
     {
-      "date": "2026-12-22T12:23:00+05:30",
-      "title": "Handwritten Hindi answer sheets read far better from phone photos",
-      "now": "Words are cut close to their own ink, stray strokes from the lines above and below are ignored, and small words are enlarged before reading: Hindi pages 64% to 77% of characters right, phone photos 53% to 70-75%."
+      "date": "2026-12-25T16:38:00+05:30",
+      "title": "Real till receipts become expenses for Tally, QuickBooks and Xero",
+      "now": "The total is proved by the receipt's own numbers, such as cash given minus change. On 150 real receipts it had not seen, the total was right on 95% and the shop name on 83%; what cannot be proved is refused."
     },
     {
-      "date": "2026-12-22T00:30:00+05:30",
-      "title": "Handwritten exam answer sheets in English and Hindi",
-      "now": "Blue pen, ruled answer books, tilted phone photos and reading order are handled: English pages 91% (were about 51%), pages mixing Hindi and English 82%."
+      "date": "2026-12-24T17:00:00+05:30",
+      "title": "Regional Indian pages read without choosing a language",
+      "now": "The page's own lines decide the script, from Bengali and Gujarati to Tamil and Malayalam: on 108 real samples it had not seen, words found rose from 40% to 62%."
     }
   ],
   "SpecRAG-i": [

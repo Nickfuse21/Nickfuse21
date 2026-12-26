@@ -278,6 +278,7 @@ footer{position:relative;z-index:1;display:flex;justify-content:space-between;ga
 @keyframes capin{from{opacity:0;filter:blur(4px)}to{opacity:1;filter:none}}
 .go{text-decoration:none;align-self:flex-start;min-height:44px;display:inline-flex;align-items:center;gap:8px;font-weight:600}
 .go svg{transition:transform .35s var(--ease)}
+.gos{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}.gos .go{align-self:center}.gos .btn{display:inline-flex;align-items:center;gap:8px}
 .go:hover svg{transform:translate(4px,-4px)}
 .case .how{margin-top:4px;padding-top:12px}
 .case .how .st button i{color:var(--mu)}
@@ -659,13 +660,13 @@ footer{position:relative;z-index:1;display:flex;justify-content:space-between;ga
     </article>
     <article class="case c-ocr" id="ocr" data-c="vision llm">
       <div class="ct">
-        <p class="cm">Document AI · private beta</p>
+        <p class="cm">Document AI · live</p>
         <h3>OCR Pilot</h3>
         <p class="cl">Reads Indian and global paperwork on an ordinary CPU, then hands over data you can use: line items, ledger entries, checked IDs.</p>
         <div class="figs"><div><b>99.7%</b><span>printed English</span></div><div><b>97.8%</b><span>printed Hindi</span></div><div><b>97.0%</b><span>real scanned forms, 7 languages</span></div></div>
         <div class="how" data-k="ocr"></div>
         <div class="upd" data-repo="OCR-PILOT" hidden></div>
-        <a class="go" href="#demo" data-tp="docs">Try the walk-through <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        <div class="gos"><a class="btn p" href="https://ocrpilot-pink.vercel.app/" target="_blank" rel="noopener">Try it live <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><a class="go" href="#demo" data-tp="docs">See the walk-through <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
       </div>
       <div class="cs"><div class="shot" role="button" tabindex="0" aria-label="Open OCR Pilot screenshot larger"><video class="on" data-v="work/live-ocr.mp4" poster="work/ocr-statement.webp" muted loop playsinline preload="none" width="1280" height="800" aria-label="Recording of OCR Pilot reading a sample bank statement"></video><img src="work/ocr-statement.webp" width="1600" height="1000" alt="OCR Pilot turning a sample bank statement into transactions, with exports for Tally, QuickBooks and Xero" loading="lazy" decoding="async"><img src="work/ocr-hindi.webp" width="1600" height="1000" alt="OCR Pilot reading a sample printed Hindi notice line by line" loading="lazy" decoding="async"><img src="work/ocr-fields.webp" width="1600" height="1000" alt="OCR Pilot listing the checked fields of a sample US invoice" loading="lazy" decoding="async"><img src="work/ocr-redact.webp" width="1600" height="1000" alt="OCR Pilot blacking out the number on a sample passport" loading="lazy" decoding="async"></div><div class="stabs" role="group" aria-label="Screens"><button type="button" class="lv" aria-pressed="true">Live</button><button type="button" aria-pressed="false">Bank statement</button><button type="button" aria-pressed="false">Hindi notice</button><button type="button" aria-pressed="false">Invoice fields</button><button type="button" aria-pressed="false">Safe to share</button></div></div>
     </article>
@@ -764,7 +765,7 @@ footer{position:relative;z-index:1;display:flex;justify-content:space-between;ga
   <div class="tp" id="tp-docs" hidden>
   <div class="tabs" id="tabs"></div>
   <div class="demo"><div class="doc" id="doc"></div><div class="json" id="json" aria-live="polite"></div></div>
-  <button class="btn p" id="scan" style="margin-top:24px">Scan document</button>
+  <div class="gos" style="margin-top:24px"><button class="btn p" id="scan">Scan document</button><a class="go" href="https://ocrpilot-pink.vercel.app/" target="_blank" rel="noopener">Read your own document in the live app <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
   <details class="bdt" id="board"><summary>See every document type and its score</summary><p>Scores from OCR Pilot's own test sets.</p>
   <div class="board t-green" id="bd" aria-label="OCR Pilot capabilities and scores"><div class="bh"><span>Document</span><span>Score</span><span class="c3">Status</span></div></div>
   </details></div>
@@ -1046,7 +1047,7 @@ const KB=[
  {k:'evaluation eval evaluate metrics metric cer wer omission insertion error qa hallucination hallucinations quality test testing monitor monitoring grafana posthog cloudflare mcp claude',a:"Next to building, he took on LLM evaluation at Kalpit: hallucination checks, <strong>CER, WER, omissions and insertions</strong>, and tracing which step of a pipeline caused an error, so the data science team knows what to fix. Then <strong>Grafana, PostHog and Cloudflare</strong> show health and traffic once it is live.",go:'#experience',l:'Career'},
  {k:'experience previous infinity assurance before intern history career jobs worked',a:"Before Kalpit he was a Software Engineer (AI & ML) at <strong>Infinity Assurance Solutions</strong>, New Delhi (Mar–Jul 2026), moving from computer-vision intern to full-time. He cut manual document processing by <span class='hl'>~40%</span>, built a pipeline across <strong>15+ vendor formats</strong> at ~90% extraction accuracy, and trained damage-detection models at ~88% accuracy.",go:'#experience',l:'Experience'},
  {k:'skills stack tech technologies tools languages python framework know',a:"Machine learning with <strong>PyTorch, scikit-learn and LightGBM</strong>. LLMs, RAG, MCP, fine-tuning, agents and evaluation. Computer vision with OpenCV and YOLO. <strong>Python, SQL, C++, TypeScript, FastAPI</strong>. Runs on <strong>AWS, Azure, Docker</strong>, watched with Grafana and PostHog.",go:'#skills',l:'Toolkit'},
- {k:'ocr pilot flagship hindi sanskrit document invoice accuracy extract read scan',a:"<strong>OCR Pilot</strong> is his document AI product: production OCR on an ordinary CPU in <strong>18 languages</strong>, detecting regional Indian scripts automatically. It reads handwriting, invoice and receipt line items, bank statements straight into Tally, QuickBooks and Xero, and passports, visas and licences. <span class='hl'>99.7%</span> printed English, 97.8% Hindi, ~99% on invoice and receipt items. REST API, MCP server and a web console.",go:'#demo',l:'Try the demo'},
+ {k:'ocr pilot flagship hindi sanskrit document invoice accuracy extract read scan',a:"<strong>OCR Pilot</strong> is his document AI product: production OCR on an ordinary CPU in <strong>18 languages</strong>, detecting regional Indian scripts automatically. It reads handwriting, invoice and receipt line items, bank statements straight into Tally, QuickBooks and Xero, turns till receipts into expenses, and reads passports, visas and licences. <span class='hl'>99.7%</span> printed English, 97.8% Hindi, ~99% on invoice and receipt items. REST API, MCP server and a web console. <a href='https://ocrpilot-pink.vercel.app/' target='_blank' rel='noopener'>Try it live</a>.",go:'#demo',l:'Try the demo'},
  {k:'aws cloud cost bill cheap optimise optimize deploy deployment devops saving 70',a:"He deploys on <strong>AWS</strong> with Docker and GitHub Actions, then tunes the bill. On one business deployment he brought the monthly AWS bill down by <span class='hl'>about 70%</span> without changing what users got: right-sizing to Graviton, scale-to-zero, caching LLM calls, Spot for batch jobs and storage lifecycle rules.",go:'#deploy',l:'Deploy & cost'},
  {k:'research paper publish published publication crop uncertainty atlantis journal doi',a:"Published: <strong>“Hybrid Uncertainty Aware Model for Precision Crop Recommendation System Using Machine Learning”</strong>, a book chapter in Atlantis Press COMPUTATIA-26 (2026). The model says how confident it is, not just what it predicts.",go:'#research',l:'Research'},
  {k:'ems employee management hr leave people',a:"<strong>EMS</strong> is a full-stack Employee Management System (React + TS, Node, MongoDB): role-based access for 3 roles, leave counted in working days and routed to the right manager, an audit trail, helpdesk and <strong>119 API tests</strong> in CI.",go:'#ems',l:'EMS spotlight'},
@@ -1128,7 +1129,7 @@ if(FINE){pv=document.createElement('div');pv.id='pv';pv.setAttribute('aria-hidde
     h.addEventListener('pointerleave',()=>{pv.classList.remove('on');pvv.pause()})})}}
 /* OCR Pilot departures board */
 {
-const ROWS=[['Printed English','99.7%'],['Printed Hindi','97.8%'],['Real scanned forms','97.0%'],['English handwriting','94.3%'],['Hindi handwriting','88.7%'],['Invoice line items','98.5%'],['Receipt line items','99.0%'],['Statements, scans','100%'],['Statements, photos','89.5%'],['Passport & visa MRZ','97.7%'],['GST e-invoice QR','95.2%'],['US licence barcode','92.1%'],['Regional scripts','AUTO']];
+const ROWS=[['Printed English','99.7%'],['Printed Hindi','97.8%'],['Real scanned forms','97.0%'],['English handwriting','95.2%'],['Hindi handwriting','88.7%'],['Invoice line items','98.5%'],['European invoices','99.2%'],['Receipt line items','99.0%'],['Real receipt totals','95%'],['Statements, scans','100%'],['Statements, photos','89.5%'],['Passport & visa MRZ','97.7%'],['GST e-invoice QR','95.2%'],['US licence barcode','92.1%'],['Regional scripts','AUTO']];
 const bd=$('#bd'),W1=26,W2=6,W3=7,CH=' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.%-';
 const cell=(txt,w,cls)=>`<div class="fl ${cls}">${Array.from({length:w},(_,i)=>`<b class="${(txt[i]||' ')===' '?'sp':''}" data-c="${(txt[i]||' ').toUpperCase()}"> </b>`).join('')}</div>`;
 const mob=matchMedia('(max-width:700px)').matches,w1=mob?20:W1;
@@ -1140,7 +1141,7 @@ if(RM||!FINE){settle();if(!RM){bd.querySelectorAll('.br').forEach((r,i)=>{r.styl
   const f=now=>{if(now-last<55){requestAnimationFrame(f);return}last=now;let live=0;const el=now-t0;
     tiles.forEach((t,i)=>{const c=t.dataset.c;if(c===' '){return}if(el>st[i]+420){if(t.textContent!==c)t.textContent=c}else{live++;if(el>st[i]-200)t.textContent=CH[(Math.random()*CH.length)|0]}});
     if(live)requestAnimationFrame(f)};requestAnimationFrame(f)},{threshold:.25}).observe(bd)}
-bd.insertAdjacentHTML('afterend','<p class="bft">Forms and handwriting are real public samples; the other rows are generated documents under scan and photo conditions. On random real documents it found 96% of words on receipts, 86% on forms and 62% in regional scripts.</p>');
+bd.insertAdjacentHTML('afterend','<p class="bft">Forms, handwriting and receipt totals are real public samples; the other rows are generated documents under scan and photo conditions. On random real documents it found 96% of words on receipts, 86% on forms and 62% in regional scripts. Handwritten Hindi needs the full install; the public site reads the rest.</p>');
 }
 /* Shipping log: heatmap + newest pushes across projects */
 {

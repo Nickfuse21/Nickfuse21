@@ -54,12 +54,22 @@
   ],
   "SanskritRAG": [
     {
+      "date": "2026-12-26T13:40:00+05:30",
+      "title": "One bad file no longer blocks the library",
+      "now": "Damaged, locked or non-Unicode files are refused with a clear reason while everything else stays searchable, and documents can be removed from the app or the API."
+    },
+    {
       "date": "2026-12-21T09:40:00Z",
       "title": "2.0: reads broken Devanagari PDFs, search in any script",
       "now": "Answers questions about Sanskrit texts in Sanskrit, Hindi, English or IAST, citing the page for every sentence; OCR fixes PDFs whose text layer garbles Devanagari."
     }
   ],
   "sack-detection-and-counting-yolov8": [
+    {
+      "date": "2026-12-26T13:45:00+05:30",
+      "title": "Dropped cameras reconnect and the count goes on",
+      "now": "When a dock camera or the network drops, counting resumes by itself, and the report lists the time nobody was watching so a short load is not blamed on the loader."
+    },
     {
       "date": "2026-12-21T09:40:00+05:30",
       "title": "Sack counter 2.0",

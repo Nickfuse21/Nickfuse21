@@ -1,6 +1,11 @@
 {
   "OCR-PILOT": [
     {
+      "date": "2026-12-26T16:43:00+05:30",
+      "title": "Filled-in forms, read label by label",
+      "now": "Each label on a form is matched with its answer, whether it sits beside it, under it or typed off the line. On 150 real forms it had not seen, it found 58% of the answers on US forms, up from 22%, and 52% on European ones, up from 10%. Answers it is unsure of are marked for review."
+    },
+    {
       "date": "2026-12-26T11:20:00+05:30",
       "title": "Receipt tax proven, and US-style dates read",
       "now": "The tax on a receipt is now the amount that makes the total, not its rate or tax number. On 150 real receipts it had not seen, 135 went into the books with the right total and date, up from 113. Dates like \"Mar 24, 2018\" are read on every document."
@@ -9,11 +14,6 @@
       "date": "2026-12-26T10:28:00+05:30",
       "title": "Retrained for real Indian print and handwritten Hindi",
       "now": "On real samples it had not seen, words found in print from 13 Indian languages rose from 76% to 84%, and handwritten Hindi words from real answer sheets read exactly right rose from 27% to 88%. It runs in the live app; messy cursive is not measured yet."
-    },
-    {
-      "date": "2026-12-25T22:29:00+05:30",
-      "title": "Dot-matrix receipts and very large scans read whole",
-      "now": "Letters printed as dots are read as letters and 600 dpi scans are brought down cleanly first: on one real dot-matrix receipt, words found went from 50% to 93%."
     }
   ],
   "SpecRAG-i": [

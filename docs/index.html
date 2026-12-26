@@ -1129,7 +1129,7 @@ if(FINE){pv=document.createElement('div');pv.id='pv';pv.setAttribute('aria-hidde
     h.addEventListener('pointerleave',()=>{pv.classList.remove('on');pvv.pause()})})}}
 /* OCR Pilot departures board */
 {
-const ROWS=[['Printed English','99.7%'],['Printed Hindi','98.8%'],['Real scanned forms','97.0%'],['English handwriting','95.2%'],['Hindi handwriting','82.6%'],['Hindi answer sheets','88.2%'],['Invoice line items','98.5%'],['European invoices','99.2%'],['Receipt line items','99.0%'],['Real receipt totals','95%'],['Statements, scans','100%'],['Statements, photos','89.5%'],['Passport & visa MRZ','97.7%'],['GST e-invoice QR','95.2%'],['US licence barcode','92.1%'],['Regional scripts','AUTO']];
+const ROWS=[['Printed English','99.7%'],['Printed Hindi','98.8%'],['Real scanned forms','97.0%'],['English handwriting','95.2%'],['Hindi handwriting','82.6%'],['Hindi answer sheets','88.2%'],['Invoice line items','98.5%'],['European invoices','99.2%'],['Receipt line items','99.0%'],['Real receipt totals','97%'],['Statements, scans','100%'],['Statements, photos','89.5%'],['Passport & visa MRZ','97.7%'],['GST e-invoice QR','95.2%'],['US licence barcode','92.1%'],['Regional scripts','AUTO']];
 const bd=$('#bd'),W1=26,W2=6,W3=7,CH=' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.%-';
 const cell=(txt,w,cls)=>`<div class="fl ${cls}">${Array.from({length:w},(_,i)=>`<b class="${(txt[i]||' ')===' '?'sp':''}" data-c="${(txt[i]||' ').toUpperCase()}"> </b>`).join('')}</div>`;
 const mob=matchMedia('(max-width:700px)').matches,w1=mob?20:W1;

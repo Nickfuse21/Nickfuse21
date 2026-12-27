@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".github/scripts/live.py", ".github/scripts/glyphs.json", "docs/updates.json", ".github/workflows/stats.yml"]
+    paths: [".github/scripts/graph.py", ".github/scripts/glyphs.json", "docs/updates.json", ".github/workflows/stats.yml"]
 
 permissions:
   contents: write
@@ -21,16 +21,15 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: Render the live strip
+      - name: Draw the graph
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          LOGIN: ${{ github.repository_owner }}
-        run: python3 .github/scripts/live.py
+        run: python3 .github/scripts/graph.py
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/p/live.svg assets/p/live-m.svg
+          git add assets/graph
           if ! git diff --cached --quiet; then
             git commit -q -m "Update live stats"
             for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 3; done

@@ -29,7 +29,7 @@ THEME = {
     "light": dict(bg="#ffffff", ink="#1f2328", mute="#59636e", line="#d1d9e0", soft="#eff2f5", link="#0969da", lane=["#1a7f37", "#0969da", "#8250df", "#9a6700"], bad="#cf222e", tint=.1, rest=.34),
 }
 TOP = {False: (28, 19, 27), True: (26, 17, 25)}  # the first two rows are set larger: title, text, line height
-INTRO = ("AI/ML engineer. I build models and put them to work in production.", ["Computer vision,", "LLMs and retrieval,", "forecasting and decisions."], "Take the train, or click any row to open it.")
+INTRO = ("AI/ML engineer. I build products with AI and run them in production.", [("LLM apps and AI tools,", 2), ("forecasting and decisions,", 3), ("computer vision.", 1)], "Take the train, or click any row to open it.")
 BRANCH = ["career", "vision", "language", "decisions"]
 GAP, LOOP, DASH = 260, 4.4, 38  # px between trains, seconds to cover that, train length
 CARS = "11 2.5 11 2.5 11"
@@ -520,20 +520,20 @@ def intro(m, theme):
     t, (big, parts, small) = p.t, INTRO
     size, step, z, zs = (30, 37, 18, 27) if m else (38, 47, 21, 31)
     y, o = size, ""
-    for l in wrap(big, size, W if m else 640, "6"):
+    for l in wrap(big, size, W if m else 740, "6"):
         o += p.text(0, y, l, size, t["ink"], "6")
         y += step
     x, y = 0, y - step + zs + (10 if m else 12)
-    for i, s in enumerate(parts):
+    for i, (s, lane) in enumerate(parts):
         w = width(s, z, "6")
         if x and x + w > W:
             x, y = 0, y + zs
         k = p.key({0: "opacity:0", 6: "opacity:1", 30: "opacity:1", 38: "opacity:0", 100: "opacity:0"}, 7.5, i * 2.5 - 8.5, "ease-in-out")
-        o += p.text(x, y, s, z, t["mute"], "6") + f'<g class="{k}">' + p.text(x, y, s, z, t["lane"][i + 1], "6") + "</g>"
+        o += p.text(x, y, s, z, t["mute"], "6") + f'<g class="{k}">' + p.text(x, y, s, z, t["lane"][lane], "6") + "</g>"
         x += w + z * .3
     y += zs
     o += p.text(0, y, small, z - 3, t["mute"])
-    p.save(name("intro", m, theme), W, y + 26, o, " ".join([big, *parts, small]))
+    p.save(name("intro", m, theme), W, y + 26, o, " ".join([big, *(s for s, _ in parts), small]))
 
 
 # The ride ---------------------------------------------------------------------

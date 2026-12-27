@@ -9,10 +9,17 @@ carry its own link; the rows line up into one graph, and so do the pulses in it.
 
 The top row (last thing shipped, a year of contributions) needs GITHUB_TOKEN and
 is left alone without it. Actions runs this every day.
+
+    python .github/scripts/graph.py --pin COMMIT
+
+points the README at the pictures of that commit. Pictures under a fixed address
+stay in browser and GitHub caches for minutes; a new address shows at once.
 """
 import json
 import math
 import os
+import re
+import sys
 import urllib.request
 from datetime import datetime
 from html import escape
@@ -743,7 +750,16 @@ def contributions(login, token):
     return [sum(d["contributionCount"] for d in w["contributionDays"]) for w in c["weeks"]], c["totalContributions"]
 
 
+def pin(commit):
+    page = ROOT / "README.md"
+    text = page.read_text(encoding="utf-8")
+    base = f"https://raw.githubusercontent.com/Nickfuse21/Nickfuse21/{commit}/assets/graph/"
+    page.write_text(re.sub(r'(?<=")(?:https://raw\.githubusercontent\.com/Nickfuse21/Nickfuse21/\w+/)?assets/graph/', base, text), encoding="utf-8")
+
+
 def main():
+    if sys.argv[1:2] == ["--pin"]:
+        return pin(sys.argv[2])
     token = os.environ.get("GITHUB_TOKEN")
     year = contributions("Nickfuse21", token) if token else None
     for m in (False, True):

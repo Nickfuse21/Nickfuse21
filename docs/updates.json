@@ -78,12 +78,22 @@
   ],
   "multilabel-image-classification-pytorch": [
     {
+      "date": "2026-12-27T13:35:00+05:30",
+      "title": "Tags a whole Shopify catalog from its product export",
+      "now": "One command reads a store's product CSV, tags each photo and writes a file ready to import, keeping the tags already there. Doubtful tags, and tags the photo contradicts, go to a short list for a person."
+    },
+    {
       "date": "2026-12-21T18:55:00+05:30",
       "title": "Catalog tagger 2.0",
       "now": "Tags product photos and only auto-fills the tags it is at least 95% sure of, tags new attributes from a written description, and audits a catalog's labels for contradictions before you train on them."
     }
   ],
   "cost-sensitive-fraud-detection": [
+    {
+      "date": "2026-12-27T13:25:00+05:30",
+      "title": "Block a stolen card before the model learns about it",
+      "now": "Fraud teams can write rules by card, merchant, amount or payments per hour, try them on past decisions, and switch them on for the next payment. Card history now survives a restart, so a deploy no longer blinds the scoring."
+    },
     {
       "date": "2026-12-21T19:20:00+05:30",
       "title": "Fraud decisions 2.0",

@@ -42,11 +42,16 @@ ROWS = [
     ("retail", 3, [1], "Retail Loss Prevention", "", "Ranks store alerts by the money at risk, after checking the camera against the till.", "See the code", 152),
     ("fraud", 3, [], "Fraud Decisions", "", "Weighs the chance of fraud against what each action costs, then picks the cheapest safe one.", "See the code", 152),
     ("ops", 3, [], "Ops Manager", "", "Forecasts demand for each product, spots when stock will run short and recommends one move.", "See the code", 152),
-    ("sanskrit", 2, [], "SanskritRAG", "", "Answers from Sanskrit texts, with the source.", "", 58),
-    ("sack", 1, [], "Sack counter", "", "Counts sacks on camera and checks the dispatch.", "", 58),
-    ("tagger", 1, [], "Catalog tagger", "", "Tags product photos, asks a person when unsure.", "", 58),
-    ("ems", 0, [], "Employee Management", "", "Leave, payroll and tickets in one place.", "", 58),
-    ("infinity", 0, [], "Infinity Assurance", "Software Engineer, AI and ML, Mar to Jul 2026", "", "", 74),
+    ("sanskrit", 2, [], "SanskritRAG", "", "Finds the passage in Sanskrit texts first, then answers from it and shows the source.", "See the code", 152),
+    ("sack", 1, [], "Sack counter", "", "Counts sacks on camera as they pass, and checks the total against the dispatch.", "See the code", 152),
+    ("tagger", 1, [3], "Catalog tagger", "", "Tags product photos on its own, and asks a person about the ones it isn't sure of.", "See the code", 152),
+    ("ems", 0, [], "Employee Management", "", "Attendance, leave, payroll and tickets in one place, from the first day to the payslip.", "See the code", 152),
+    ("check", 2, [1], "How I check a model", "", "I compare what it read with the truth, letter by letter, then trace each mistake to the step that made it.", "", 338),
+    ("run", 0, [], "How a change ships", "", "The path from code to the dashboards I watch.", "", 176),
+    ("cost", 0, [], "An AWS bill, about 70% lower", "", "I went through what a business was running and paying for, and cut what it didn't need.", "How it was done", 152),
+    ("log", 0, [], "Shipped recently", "", "", "", 262),
+    ("infinity", 0, [], "Infinity Assurance", "Software Engineer, AI and ML, Mar to Jul 2026", "", "", 84),
+    ("paper", 3, [], "Published research", "", "Co-author of a crop recommendation model that knows when it is unsure. Atlantis Press, 2026.", "Read the paper", 152),
     ("lpu", 0, [1, 2, 3], "Lovely Professional University", "B.Tech in Computer Science, 2022 to 2026", "", "", 78),
 ]
 NAMES = {"OCR-PILOT": "OCR Pilot", "SpecRAG-i": "SpecRAG", "autonomous-retail-loss-prevention-intelligence-platform": "Retail Loss Prevention",
@@ -187,7 +192,193 @@ def d_ops(p):
     return o + f'<g class="{k}"><path d="M226 34v36" stroke="{t["mute"]}"/>' + p.text(226, 26, "Reorder here", 14, t["ink"], "6", "middle") + f'<circle class="{r}" cx="226" cy="76" r="5" fill="{c}"/><circle cx="226" cy="76" r="5" fill="{c}"/></g>'
 
 
-DEMO = dict(ocr=d_ocr, spec=d_spec, retail=d_retail, fraud=d_fraud, ops=d_ops)
+def d_sanskrit(p):
+    """A question goes to the shelf; one page comes forward and becomes the answer."""
+    t, c, T = p.t, p.t["lane"][2], 6.8
+    o = ""
+    for i in range(4):
+        x, hit = 8 + i * 30, i == 2
+        k = p.key({0: "transform:none", 26: "transform:none;animation-timing-function:cubic-bezier(.3,.7,.2,1)", 38: "transform:translateY(-14px)", 92: "transform:translateY(-14px)", 100: "transform:none"}, T) if hit else p.key({0: "opacity:1", 26: "opacity:1", 38: "opacity:.45", 92: "opacity:.45", 100: "opacity:1"}, T)
+        lines = "".join(f'<path d="M{x + 9} {42 + j * 10}h{[22, 26, 16, 24, 20][(i + j) % 5]}" stroke="{c if hit and j in (1, 2) else t["mute"]}" stroke-width="{3 if hit and j in (1, 2) else 2}" stroke-linecap="round"/>' for j in range(5))
+        o += f'<g class="{k}"><rect x="{x}" y="28" width="44" height="66" rx="3" fill="{t["soft"]}" stroke="{c if hit else t["line"]}"/>{lines}</g>'
+    k = p.key({0: "stroke-dashoffset:50", 40: "stroke-dashoffset:50", 50: "stroke-dashoffset:0", 92: "stroke-dashoffset:0", 100: "stroke-dashoffset:-50"}, T)
+    o += f'<path class="{k}" d="M150 48h28" stroke="{c}" stroke-width="2" stroke-dasharray="50"/>'
+    k = p.key({0: "opacity:0", 48: "opacity:0", 56: "opacity:1", 92: "opacity:1", 100: "opacity:0"}, T)
+    return o + f'<g class="{k}">' + p.text(188, 44, "Answer", 14, t["ink"], "6") + p.text(188, 64, "with its verse", 14, t["mute"]) + "</g>"
+
+
+def d_sack(p):
+    """Sacks ride the belt; the count goes up as each one crosses the line."""
+    t, c, T, n = p.t, p.t["lane"][1], 8, 5
+    o = f'<clipPath id="belt"><path d="M0 0h206v116H0z"/></clipPath><path d="M4 92h202" stroke="{t["mute"]}" stroke-width="2.5"/>'
+    k = p.key({0: "stroke-dashoffset:0", 100: "stroke-dashoffset:-248"}, T)
+    o += f'<path class="{k}" d="M4 99h202" stroke="{t["line"]}" stroke-width="4" stroke-dasharray="12 19"/><g clip-path="url(#belt)">'
+    for i in range(n):
+        k = p.key({0: "transform:translateX(-50px)", 100: "transform:translateX(240px)"}, T, -i * T / n)
+        b = p.key({0: "opacity:0", 52: "opacity:0", 55: "opacity:1", 82: "opacity:1", 86: "opacity:0", 100: "opacity:0"}, T, -i * T / n)
+        o += f'<g class="{k}"><path d="M7 63Q-1 89 7 91H31Q39 89 31 63L23 58 29 49Q19 53 9 49L15 58ZM14 58h10" fill="{t["soft"]}" stroke="{t["mute"]}" stroke-width="1.6" stroke-linejoin="round"/><path class="{b}" d="M-3 54v-9h9M32 45h9v9M41 86v9h-9M6 95h-9v-9" fill="none" stroke="{c}" stroke-width="2.4"/></g>'
+    o += f'</g><path d="M121 24v82" stroke="{c}" stroke-width="2" stroke-dasharray="5 4"/>' + p.text(222, 34, "Counted", 14, t["mute"])
+    # belt position 101 is the line, reached at (101 + 50) / 290 of the trip
+    for i in range(n):
+        at = ((i + 1) / n - 1 + 151 / 290) % 1 * T
+        k = p.key({0: "opacity:1", 19.9: "opacity:1", 20: "opacity:0", 100: "opacity:0"}, T, at - T)
+        o += f'<g class="{k}">' + p.text(222, 80, str(i + 1), 44, t["ink"], "6") + "</g>"
+    return o
+
+
+def d_tagger(p):
+    """Tags land one by one; the doubtful one is handed to a person."""
+    t, T = p.t, 6.6
+    c, ask = p.t["lane"][1], p.t["lane"][3]
+    o = f'<rect x="6" y="10" width="96" height="96" rx="6" fill="{t["soft"]}" stroke="{t["line"]}"/><path d="M40 32l-20 12 8 16 8 -4v34h36v-34l8 4 8 -16 -20 -12q-14 10 -28 0z" fill="none" stroke="{t["ink"]}" stroke-width="2.2" stroke-linejoin="round"/>'
+    k = p.key({0: "transform:translateX(0);opacity:0", 4: "opacity:1", 22: "transform:translateX(92px);opacity:1", 26: "transform:translateX(92px);opacity:0", 100: "transform:translateX(92px);opacity:0"}, T, 0, "ease-in-out")
+    o += f'<path class="{k}" d="M8 12v92" stroke="{c}" stroke-width="2.4"/>'
+    for i, (s, col) in enumerate([("shirt", c), ("full sleeve", c), ("linen?", ask)]):
+        a = 26 + i * 10
+        k = p.key({0: "opacity:0;transform:translateX(-10px)", a: "opacity:0;transform:translateX(-10px);animation-timing-function:cubic-bezier(.2,.7,.2,1)", a + 7: "opacity:1;transform:none", 94: "opacity:1;transform:none", 100: "opacity:0;transform:none"}, T)
+        o += f'<g class="{k}">{p.chip(122, 32 + i * 32, s, col)[0]}</g>'
+    k = p.key({0: "opacity:0", 58: "opacity:0", 66: "opacity:1", 94: "opacity:1", 100: "opacity:0"}, T)
+    return o + f'<g class="{k}"><path d="M184 92h18m-5 -5l5 5l-5 5" fill="none" stroke="{ask}" stroke-width="2"/>' + p.text(212, 97, "Ask a person", 14, t["ink"], "6") + "</g>"
+
+
+def d_ems(p):
+    """A month fills up day by day, leave included, and turns into a payslip."""
+    t, c, T = p.t, p.t["lane"][0], 7.2
+    o = p.text(6, 14, "Attendance", 13, t["mute"])
+    for i in range(28):
+        x, y, a = 6 + i % 7 * 19, 24 + i // 7 * 21, 3 + i * 1.6
+        col = t["line"] if i % 7 > 4 else t["lane"][3] if i in (9, 10) else c
+        k = p.key({0: f"fill:{t['soft']}", a: f"fill:{t['soft']}", a + 3: f"fill:{col}", 94: f"fill:{col}", 100: f"fill:{t['soft']}"}, T)
+        o += f'<rect class="{k}" x="{x}" y="{y}" width="15" height="15" rx="3" fill="{t["soft"]}"/>'
+    k = p.key({0: "opacity:0;transform:translateY(10px)", 52: "opacity:0;transform:translateY(10px);animation-timing-function:cubic-bezier(.2,.7,.2,1)", 62: "opacity:1;transform:none", 94: "opacity:1;transform:none", 100: "opacity:0;transform:none"}, T)
+    v = p.key({0: "stroke-dashoffset:24", 66: "stroke-dashoffset:24", 74: "stroke-dashoffset:0", 100: "stroke-dashoffset:0"}, T)
+    o += f'<g class="{k}"><rect x="178" y="14" width="112" height="92" rx="5" fill="{t["bg"]}" stroke="{t["line"]}"/>' + p.text(190, 36, "Payslip", 14, t["ink"], "6")
+    o += f'<path d="M190 52h58M190 66h44" stroke="{t["mute"]}" stroke-width="3" stroke-linecap="round"/><path d="M190 88h36" stroke="{c}" stroke-width="5" stroke-linecap="round"/><path class="{v}" d="M258 86l6 6 12 -13" fill="none" stroke="{c}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="24"/></g>'
+    return o
+
+
+def d_cost(p):
+    """The bill before, and what is left of it."""
+    t, c, T = p.t, p.t["lane"][0], 6
+    o = p.text(6, 26, "Before", 14, t["mute"]) + f'<rect x="6" y="36" width="284" height="16" rx="3" fill="{t["mute"]}" opacity=".55"/>' + p.text(6, 80, "After", 14, t["ink"], "6")
+    k = p.key({0: "transform:scaleX(3.333)", 14: "transform:scaleX(3.333);animation-timing-function:cubic-bezier(.6,0,.2,1)", 46: "transform:none", 92: "transform:none", 100: "transform:scaleX(3.333)"}, T, origin=(6, 98))
+    o += f'<rect x="6.5" y="90.5" width="283" height="15" rx="3" fill="none" stroke="{t["line"]}" stroke-dasharray="4 4"/><rect class="{k}" x="6" y="90" width="85" height="16" fill="{c}"/>'
+    k = p.key({0: "opacity:0", 44: "opacity:0", 52: "opacity:1", 92: "opacity:1", 97: "opacity:0", 100: "opacity:0"}, T)
+    return o + f'<g class="{k}">' + p.text(290, 80, "about 70% gone", 14, c, "6", "end") + "</g>"
+
+
+def d_paper(p):
+    """The same model twice: a narrow curve when it is sure, a wide one when it is not."""
+    t, c, T = p.t, p.t["lane"][3], 7
+    bell = "M20 92C96 92 112 12 148 12S200 92 276 92z"
+    o = f'<path d="M6 92h284" stroke="{t["line"]}" stroke-width="2"/>'
+    k = p.key({0: "transform:scale(.42,1)", 34: "transform:scale(.42,1)", 50: "transform:scale(1,.42)", 84: "transform:scale(1,.42)", 100: "transform:scale(.42,1)"}, T, 0, "cubic-bezier(.6,0,.3,1)", (148, 92))
+    f = p.key({0: f"fill:{t['lane'][0]}", 34: f"fill:{t['lane'][0]}", 50: f"fill:{c}", 84: f"fill:{c}", 100: f"fill:{t['lane'][0]}"}, T)
+    o += f'<g class="{k}"><path class="{f}" d="{bell}" fill="{c}" opacity=".45"/></g><path d="M148 92v8" stroke="{t["mute"]}" stroke-width="2"/>'
+    k = p.key({0: "opacity:1", 32: "opacity:1", 38: "opacity:0", 94: "opacity:0", 100: "opacity:1"}, T)
+    o += f'<g class="{k}">' + p.text(198, 40, "Sure:", 14, t["ink"], "6") + p.text(198, 59, "recommend", 14, t["mute"]) + "</g>"
+    k = p.key({0: "opacity:0", 46: "opacity:0", 52: "opacity:1", 82: "opacity:1", 88: "opacity:0", 100: "opacity:0"}, T)
+    return o + f'<g class="{k}">' + p.text(198, 22, "Unsure:", 14, t["ink"], "6") + p.text(198, 41, "say so", 14, t["mute"]) + "</g>"
+
+
+DEMO = dict(ocr=d_ocr, spec=d_spec, retail=d_retail, fraud=d_fraud, ops=d_ops, sanskrit=d_sanskrit, sack=d_sack, tagger=d_tagger, ems=d_ems, cost=d_cost, paper=d_paper)
+
+
+# Rows with a picture as wide as the column -------------------------------------
+def w_check(p, W, m):
+    """A diff of the truth against the reading, the error rate, and the step at fault."""
+    t, T, z = p.t, 8, 16 if m else 19
+    good, bad = t["lane"][0], t["bad"]
+    truth = [("Paid on ", 0), ("1", 1), ("2 March, total ₹4,", 0), ("85", 1), ("0", 0)]
+    read = [("Paid on ", 0), ("2 March, total ₹4,", 0), ("58", 1), ("0", 0)]
+    o = f'<rect x=".5" y=".5" width="{W - 1}" height="{112 if m else 118}" rx="6" fill="none" stroke="{t["line"]}"/><path d="M.5 32V6.5a6 6 0 0 1 6 -6H{W - 6.5}a6 6 0 0 1 6 6V32z" fill="{t["soft"]}" stroke="{t["line"]}"/>'
+    o += p.text(14, 21, "Truth and reading, an example", 13, t["mute"])
+    for j, (parts, sign, col) in enumerate([(truth, "+", good), (read, "-", bad)]):
+        y = 40 + j * 36
+        line = f'<rect x="1" y="{y}" width="{W - 2}" height="34" fill="{col}" opacity="{p.t["tint"]}"/>' + p.text(14, y + 23, sign, z, col, "6")
+        x, a = 36, 34 + j * 6
+        for s, wrong in parts:
+            w = width(s, z)
+            if wrong:
+                k = p.key({0: "opacity:0", a: "opacity:0", a + 5: "opacity:.5", 95: "opacity:.5", 100: "opacity:0"}, T)
+                line += f'<rect class="{k}" x="{x - 1:.1f}" y="{y + 6}" width="{w + 2:.1f}" height="23" rx="3" fill="{col}"/>'
+            line += p.text(x, y + 23, s, z, t["ink"])
+            x += w
+        if j:  # the reading appears as if it were being read
+            k = p.key({0: "transform:scaleX(0)", 4: "transform:scaleX(0)", 28: "transform:none", 95: "transform:none", 100: "transform:scaleX(0)"}, T, 0, "linear", (0, 0))
+            o += f'<clipPath id="read"><rect class="{k}" width="{W}" height="130"/></clipPath><g clip-path="url(#read)">{line}</g>'
+        else:
+            o += line
+    n = len("".join(s for s, _ in truth))
+    facts = [("1 left out", bad), ("2 swapped", bad), (f"3 of {n} wrong, a {300 / n:.0f}% character error rate", t["ink"])]
+    x, y = 0, 142
+    for i, (s, col) in enumerate(facts):
+        a = 44 + i * 5
+        k = p.key({0: "opacity:0", a: "opacity:0", a + 5: "opacity:1", 95: "opacity:1", 100: "opacity:0"}, T)
+        if m and i == 2:
+            x, y = 0, 166
+        o += f'<g class="{k}">' + p.text(x, y, s, 14 if m else 15, col, "6") + "</g>"
+        x += width(s, 15, "6") + 22
+    # the pipeline, with the step that made the mistake
+    y, steps = (200 if m else 182), ["Photo", "Lines", "Letters", "Fields"]
+    gap = W / 4
+    o += f'<path d="M{gap / 2:.0f} {y}H{W - gap / 2:.0f}" stroke="{t["line"]}" stroke-width="2"/>'
+    k = p.key({0: "opacity:0;transform:none", 62: "opacity:0;transform:none", 64: f"opacity:1;transform:none;animation-timing-function:cubic-bezier(.5,0,.2,1)", 76: f"opacity:1;transform:translateX({-gap:.0f}px)", 95: f"opacity:1;transform:translateX({-gap:.0f}px)", 100: f"opacity:0;transform:translateX({-gap:.0f}px)"}, T)
+    for i, s in enumerate(steps):
+        x = gap * (i + .5)
+        o += f'<circle cx="{x:.0f}" cy="{y}" r="7" fill="{t["bg"]}" stroke="{t["mute"]}" stroke-width="2.4"/>' + p.text(x, y + 28, s, 14, t["mute"], "4", "middle")
+    x = gap * 3.5
+    return o + f'<g class="{k}"><circle cx="{x:.0f}" cy="{y}" r="13" fill="{bad}" opacity=".25"/><circle cx="{x:.0f}" cy="{y}" r="7" fill="{bad}"/></g>'
+
+
+def w_run(p, W, m):
+    """A workflow run: each job spins, passes and hands over to the next."""
+    t, c, T = p.t, p.t["lane"][0], 9
+    jobs = [("Build", "Python, LLMs, MCP"), ("Test", "Unit and API"), ("Evaluate", "CER, WER"), ("Deploy", "AWS, Cloudflare"), ("Watch", "Grafana, PostHog")]
+    o, n = "", len(jobs)
+    bw, bh, gap = (W, 46, 14) if m else ((W - 4 * 18) / 5, 74, 18)
+    for i, (s, sub) in enumerate(jobs):
+        x, y = (0, i * (bh + gap)) if m else (i * (bw + gap), 0)
+        a = 4 + i * 15
+        if i:
+            d = f"M20 {y - gap}v{gap}" if m else f"M{x - gap:.1f} {y + bh / 2}h{gap}"
+            k = p.key({0: "stroke-dashoffset:20", a - 3: "stroke-dashoffset:20", a: "stroke-dashoffset:0", 95: "stroke-dashoffset:0", 100: "stroke-dashoffset:20"}, T)
+            o += f'<path d="{d}" stroke="{t["line"]}" stroke-width="2.4"/><path class="{k}" d="{d}" stroke="{c}" stroke-width="2.4" stroke-dasharray="20"/>'
+        k = p.key({0: f"stroke:{t['line']}", a: f"stroke:{t['line']}", a + 1: f"stroke:{t['lane'][3]}", a + 11: f"stroke:{t['lane'][3]}", a + 13: f"stroke:{c}", 95: f"stroke:{c}", 100: f"stroke:{t['line']}"}, T)
+        o += f'<rect class="{k}" x="{x + 1:.1f}" y="{y + 1}" width="{bw - 2:.1f}" height="{bh - 2}" rx="6" fill="{t["bg"]}" stroke="{t["line"]}" stroke-width="1.6"/>'
+        cx, cy = x + 20, y + (23 if m else 25)
+        o += f'<circle cx="{cx:.1f}" cy="{cy}" r="8" fill="none" stroke="{t["line"]}" stroke-width="2.4"/>'
+        spin = p.key({0: "transform:rotate(0)", 100: "transform:rotate(360deg)"}, .9, 0, "linear", (cx, cy))
+        k = p.key({0: "opacity:0", a: "opacity:0", a + .5: "opacity:1", a + 11.5: "opacity:1", a + 12: "opacity:0", 100: "opacity:0"}, T)
+        o += f'<g class="{k}"><path class="{spin}" d="M{cx:.1f} {cy - 8}a8 8 0 0 1 8 8" fill="none" stroke="{t["lane"][3]}" stroke-width="2.6" stroke-linecap="round"/></g>'
+        k = p.key({0: "opacity:0;transform:scale(.4)", a + 11.5: "opacity:0;transform:scale(.4);animation-timing-function:cubic-bezier(.2,.8,.2,1)", a + 14: "opacity:1;transform:none", 95: "opacity:1;transform:none", 100: "opacity:0;transform:none"}, T, origin=(cx, cy))
+        o += f'<g class="{k}"><circle cx="{cx:.1f}" cy="{cy}" r="9.5" fill="{c}"/><path d="M{cx - 4:.1f} {cy}l3 3.4 5.6 -6.4" fill="none" stroke="{t["bg"]}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>'
+        o += p.text(cx + 18, cy + 5.5, s, 16, t["ink"], "6")
+        o += p.text(W - 14, cy + 5, sub, 13.5, t["mute"], "4", "end") if m else p.text(x + 12, y + 57, sub, 12.4, t["mute"])
+    return o
+
+
+def w_log(p, W, m):
+    """The last updates across every repository, read out one after another."""
+    t, T = p.t, 10
+    o, rows = "", every()[1:6]
+    step, z = (47, 14.5) if m else (38, 15.5)
+    for i, (day, what, repo) in enumerate(rows):
+        y, a = i * step, i * 18
+        k = p.key({0: "opacity:0", a: "opacity:0", a + 3: "opacity:1", a + 16: "opacity:1", a + 20: "opacity:0", 100: "opacity:0"} if a + 20 < 100 else {0: "opacity:0", a: "opacity:0", a + 3: "opacity:1", 97: "opacity:1", 100: "opacity:0"}, T)
+        o += f'<rect class="{k}" x="-10" y="{y}" width="{W + 10}" height="{step - 4}" rx="6" fill="{t["soft"]}" opacity="0"/>'
+        date = f"{day.day} {day:%b}"
+        b, x = (y + 18, 0) if m else (y + 23, 0)
+        o += p.text(x, b, repo, z, t["ink"], "6") + p.text(W - 8, b, date, z - 1.5, t["mute"], "4", "end")
+        room = W - 8 if m else W - 290
+        cut = wrap(what, z, room)
+        s = cut[0] if len(cut) == 1 else wrap(what, z, room - 18)[0].rstrip(",.;:") + "..."
+        o += p.text(0, b + 20, s, z - .5, t["mute"]) if m else p.text(205, b, s, z, t["mute"])
+    return o
+
+
+# painter, height on a phone, seconds already played at first sight; on a wide screen the row height in ROWS decides
+WIDE = dict(check=(w_check, 232, 4.6), run=(w_run, 290, 4.2), log=(w_log, 236, 0))
 
 
 # The graph --------------------------------------------------------------------
@@ -204,7 +395,9 @@ def height(row, m):
     room = 288
     if key == "kalpit":
         return 44 + sum(TOP[m][2] * len(wrap(s, TOP[m][1], room)) for s in (note, text)) + 30
-    y = 34 + (24 if key in DEMO else 0)
+    if key in WIDE:
+        return (22 * len(wrap(text, 15, room)) if text else 0) + 64 + WIDE[key][1] + 26
+    y = 34 + (24 if chips(row) else 0)
     if note:
         y += 22 * len(wrap(note, 15, room))
     if text:
@@ -247,7 +440,7 @@ def lanes(p, m, i, y0, total):
     # the commit answers when a pulse goes through it
     x, c = g["xs"][lane], t["lane"][lane]
     at = ((base + h - ny + lane * 73 - DASH) % GAP) / GAP * LOOP
-    r = 7.5 if key in DEMO or key == "kalpit" else 6
+    r = 7.5 if key in DEMO or key in WIDE or key == "kalpit" else 6
     k = p.key({0: "transform:scale(1);opacity:.75", 38: "transform:scale(2.5);opacity:0", 100: "transform:scale(2.5);opacity:0"}, LOOP, at - LOOP, "ease-out", (x, ny))
     o += f'<circle class="{k}" cx="{x}" cy="{ny}" r="{r}" fill="{c}" opacity="0"/>'
     if key == "live":
@@ -270,12 +463,17 @@ def arrow(p, x, y, col, d=0.):
     return f'<path class="{k}" d="M{x:.1f} {y}h13m-5 -5l5 5l-5 5" fill="none" stroke="{col}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
 
 
+def chips(row):
+    """Labels name the skills; the career branch needs none."""
+    return [n for n in [row[1]] + row[2] if n] if row[0] in DEMO else []
+
+
 def row(i, m, theme, y0, total):
     key, lane, merged, title, note, text, link, _ = ROWS[i]
     p, g, h = Picture(theme), geometry(m), height(ROWS[i], m)
     t, W, x, z = p.t, g["w"], g["tx"], g["size"]
     o = lanes(p, m, i, y0, total)
-    big = key in DEMO or key == "kalpit"
+    big = key in DEMO or key in WIDE or key == "kalpit"
     if i < len(ROWS) - 1:
         o += rule(p, m, h)
     ts, step = 20 if big else 17, 22 if m else 23
@@ -285,11 +483,11 @@ def row(i, m, theme, y0, total):
     room = W - x if m else (356 if key in DEMO else 700)
     if big:
         cx, cy = (x, 67) if m else (x + width(title, ts, "6") + 12, 39)
-        for n in [lane] + merged if key in DEMO else []:
+        for n in chips(ROWS[i]):
             s, w = p.chip(cx, cy, BRANCH[n], t["lane"][n])
             o += s
             cx += w
-        y = 95 if m and key in DEMO else 76 if key == "kalpit" else 70
+        y = 95 if m and chips(ROWS[i]) else 76 if key == "kalpit" else 68 if m else 70
     else:
         y = 64
     if big or m or note:
@@ -305,6 +503,9 @@ def row(i, m, theme, y0, total):
             y += 26
     else:  # one-line rows on a wide screen
         o += p.text(x + 230, 40, text, z, t["mute"]) + arrow(p, W - 24, 35, t["link"], i * .5)
+    if key in WIDE:
+        p.lead = WIDE[key][2]
+        o += f'<g transform="translate({x} {y - 6 if text else 58})">{WIDE[key][0](p, W - x, m)}</g>'
     if key in DEMO:
         p.lead = 3.6  # start in the middle of the story, so the first look is never empty
         k = .95 if m else 1
@@ -365,11 +566,15 @@ def name(key, m, theme):
     return key + ("-m" if m else "") + ("-light" if theme == "light" else "")
 
 
-def shipped():
+def every():
+    """All updates in docs/updates.json, newest first."""
     ups = json.loads((ROOT / "docs/updates.json").read_text(encoding="utf-8"))
-    every = [(datetime.fromisoformat(e["date"].replace("Z", "+00:00")), e["title"], k) for k, v in ups.items() for e in v if k in NAMES]
-    day, what, k = max(every)
-    return what, NAMES[k], day
+    return sorted(((datetime.fromisoformat(e["date"].replace("Z", "+00:00")), e["title"], NAMES[k]) for k, v in ups.items() for e in v if k in NAMES), reverse=True)
+
+
+def shipped():
+    day, what, repo = every()[0]
+    return what, repo, day
 
 
 def contributions(login, token):

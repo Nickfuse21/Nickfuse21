@@ -1,6 +1,11 @@
 {
   "OCR-PILOT": [
     {
+      "date": "2026-12-27T10:52:00+05:30",
+      "title": "Handwritten equations and Hindi you can try live",
+      "now": "A photo of handwritten maths now comes back as properly set formulas, ready to copy as LaTeX, with doubtful ones in pink. The live app also has a handwritten Hindi answer sheet to open, and shows its scores on real receipts, forms and Indian print, weak spots included."
+    },
+    {
       "date": "2026-12-27T10:34:00+05:30",
       "title": "Electronic invoices read exactly",
       "now": "Many European invoices now carry their data inside the file (Factur-X, ZUGFeRD, XRechnung, Peppol). That data is read exactly, its sums are worked out again and the printed page is compared with it. On 540 made-up test files every field and item came out right, and all 900 altered copies, such as one with a changed bank account, were caught."
@@ -9,11 +14,6 @@
       "date": "2026-12-26T21:43:00+05:30",
       "title": "Magazine and newspaper pages read from the first line",
       "now": "Articles that open with one big letter no longer lose the lines beside it, and years and amounts in old-style numerals come out as digits (2018, not 2o18). On the real magazine page that showed the problem, words found rose from 93.6% to 96.8%."
-    },
-    {
-      "date": "2026-12-26T16:43:00+05:30",
-      "title": "Filled-in forms, read label by label",
-      "now": "Each label on a form is matched with its answer, whether it sits beside it, under it or typed off the line. On 150 real forms it had not seen, it found 58% of the answers on US forms, up from 22%, and 52% on European ones, up from 10%. Answers it is unsure of are marked for review."
     }
   ],
   "SpecRAG-i": [

@@ -1,7 +1,8 @@
-"""Writes glyphs.json: Mona Sans, GitHub's own typeface, as outlines for graph.py.
+"""Writes glyphs.json: Mona Sans, GitHub's own typeface, and Doto for
+the station board, as outlines for graph.py.
 
     pip install fonttools
-    python .github/scripts/draw.py MonaSans.ttf
+    python .github/scripts/draw.py MonaSans.ttf Doto.ttf
 
 Needed again only if a new weight or character is wanted.
 """
@@ -13,7 +14,7 @@ from fontTools.pens.basePen import BasePen
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
-CUTS = {"4": dict(wght=420, wdth=100), "6": dict(wght=620, wdth=104)}
+CUTS = {"4": dict(wght=420, wdth=100), "6": dict(wght=620, wdth=104), "led": dict(wght=900, ROND=0)}
 CHARS = [chr(c) for c in range(32, 127)] + list("₹–·’é")
 
 
@@ -43,7 +44,7 @@ class Pen(BasePen):
 
 out = {}
 for name, axes in CUTS.items():
-    font = TTFont(sys.argv[1])
+    font = TTFont(sys.argv[2 if name == "led" else 1])
     axes |= {a.axisTag: a.defaultValue for a in font["fvar"].axes if a.axisTag not in axes}
     font = instantiateVariableFont(font, axes)
     glyphs, cmap, k = font.getGlyphSet(), font.getBestCmap(), 1000 / font["head"].unitsPerEm

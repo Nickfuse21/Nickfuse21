@@ -29,24 +29,25 @@ THEME = {
     "light": dict(bg="#ffffff", ink="#1f2328", mute="#59636e", line="#d1d9e0", soft="#eff2f5", link="#0969da", lane=["#1a7f37", "#0969da", "#8250df", "#9a6700"], bad="#cf222e", tint=.1, rest=.34),
 }
 TOP = {False: (28, 19, 27), True: (26, 17, 25)}  # the first two rows are set larger: title, text, line height
-INTRO = ("I build AI systems for work that people still do by hand.", ["Reading paperwork,", "finding the right clause,", "deciding what to do next."], "Click any row to open it.")
+INTRO = ("AI/ML engineer. I build models and put them to work in production.", ["Computer vision,", "LLMs and retrieval,", "forecasting and decisions."], "Take the train, or click any row to open it.")
 BRANCH = ["career", "vision", "language", "decisions"]
-GAP, LOOP, DASH = 260, 4.4, 34  # px between pulses, seconds to cover that, pulse length
+GAP, LOOP, DASH = 260, 4.4, 38  # px between trains, seconds to cover that, train length
+CARS = "11 2.5 11 2.5 11"
 
 # key, lane, lanes merged in, title, note, text, link words, height on a wide screen
 ROWS = [
     ("live", 0, [], "", "", "", "", 150),
     ("kalpit", 0, [1, 2, 3], "Kalpit Ltd", "AI Software Engineer, now", "I build LLM systems and their backend, evaluate them, and keep them running in production.", "", 152),
-    ("ocr", 1, [2], "OCR Pilot", "", "Reads Indian and global paperwork, Hindi and handwriting included, and returns checked fields.", "Open the live app", 152),
-    ("spec", 2, [], "SpecRAG", "", "Answers questions about 5G standards with the exact clause, or says it can't.", "See the code", 152),
     ("retail", 3, [1], "Retail Loss Prevention", "", "Ranks store alerts by the money at risk, after checking the camera against the till.", "See the code", 152),
+    ("spec", 2, [], "SpecRAG", "", "Answers questions about 5G standards with the exact clause, or says it can't.", "See the code", 152),
     ("fraud", 3, [], "Fraud Decisions", "", "Weighs the chance of fraud against what each action costs, then picks the cheapest safe one.", "See the code", 152),
     ("ops", 3, [], "Ops Manager", "", "Forecasts demand for each product, spots when stock will run short and recommends one move.", "See the code", 152),
+    ("ocr", 1, [2], "OCR Pilot", "", "Document AI for Indian and global paperwork, handwriting included, that checks its own fields.", "Open the live app", 152),
     ("sanskrit", 2, [], "SanskritRAG", "", "Finds the passage in Sanskrit texts first, then answers from it and shows the source.", "See the code", 152),
     ("sack", 1, [], "Sack counter", "", "Counts sacks on camera as they pass, and checks the total against the dispatch.", "See the code", 152),
     ("tagger", 1, [3], "Catalog tagger", "", "Tags product photos on its own, and asks a person about the ones it isn't sure of.", "See the code", 152),
     ("ems", 0, [], "Employee Management", "", "Attendance, leave, payroll and tickets in one place, from the first day to the payslip.", "See the code", 152),
-    ("check", 2, [1], "How I check a model", "", "I compare what it read with the truth, letter by letter, then trace each mistake to the step that made it.", "", 338),
+    ("check", 2, [1], "How I check a model", "", "I compare its answers with the truth, word by word, then trace each mistake to the step that made it.", "", 338),
     ("run", 0, [], "How a change ships", "", "The path from code to the dashboards I watch.", "", 176),
     ("cost", 0, [], "An AWS bill, about 70% lower", "", "I went through what a business was running and paying for, and cut what it didn't need.", "How it was done", 152),
     ("log", 0, [], "Shipped recently", "", "", "", 262),
@@ -286,13 +287,13 @@ DEMO = dict(ocr=d_ocr, spec=d_spec, retail=d_retail, fraud=d_fraud, ops=d_ops, s
 
 # Rows with a picture as wide as the column -------------------------------------
 def w_check(p, W, m):
-    """A diff of the truth against the reading, the error rate, and the step at fault."""
+    """A diff of the truth against the answer, the error rate, and the step at fault."""
     t, T, z = p.t, 8, 16 if m else 19
     good, bad = t["lane"][0], t["bad"]
-    truth = [("Paid on ", 0), ("1", 1), ("2 March, total ₹4,", 0), ("85", 1), ("0", 0)]
-    read = [("Paid on ", 0), ("2 March, total ₹4,", 0), ("58", 1), ("0", 0)]
+    truth = [("Refunds close in ", 0), ("14", 1), (" days with ", 0), ("a", 1), (" receipt", 0)]
+    read = [("Refunds close in ", 0), ("40", 1), (" days with receipt", 0)]
     o = f'<rect x=".5" y=".5" width="{W - 1}" height="{112 if m else 118}" rx="6" fill="none" stroke="{t["line"]}"/><path d="M.5 32V6.5a6 6 0 0 1 6 -6H{W - 6.5}a6 6 0 0 1 6 6V32z" fill="{t["soft"]}" stroke="{t["line"]}"/>'
-    o += p.text(14, 21, "Truth and reading, an example", 13, t["mute"])
+    o += p.text(14, 21, "Truth and answer, an example", 13, t["mute"])
     for j, (parts, sign, col) in enumerate([(truth, "+", good), (read, "-", bad)]):
         y = 40 + j * 36
         line = f'<rect x="1" y="{y}" width="{W - 2}" height="34" fill="{col}" opacity="{p.t["tint"]}"/>' + p.text(14, y + 23, sign, z, col, "6")
@@ -304,13 +305,13 @@ def w_check(p, W, m):
                 line += f'<rect class="{k}" x="{x - 1:.1f}" y="{y + 6}" width="{w + 2:.1f}" height="23" rx="3" fill="{col}"/>'
             line += p.text(x, y + 23, s, z, t["ink"])
             x += w
-        if j:  # the reading appears as if it were being read
+        if j:  # the answer is written out as a model would
             k = p.key({0: "transform:scaleX(0)", 4: "transform:scaleX(0)", 28: "transform:none", 95: "transform:none", 100: "transform:scaleX(0)"}, T, 0, "linear", (0, 0))
             o += f'<clipPath id="read"><rect class="{k}" width="{W}" height="130"/></clipPath><g clip-path="url(#read)">{line}</g>'
         else:
             o += line
-    n = len("".join(s for s, _ in truth))
-    facts = [("1 left out", bad), ("2 swapped", bad), (f"3 of {n} wrong, a {300 / n:.0f}% character error rate", t["ink"])]
+    n = len("".join(s for s, _ in truth).split())
+    facts = [("1 left out", bad), ("1 swapped", bad), (f"2 of {n} words wrong, a {200 / n:.0f}% word error rate", t["ink"])]
     x, y = 0, 142
     for i, (s, col) in enumerate(facts):
         a = 44 + i * 5
@@ -320,7 +321,7 @@ def w_check(p, W, m):
         o += f'<g class="{k}">' + p.text(x, y, s, 14 if m else 15, col, "6") + "</g>"
         x += width(s, 15, "6") + 22
     # the pipeline, with the step that made the mistake
-    y, steps = (200 if m else 182), ["Photo", "Lines", "Letters", "Fields"]
+    y, steps = (200 if m else 182), ["Data", "Retrieval", "Model", "Output"]
     gap = W / 4
     o += f'<path d="M{gap / 2:.0f} {y}H{W - gap / 2:.0f}" stroke="{t["line"]}" stroke-width="2"/>'
     k = p.key({0: "opacity:0;transform:none", 62: "opacity:0;transform:none", 64: f"opacity:1;transform:none;animation-timing-function:cubic-bezier(.5,0,.2,1)", 76: f"opacity:1;transform:translateX({-gap:.0f}px)", 95: f"opacity:1;transform:translateX({-gap:.0f}px)", 100: f"opacity:0;transform:translateX({-gap:.0f}px)"}, T)
@@ -334,7 +335,7 @@ def w_check(p, W, m):
 def w_run(p, W, m):
     """A workflow run: each job spins, passes and hands over to the next."""
     t, c, T = p.t, p.t["lane"][0], 9
-    jobs = [("Build", "Python, LLMs, MCP"), ("Test", "Unit and API"), ("Evaluate", "CER, WER"), ("Deploy", "AWS, Cloudflare"), ("Watch", "Grafana, PostHog")]
+    jobs = [("Build", "Python, LLMs, MCP"), ("Test", "Unit and API"), ("Evaluate", "LLM evals, WER"), ("Deploy", "AWS, Cloudflare"), ("Watch", "Grafana, PostHog")]
     o, n = "", len(jobs)
     bw, bh, gap = (W, 46, 14) if m else ((W - 4 * 18) / 5, 74, 18)
     for i, (s, sub) in enumerate(jobs):
@@ -359,9 +360,9 @@ def w_run(p, W, m):
 
 
 def w_log(p, W, m):
-    """The last updates across every repository, read out one after another."""
+    """The latest update of each project, read out one after another."""
     t, T = p.t, 10
-    o, rows = "", every()[1:6]
+    o, rows = "", newest()[:5]
     step, z = (47, 14.5) if m else (38, 15.5)
     for i, (day, what, repo) in enumerate(rows):
         y, a = i * step, i * 18
@@ -436,7 +437,7 @@ def lanes(p, m, i, y0, total):
     for n, d, up in paths:
         s = (base + up + n * 73) % GAP
         k = p.key({0: f"stroke-dashoffset:{s}", 100: f"stroke-dashoffset:{s - GAP}"}, LOOP)
-        o += f'<path class="{k}" d="{d}" fill="none" stroke="{t["lane"][n]}" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="{DASH} {GAP - DASH}" stroke-dashoffset="{s}"/>'
+        o += f'<path class="{k}" d="{d}" fill="none" stroke="{t["lane"][n]}" stroke-width="6" stroke-dasharray="{CARS} {GAP - DASH}" stroke-dashoffset="{s}"/>'
     # the commit answers when a pulse goes through it
     x, c = g["xs"][lane], t["lane"][lane]
     at = ((base + h - ny + lane * 73 - DASH) % GAP) / GAP * LOOP
@@ -535,16 +536,167 @@ def intro(m, theme):
     p.save(name("intro", m, theme), W, y + 26, o, " ".join([big, *parts, small]))
 
 
+# The ride ---------------------------------------------------------------------
+# station, colour of its line, what the board announces
+STATIONS = [
+    ("Lovely Professional University", 0, "B.Tech in Computer Science. Change here for Industry."),
+    ("Infinity Assurance", 0, "Software Engineer, AI and ML. Change here for Kalpit."),
+    ("Sack Counter", 1, "Please stand clear. Every sack is being counted."),
+    ("Fraud Decisions", 3, "Please mind the gap between risk and cost."),
+    ("SpecRAG", 2, "Please keep your clause number ready."),
+    ("OCR Pilot", 1, "Doors open to the live app. Change for Language."),
+    ("Retail Loss Prevention", 3, "Next to the till, please. Change here for Vision."),
+    ("Kalpit Ltd", 0, "AI Software Engineer. Change here for all lines."),
+]
+
+
+def ride(m, theme):
+    """The camera travels with a train; stations slide in, stop, open the doors and leave."""
+    p, W = Picture(theme), geometry(m)["w"]
+    t, n = p.t, len(STATIONS)
+    T, seg, stay = n * 5.6, 100 / n, .46  # a station lasts 5.6 s, 46% of it standing
+    D, led = 1000, "#ffb82e"
+    bh = 104 if m else 84  # the board
+    cx, nose, rail = (150, 306, bh + 176) if m else (360, 716, bh + 182)
+    H, top = rail + 24, rail - 92
+    go = "animation-timing-function:cubic-bezier(.5,0,.25,1)"
+
+    def travel(px, unit="px", what="translateX", sign=-1):
+        """Move by px between stations and stand still at each."""
+        fr = {}
+        for i in range(n):
+            fr[round(i * seg, 3)] = f"transform:{what}({sign * i * px:g}{unit})"
+            fr[round((i + stay) * seg, 3)] = f"transform:{what}({sign * i * px:g}{unit});{go}"
+        fr[100] = f"transform:{what}({sign * n * px:g}{unit})"
+        return fr
+
+    p.lead = (n - 2) * 5.6 - 2  # first sight: on the way into Retail Loss Prevention
+    o = f'<clipPath id="all"><rect width="{W}" height="{H}" rx="6"/></clipPath><g clip-path="url(#all)">'
+    # the city, far away and slow; its pattern repeats every 400 px
+    city = "".join(f'<path d="M{x} {rail}v-{h}h{w}v{h}z" fill="{t["soft"]}"/>' + "".join(f'<path d="M{x + 7 + a * 12} {rail - h + 12 + b * 14}h4" stroke="{t["line"]}" stroke-width="5"/>' for a in range((w - 8) // 12) for b in range(3) if (x + a * 3 + b * 5) % 4)
+                   for x, w, h in [(0, 44, 96), (52, 30, 132), (96, 58, 78), (166, 34, 118), (214, 50, 98), (276, 26, 146), (312, 64, 86)])
+    k = p.key(travel(200), T)
+    o += f'<g class="{k}"><defs><g id="city">{city}</g></defs>' + "".join(f'<use href="#city" x="{x * 400}"/>' for x in range(200 * n // 400 + W // 400 + 2)) + "</g>"
+    # viaduct, poles and stations pass at full speed
+    k, near = p.key(travel(D), T), ""
+    for i in range(n + 1):
+        name_, lane, _ = STATIONS[i % n]
+        c, x = t["lane"][lane], i * D + cx
+        size = min(20, (W - 80) / width(name_, 1, "6"))
+        w = width(name_, size, "6") + 46
+        near += "".join(f'<path d="M{x + q} {rail}V{bh + 14}" stroke="{t["line"]}" stroke-width="6"/>' for q in ((-190, 190) if m else (-300, 0, 300)))
+        near += f'<path d="M{x - 420} {bh + 12}H{x + 420}" stroke="{t["line"]}" stroke-width="5" stroke-linecap="round"/><rect x="{x - 420}" y="{rail - 6}" width="840" height="10" fill="{t["line"]}"/>'
+        near += f'<rect x="{x - w / 2:.1f}" y="{bh + 26}" width="{w:.1f}" height="36" rx="5" fill="{t["bg"]}" stroke="{c}" stroke-width="2"/><circle cx="{x - w / 2 + 19:.1f}" cy="{bh + 44}" r="6" fill="none" stroke="{c}" stroke-width="4"/>' + p.text(x - w / 2 + 34, bh + 44 + size * .36, name_, size, t["ink"], "6")
+        near += "".join(f'<path d="M{x + 500 + q} {rail}V{bh + 40}h-26" fill="none" stroke="{t["line"]}" stroke-width="3"/>' for q in (-40, 40))
+    o += f'<g class="{k}">{near}</g>'
+    o += f'<path d="M0 {rail + 6}H{W}" stroke="{t["mute"]}" stroke-width="3"/>'
+    k = p.key(travel(D), T)
+    o += f'<g class="{k}"><path d="M0 {rail + 14}H{n * D + W}" stroke="{t["line"]}" stroke-width="7" stroke-dasharray="14 11"/></g>'
+    # the train
+    stripe = {}
+    for i, (_, lane, _) in enumerate(STATIONS):
+        stripe[round(i * seg, 3)] = stripe[round((i + stay) * seg, 3)] = f"stroke:{t['lane'][lane]}"
+    stripe[100] = stripe[0]
+    line = p.key(stripe, T)
+    body, glass = ("#c9d1d9", "#1b2330") if theme == "dark" else ("#f6f8fa", "#33404f")
+    edge, warm = "#8b949e", "#ffe2a0"
+    bob = p.key({0: "transform:none", 50: "transform:translateY(.8px)", 100: "transform:none"}, .5, 0, "ease-in-out")
+    o += f'<g class="{bob}"><path d="M{nose - 6} {rail - 28}L{W + 60} {rail - 46}V{rail + 6}z" fill="{warm}" opacity=".16"/>'
+    o += f'<path d="M-10 {top}H{nose - 62}Q{nose - 22} {top + 2} {nose - 8} {top + 46}Q{nose} {rail - 22} {nose - 4} {rail - 8}H-10z" fill="{body}" stroke="{edge}" stroke-width="1.5"/>'
+    o += f'<path d="M{nose - 58} {top + 14}Q{nose - 34} {top + 16} {nose - 22} {top + 46}H{nose - 58}z" fill="{glass}"/><path d="M{nose - 18} {rail - 26}h12" stroke="{warm}" stroke-width="6" stroke-linecap="round"/>'
+    o += f'<path class="{line}" d="M-10 {rail - 22}H{nose - 24}" stroke="{t["lane"][1]}" stroke-width="7"/><path d="M-10 {rail - 8}H{nose - 4}" stroke="{edge}" stroke-width="4"/>'
+    left, right = {0: "transform:none"}, {0: "transform:none"}
+    for i in range(n):
+        for d, sg in ((left, "-"), (right, "")):
+            d[round((i + .03) * seg, 3)] = "transform:none;animation-timing-function:ease-in-out"
+            d[round((i + .1) * seg, 3)] = d[round((i + .33) * seg, 3)] = f"transform:translateX({sg}14px);animation-timing-function:ease-in-out"
+            d[round((i + .41) * seg, 3)] = "transform:none"
+    left[100] = right[100] = "transform:none"
+    kl, kr = p.key(left, T), p.key(right, T)
+    doors = [cx - 96, cx + 40] if m else [cx - 262, cx - 72, cx + 118]
+    for j, x in enumerate(doors):
+        y, dh = top + 12, 72
+        o += f'<clipPath id="d{j}"><path d="M{x - 17} {y}h34v{dh}h-34z"/></clipPath><path d="M{x - 17} {y}h34v{dh}h-34z" fill="{warm}"/>'
+        o += f'<circle cx="{x}" cy="{y + 27}" r="5.5" fill="{glass}"/><path d="M{x - 9} {y + dh}V{y + 45}q0 -9 9 -9t9 9V{y + dh}z" fill="{glass}"/><g clip-path="url(#d{j})">'
+        for kk, q in ((kl, -17), (kr, 0)):
+            o += f'<g class="{kk}"><rect x="{x + q}" y="{y}" width="17" height="{dh}" fill="{body}" stroke="{edge}"/><rect x="{x + q + 4}" y="{y + 9}" width="9" height="28" rx="2" fill="{glass}"/></g>'
+        o += "</g>"
+    for a, b in zip([-40] + doors, doors + [nose - 58]):
+        x0, x1 = a + 28, b - (28 if b in doors else 14)
+        cnt = max(1, round((x1 - x0) / 62))
+        ww = (x1 - x0 - (cnt - 1) * 8) / cnt
+        for q in range(cnt):
+            x = x0 + q * (ww + 8)
+            if x + ww < 0 or ww < 16:
+                continue
+            o += f'<rect x="{x:.1f}" y="{top + 18}" width="{ww:.1f}" height="32" rx="4" fill="{glass}"/>'
+            if (q + int(a)) % 3 and ww > 30:  # someone is on board
+                h = x + ww * (.38 + .2 * (q % 2))
+                o += f'<circle cx="{h:.1f}" cy="{top + 33}" r="5" fill="{warm}" opacity=".75"/><path d="M{h - 9:.1f} {top + 50}q0 -10 9 -10t9 10z" fill="{warm}" opacity=".75"/>'
+    roll = travel(520, "deg", "rotate", 1)
+    for x in ([20, 60, nose - 84, nose - 44] if m else [40, 84, 300, 344, nose - 110, nose - 66]):
+        k = p.key(roll, T, origin=(x, rail - 2))
+        o += f'<circle cx="{x}" cy="{rail - 2}" r="9" fill="{glass}" stroke="{edge}" stroke-width="2"/><path class="{k}" d="M{x - 7} {rail - 2}h14" stroke="{edge}" stroke-width="2"/>'
+    o += "</g></g>"
+    # the board
+    o += f'<rect width="{W}" height="{bh}" rx="6" fill="#0a0d12"/><rect x=".5" y=".5" width="{W - 1}" height="{bh - 1}" rx="5.5" fill="none" stroke="{t["line"]}"/>'
+    pad, tx = (14, 14) if m else (20, 74)
+    here, there = {}, {}
+    for i in range(n):
+        for d, on, off in ((here, 1, 0), (there, 0, 1)):
+            d[round(i * seg, 3)] = d[round((i + stay) * seg - .02, 3)] = f"opacity:{on}"
+            d[round((i + stay) * seg, 3)] = d[round((i + 1) * seg - .02, 3)] = f"opacity:{off}"
+    here[100], there[100] = "opacity:1", "opacity:0"
+    if not m:  # the loudspeaker speaks while the train stands
+        o += f'<path d="M22 36h8l11 -9v30l-11 -9h-8z" fill="{led}"/>'
+        o += f'<g class="{p.key(here, T)}">' + "".join(f'<path class="{p.key({0: "opacity:.2", 40: "opacity:1", 100: "opacity:.2"}, 1.1, q * .22, "ease-in-out")}" d="M{47 + q * 6} {35 - q * 4}q{5 + q * 2} {7 + q * 4} 0 {14 + q * 8}" fill="none" stroke="{led}" stroke-width="2.6" stroke-linecap="round"/>' for q in (0, 1)) + "</g>"
+    for d, s in ((here, "Now at"), (there, "Next station")):
+        o += f'<g class="{p.key(d, T)}">' + p.text(tx, 22 if m else 20, s, 13, "#9198a1", "6") + "</g>"
+    mw = 0 if m else 212
+    for i, (s, lane, say) in enumerate(STATIONS):
+        a, b = ((i - 1 + stay) % n) * seg, (i + stay) * seg
+        up, on, out = "opacity:0;transform:translateY(9px)", "opacity:1;transform:none", "opacity:0;transform:translateY(-9px)"
+        if a < b:
+            fr = {0: up, a: up, a + .5: on, b - .5: on, b: out, 100: out}
+        else:  # the first station is announced across the end of the loop
+            fr = {0: on, b - .5: on, b: out, a - .01: up, a: up, a + .5: on, 100: on}
+        room = W - tx - pad - mw
+        z = min(26 if m else 34, room / width(s, 1, "led"))
+        k = p.key({round(q, 3): v for q, v in fr.items()}, T)
+        o += f'<g class="{k}">' + p.text(tx, 47 if m else 50, s, z, led, "led")
+        zz = 14.5 if m else min(18.5, room / width(say, 1, "led"))
+        for j, l in enumerate(wrap(say, zz, room, "led") if m else [say]):
+            o += p.text(tx, (69 if m else 73) + j * 18, l, zz, led, "led")
+        o += "</g>"
+    if not m:  # the line map: where the train is on the route
+        x0, x1, y = W - mw + 16, W - 24, 46
+        step = (x1 - x0) / (n - 1)
+        o += "".join(f'<path d="M{x0 + step * i:.1f} {y}h{step:.1f}" stroke="{t["lane"][STATIONS[i + 1][1]] if theme == "dark" else THEME["dark"]["lane"][STATIONS[i + 1][1]]}" stroke-width="4"/>' for i in range(n - 1))
+        o += "".join(f'<circle cx="{x0 + step * i:.1f}" cy="{y}" r="5" fill="#0a0d12" stroke="#c9d1d9" stroke-width="2.4"/>' for i in range(n))
+        fr = travel(step, sign=1)
+        fr[round((n - 1 + stay) * seg, 3)] += ";opacity:1"
+        fr[round((n - 1 + stay) * seg + 1, 3)] = f"transform:translateX({(n - 1) * step:g}px);opacity:0"
+        fr[99] = "transform:none;opacity:0"
+        fr[100] = "transform:none;opacity:1"
+        blink = p.key({0: "opacity:1", 50: "opacity:.35", 100: "opacity:1"}, 1.2, 0, "ease-in-out")
+        o += f'<g class="{p.key(fr, T)}"><circle class="{blink}" cx="{x0}" cy="{y}" r="9" fill="{led}"/></g>'
+        o += p.text(x0 - 5, 22, "Line map", 12, "#9198a1", "6")
+    names = ", ".join(s for s, _, _ in STATIONS)
+    p.save(name("ride", m, theme), W, H + 22, o + f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="6" fill="none" stroke="{t["line"]}"/>', f"A metro ride through my work. Stations: {names}.")
+
+
 def live(weeks, count, m, theme, y0, total):
     p, g, h = Picture(theme), geometry(m), height(ROWS[0], m)
     t, W, x, z = p.t, g["w"], g["tx"], g["size"]
-    what, repo, day = shipped()
+    last = newest()[:3]
+    day, names = last[0][0], sorted((u[2] for u in last), key=lambda n: (n == "OCR Pilot", n))
+    what = "New work on " + ", ".join(names[:-1]) + " and " + names[-1]
     o = lanes(p, m, 0, y0, total) + rule(p, m, h)
     ts, z, step = TOP[m]
     o += p.text(x, 48, "Last shipped", ts, t["ink"], "6")
     date = f"{day.day} {day:%b}"
     o += p.text(W, 48, date, z, t["mute"], "4", "end") if m else p.text(x + width("Last shipped", ts, "6") + 14, 48, date, z, t["mute"])
-    lines, y = wrap(f"{repo}: {what}", z, W - x if m else 420), 80
+    lines, y = wrap(what, z, W - x if m else 420), 80
     if len(lines) > 2:
         lines = [lines[0], lines[1].rstrip(",.;:") + " ..."]
     for l in lines:
@@ -559,7 +711,7 @@ def live(weeks, count, m, theme, y0, total):
         k = p.key({0: "transform:none", 12: "transform:scaleY(1.22)", 26: "transform:none", 100: "transform:none"}, 5, j * 2.6 / n - 5, "ease-in-out", (0, by))
         o += f'<rect class="{k}" x="{bx + j * step:.1f}" y="{by - a:.1f}" width="{step * .62:.1f}" height="{a:.1f}" rx="1.2" fill="{t["lane"][0] if v else t["line"]}"/>'
     o += p.text(bx, by + 25, f"{count:,} contributions in the last year", 15, t["mute"])
-    p.save(name("live", m, theme), W, h, o, f"Last shipped, {day.day} {day:%b}: {repo}, {what}. {count} contributions in the last year.")
+    p.save(name("live", m, theme), W, h, o, f"Last shipped, {day.day} {day:%b}. {what}. {count} contributions in the last year.")
 
 
 def name(key, m, theme):
@@ -572,9 +724,12 @@ def every():
     return sorted(((datetime.fromisoformat(e["date"].replace("Z", "+00:00")), e["title"], NAMES[k]) for k, v in ups.items() for e in v if k in NAMES), reverse=True)
 
 
-def shipped():
-    day, what, repo = every()[0]
-    return what, repo, day
+def newest():
+    """The latest update of each project, newest first."""
+    seen = {}
+    for u in every():
+        seen.setdefault(u[2], u)
+    return list(seen.values())
 
 
 def contributions(login, token):
@@ -595,6 +750,7 @@ def main():
         hs = [height(r, m) for r in ROWS]
         for theme in THEME:
             intro(m, theme)
+            ride(m, theme)
             for i in range(1, len(ROWS)):
                 row(i, m, theme, sum(hs[:i]), sum(hs))
             if year:

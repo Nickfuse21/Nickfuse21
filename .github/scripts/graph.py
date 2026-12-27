@@ -28,13 +28,15 @@ THEME = {
     "dark": dict(bg="#0d1117", ink="#f0f6fc", mute="#9198a1", line="#3d444d", soft="#212830", link="#4493f8", lane=["#3fb950", "#4493f8", "#ab7df8", "#d29922"], bad="#f85149", tint=.15, rest=.42),
     "light": dict(bg="#ffffff", ink="#1f2328", mute="#59636e", line="#d1d9e0", soft="#eff2f5", link="#0969da", lane=["#1a7f37", "#0969da", "#8250df", "#9a6700"], bad="#cf222e", tint=.1, rest=.34),
 }
+TOP = {False: (28, 19, 27), True: (26, 17, 25)}  # the first two rows are set larger: title, text, line height
+INTRO = ("I build AI systems for work that people still do by hand.", ["Reading paperwork,", "finding the right clause,", "deciding what to do next."], "Click any row to open it.")
 BRANCH = ["career", "vision", "language", "decisions"]
 GAP, LOOP, DASH = 260, 4.4, 34  # px between pulses, seconds to cover that, pulse length
 
 # key, lane, lanes merged in, title, note, text, link words, height on a wide screen
 ROWS = [
-    ("live", 0, [], "", "", "", "", 112),
-    ("kalpit", 0, [1, 2, 3], "Kalpit Ltd", "AI Software Engineer, now", "I build LLM systems and their backend, evaluate them, and keep them running in production.", "", 112),
+    ("live", 0, [], "", "", "", "", 150),
+    ("kalpit", 0, [1, 2, 3], "Kalpit Ltd", "AI Software Engineer, now", "I build LLM systems and their backend, evaluate them, and keep them running in production.", "", 152),
     ("ocr", 1, [2], "OCR Pilot", "", "Reads Indian and global paperwork, Hindi and handwriting included, and returns checked fields.", "Open the live app", 152),
     ("spec", 2, [], "SpecRAG", "", "Answers questions about 5G standards with the exact clause, or says it can't.", "See the code", 152),
     ("retail", 3, [1], "Retail Loss Prevention", "", "Ranks store alerts by the money at risk, after checking the camera against the till.", "See the code", 152),
@@ -198,8 +200,10 @@ def height(row, m):
     if not m:
         return h
     if key == "live":
-        return 200
+        return 236
     room = 288
+    if key == "kalpit":
+        return 44 + sum(TOP[m][2] * len(wrap(s, TOP[m][1], room)) for s in (note, text)) + 30
     y = 34 + (24 if key in DEMO else 0)
     if note:
         y += 22 * len(wrap(note, 15, room))
@@ -274,8 +278,10 @@ def row(i, m, theme, y0, total):
     big = key in DEMO or key == "kalpit"
     if i < len(ROWS) - 1:
         o += rule(p, m, h)
-    ts = 20 if big else 17
-    o += p.text(x, 40, title, ts, t["ink"], "6")
+    ts, step = 20 if big else 17, 22 if m else 23
+    if key == "kalpit":
+        ts, z, step = TOP[m]
+    o += p.text(x, 44 if key == "kalpit" else 40, title, ts, t["ink"], "6")
     room = W - x if m else (356 if key in DEMO else 700)
     if big:
         cx, cy = (x, 67) if m else (x + width(title, ts, "6") + 12, 39)
@@ -283,17 +289,17 @@ def row(i, m, theme, y0, total):
             s, w = p.chip(cx, cy, BRANCH[n], t["lane"][n])
             o += s
             cx += w
-        y = 95 if m and key in DEMO else 68 if m else 70
+        y = 95 if m and key in DEMO else 76 if key == "kalpit" else 70
     else:
         y = 64
     if big or m or note:
         if key == "kalpit" and not m:
-            o += p.text(x + width(title, ts, "6") + 12, 40, note, z, t["mute"])
+            o += p.text(x + width(title, ts, "6") + 14, 44, note, z, t["mute"])
             note = ""
         for s, col in ((note, t["ink"] if big else t["mute"]), (text, t["mute"])):
             for l in wrap(s, z, room) if s else []:
                 o += p.text(x, y, l, z, col)
-                y += 22 if m else 23
+                y += step
         if link:
             o += p.text(x, y + 6, link, z, t["link"], "6") + arrow(p, x + width(link, z, "6") + 7, y + 1, t["link"], i * .5)
             y += 26
@@ -306,29 +312,52 @@ def row(i, m, theme, y0, total):
     p.save(name(key, m, theme), W, h, o, ". ".join(s for s in (title, note, text.rstrip("."), link) if s) + ".")
 
 
+def intro(m, theme):
+    """What I do, in large type; the three parts light up in the colours of their branches."""
+    p, W = Picture(theme), geometry(m)["w"]
+    t, (big, parts, small) = p.t, INTRO
+    size, step, z, zs = (30, 37, 18, 27) if m else (38, 47, 21, 31)
+    y, o = size, ""
+    for l in wrap(big, size, W if m else 640, "6"):
+        o += p.text(0, y, l, size, t["ink"], "6")
+        y += step
+    x, y = 0, y - step + zs + (10 if m else 12)
+    for i, s in enumerate(parts):
+        w = width(s, z, "6")
+        if x and x + w > W:
+            x, y = 0, y + zs
+        k = p.key({0: "opacity:0", 6: "opacity:1", 30: "opacity:1", 38: "opacity:0", 100: "opacity:0"}, 7.5, i * 2.5 - 8.5, "ease-in-out")
+        o += p.text(x, y, s, z, t["mute"], "6") + f'<g class="{k}">' + p.text(x, y, s, z, t["lane"][i + 1], "6") + "</g>"
+        x += w + z * .3
+    y += zs
+    o += p.text(0, y, small, z - 3, t["mute"])
+    p.save(name("intro", m, theme), W, y + 26, o, " ".join([big, *parts, small]))
+
+
 def live(weeks, count, m, theme, y0, total):
     p, g, h = Picture(theme), geometry(m), height(ROWS[0], m)
     t, W, x, z = p.t, g["w"], g["tx"], g["size"]
     what, repo, day = shipped()
     o = lanes(p, m, 0, y0, total) + rule(p, m, h)
-    o += p.text(x, 43, "Last shipped", 20, t["ink"], "6")
-    if not m:
-        o += p.text(x + width("Last shipped", 20, "6") + 12, 43, f"{day.day} {day:%b}", z, t["mute"])
-    else:
-        o += p.text(W, 43, f"{day.day} {day:%b}", z, t["mute"], "4", "end")
-    y = 70
-    for l in wrap(f"{repo}: {what}", z, W - x if m else 380)[:2]:
+    ts, z, step = TOP[m]
+    o += p.text(x, 48, "Last shipped", ts, t["ink"], "6")
+    date = f"{day.day} {day:%b}"
+    o += p.text(W, 48, date, z, t["mute"], "4", "end") if m else p.text(x + width("Last shipped", ts, "6") + 14, 48, date, z, t["mute"])
+    lines, y = wrap(f"{repo}: {what}", z, W - x if m else 420), 80
+    if len(lines) > 2:
+        lines = [lines[0], lines[1].rstrip(",.;:") + " ..."]
+    for l in lines:
         o += p.text(x, y, l, z, t["mute"])
-        y += 23
+        y += step
     # one bar a week, a year long, with a wave running through it
     n, top = len(weeks), max(max(weeks), 1)
-    bx, by, bw, bh = (x, 160, W - x, 42) if m else (W - 300, 74, 300, 52)
+    bx, by, bw, bh = (x, 184, W - x, 50) if m else (W - 280, 96, 280, 70)
     step = bw / n
     for j, v in enumerate(weeks):
         a = max(3, bh * (v / top) ** .6)
         k = p.key({0: "transform:none", 12: "transform:scaleY(1.22)", 26: "transform:none", 100: "transform:none"}, 5, j * 2.6 / n - 5, "ease-in-out", (0, by))
         o += f'<rect class="{k}" x="{bx + j * step:.1f}" y="{by - a:.1f}" width="{step * .62:.1f}" height="{a:.1f}" rx="1.2" fill="{t["lane"][0] if v else t["line"]}"/>'
-    o += p.text(bx, by + 21, f"{count:,} contributions in the last year", 13, t["mute"])
+    o += p.text(bx, by + 25, f"{count:,} contributions in the last year", 15, t["mute"])
     p.save(name("live", m, theme), W, h, o, f"Last shipped, {day.day} {day:%b}: {repo}, {what}. {count} contributions in the last year.")
 
 
@@ -360,6 +389,7 @@ def main():
     for m in (False, True):
         hs = [height(r, m) for r in ROWS]
         for theme in THEME:
+            intro(m, theme)
             for i in range(1, len(ROWS)):
                 row(i, m, theme, sum(hs[:i]), sum(hs))
             if year:

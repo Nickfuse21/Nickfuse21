@@ -1,19 +1,19 @@
 {
   "OCR-PILOT": [
     {
+      "date": "2026-12-28T10:44:00+05:30",
+      "title": "Bill totals proved by the tax",
+      "now": "Many wholesale GST bills print the final amount with no label beside it. OCR Pilot now finds it by checking that the taxable value plus the GST comes to that amount, rounding included. On 68 real medicine bills, the total came back right on 61 at the first try, up from 27. If the sums do not agree, the total is marked for a person to check."
+    },
+    {
       "date": "2026-12-28T09:17:00+05:30",
       "title": "Tightly printed Indian GST bills read item by item",
-      "now": "Wholesale bills squeeze up to 16 columns onto a small sheet. OCR Pilot now tells those columns apart: on 68 real medicine bills it had not seen before, 84% of the noted medicines come back with the right name and amount, up from 50%. The bill's total is still often missed. The live app has a made-up bill of this kind to open."
+      "now": "Wholesale bills squeeze up to 16 columns onto a small sheet. OCR Pilot now tells those columns apart: on 68 real medicine bills it had not seen before, 84% of the noted medicines come back with the right name and amount, up from 50%. The live app has a made-up bill of this kind to open."
     },
     {
       "date": "2026-12-28T09:00:00+05:30",
       "title": "Paper invoices become electronic ones",
       "now": "A scanned or photographed European invoice can now be saved as an official electronic invoice (EN 16931, as UBL or CII). The file is only written when the items, VAT and total agree to the cent. On made-up test invoices, all 714 files written passed the official rules, and all 1,062 readings with an altered amount were refused."
-    },
-    {
-      "date": "2026-12-27T10:52:00+05:30",
-      "title": "Handwritten equations and Hindi you can try live",
-      "now": "A photo of handwritten maths now comes back as properly set formulas, ready to copy as LaTeX, with doubtful ones in pink. The live app also has a handwritten Hindi answer sheet to open, and shows its scores on real receipts, forms and Indian print, weak spots included."
     }
   ],
   "SpecRAG-i": [

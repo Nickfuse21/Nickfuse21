@@ -1,6 +1,11 @@
 {
   "OCR-PILOT": [
     {
+      "date": "2026-12-29T00:13:00+05:30",
+      "title": "Numbers stamped in the margin stay in the margin",
+      "now": "Scanned forms often carry a file number running sideways up the edge, and it used to end up inside a sentence or as the answer to an empty field. OCR Pilot now puts it on a line of its own and keeps it out of tables and answers. On 60 real office forms it had not seen before, 30 of 36 such numbers were kept apart, up from 10."
+    },
+    {
       "date": "2026-12-28T18:57:00+05:30",
       "title": "Supplier and bill number on wholesale GST bills",
       "now": "Wholesale bills rarely say which printed name is the supplier. OCR Pilot now compares the heading with the signature at the foot and the e-mail address, and also finds bill numbers printed without a label. On 68 real medicine bills it named the right supplier on 58 at the first try, up from 12. A name it cannot confirm is marked for a person to check."
@@ -9,11 +14,6 @@
       "date": "2026-12-28T10:44:00+05:30",
       "title": "Bill totals proved by the tax",
       "now": "Many wholesale GST bills print the final amount with no label beside it. OCR Pilot now finds it by checking that the taxable value plus the GST comes to that amount, rounding included. On 68 real medicine bills, the total came back right on 61 at the first try, up from 27. If the sums do not agree, the total is marked for a person to check."
-    },
-    {
-      "date": "2026-12-28T09:17:00+05:30",
-      "title": "Tightly printed Indian GST bills read item by item",
-      "now": "Wholesale bills squeeze up to 16 columns onto a small sheet. OCR Pilot now tells those columns apart: on 68 real medicine bills it had not seen before, 84% of the noted medicines come back with the right name and amount, up from 50%. The live app has a made-up bill of this kind to open."
     }
   ],
   "SpecRAG-i": [

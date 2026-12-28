@@ -65,7 +65,8 @@ ROWS = [
 NAMES = {"OCR-PILOT": "OCR Pilot", "SpecRAG-i": "SpecRAG", "autonomous-retail-loss-prevention-intelligence-platform": "Retail Loss Prevention",
          "autonomous-ai-ops-manager": "Ops Manager", "SanskritRAG": "SanskritRAG", "sack-detection-and-counting-yolov8": "Sack counter",
          "multilabel-image-classification-pytorch": "Catalog tagger", "cost-sensitive-fraud-detection": "Fraud Decisions",
-         "EMPLOYEE-MANAGEMENT-SYSTEM-EMS-": "Employee Management"}
+         "EMPLOYEE-MANAGEMENT-SYSTEM-EMS-": "Employee Management", "opspilot": "OpsPilot",
+         "CROP-RECCOMENDATION-SYSTEM-USING-AI": "Crop recommendation"}
 QUERY = """query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{
 totalContributions weeks{contributionDays{contributionCount}}}}}}"""
 

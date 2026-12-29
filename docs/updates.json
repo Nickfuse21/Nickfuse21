@@ -18,6 +18,11 @@
   ],
   "SpecRAG-i": [
     {
+      "date": "2026-12-29T13:33:00+05:30",
+      "title": "Follow a 3GPP requirement from clause to clause",
+      "now": "Clause numbers in a passage are now links: click one to read that clause next to the answer, and see every clause that refers to it. Short clauses are also no longer filed, and cited, under the wrong clause number."
+    },
+    {
       "date": "2026-12-24T13:32:00+05:30",
       "title": "Every claim shows the lines behind it",
       "now": "Under each claim are the exact lines of the 3GPP clause it rests on, highlighted in the passage and ready to copy with the citation."
@@ -101,6 +106,11 @@
     }
   ],
   "EMPLOYEE-MANAGEMENT-SYSTEM-EMS-": [
+    {
+      "date": "2026-12-29T13:33:00+05:30",
+      "title": "Cancel leave, take half a day, see why it was refused",
+      "now": "People can withdraw leave when plans change and get the days back, ask for half a day, and read the reason behind a rejection. Every cancellation is on the audit trail."
+    },
     {
       "date": "2026-12-24T13:28:00+05:30",
       "title": "Bring in a whole team from one spreadsheet",

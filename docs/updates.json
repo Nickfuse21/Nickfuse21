@@ -1,6 +1,11 @@
 {
   "OCR-PILOT": [
     {
+      "date": "2026-12-29T10:44:00+05:30",
+      "title": "Credit notes go into the books the right way round",
+      "now": "A credit note looks like an invoice, but it means money back. OCR Pilot now reads its own number and the invoice it corrects, in six languages, and writes it as a credit for Tally and Xero instead of a bill to pay. On 96 scans and angled photos of made-up credit notes, 93 came out fully right at the first try. Before, none could be exported."
+    },
+    {
       "date": "2026-12-29T00:13:00+05:30",
       "title": "Numbers stamped in the margin stay in the margin",
       "now": "Scanned forms often carry a file number running sideways up the edge, and it used to end up inside a sentence or as the answer to an empty field. OCR Pilot now puts it on a line of its own and keeps it out of tables and answers. On 60 real office forms it had not seen before, 30 of 36 such numbers were kept apart, up from 10."
@@ -9,11 +14,6 @@
       "date": "2026-12-28T18:57:00+05:30",
       "title": "Supplier and bill number on wholesale GST bills",
       "now": "Wholesale bills rarely say which printed name is the supplier. OCR Pilot now compares the heading with the signature at the foot and the e-mail address, and also finds bill numbers printed without a label. On 68 real medicine bills it named the right supplier on 58 at the first try, up from 12. A name it cannot confirm is marked for a person to check."
-    },
-    {
-      "date": "2026-12-28T10:44:00+05:30",
-      "title": "Bill totals proved by the tax",
-      "now": "Many wholesale GST bills print the final amount with no label beside it. OCR Pilot now finds it by checking that the taxable value plus the GST comes to that amount, rounding included. On 68 real medicine bills, the total came back right on 61 at the first try, up from 27. If the sums do not agree, the total is marked for a person to check."
     }
   ],
   "SpecRAG-i": [
